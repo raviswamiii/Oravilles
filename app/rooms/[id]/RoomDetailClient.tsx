@@ -68,6 +68,7 @@ const RoomDetailContent = () => {
   const [showAllPhotos, setShowAllPhotos] = useState(false);
   const [activePhoto, setActivePhoto] = useState(0);
   const [cartMessage, setCartMessage] = useState("");
+  const [isInCart, setIsInCart] = useState(false);
 
   const [activeDatePicker, setActiveDatePicker] = useState<
     "checkIn" | "checkOut" | null
@@ -277,11 +278,43 @@ const RoomDetailContent = () => {
 
       window.dispatchEvent(new Event("cartUpdated"));
 
+      setIsInCart(true);
       setCartMessage("Room added to your cart successfully.");
     } catch {
       setCartMessage("Unable to add this room. Please try again.");
     }
   };
+
+  // Show "View cart" when this room is already in the cart for overlapping dates
+  useEffect(() => {
+    if (!room) return;
+
+    const checkCart = () => {
+      try {
+        const savedCart = localStorage.getItem("hotelCart");
+        const parsedCart = savedCart ? JSON.parse(savedCart) : [];
+
+        setIsInCart(
+          Array.isArray(parsedCart) &&
+            parsedCart.some(
+              (item) =>
+                String(item.roomId) === String(room.id) &&
+                checkIn < item.checkOut &&
+                checkOut > item.checkIn,
+            ),
+        );
+      } catch {
+        setIsInCart(false);
+      }
+    };
+
+    checkCart();
+    window.addEventListener("cartUpdated", checkCart);
+
+    return () => {
+      window.removeEventListener("cartUpdated", checkCart);
+    };
+  }, [room, checkIn, checkOut]);
 
   const nights = useMemo(() => {
     if (!checkIn || !checkOut) return 1;
@@ -1242,18 +1275,31 @@ const RoomDetailContent = () => {
                 </p>
               </div>
 
-              {/* ADD TO CART */}
-              <button
-                type="button"
-                onClick={handleAddToCart}
-                className="group mt-7 flex w-full items-center justify-between rounded-full border border-[var(--foreground)] px-6 py-3 text-[9px] uppercase tracking-[0.17em] text-[var(--foreground)] transition-all duration-300 hover:bg-[var(--foreground)] hover:text-[var(--background)]"
-              >
-                <span>Add to cart</span>
+              {/* ADD TO CART / VIEW CART */}
+              {isInCart ? (
+                <Link
+                  href="/cart"
+                  className="group mt-7 flex w-full items-center justify-between rounded-full border border-[var(--foreground)] bg-[var(--foreground)] px-6 py-3 text-[9px] uppercase tracking-[0.17em] text-[var(--background)] transition-opacity duration-300 hover:opacity-85"
+                >
+                  <span>View cart</span>
 
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--primary)]/10 transition-colors group-hover:bg-white/10">
-                  <Plus size={16} />
-                </span>
-              </button>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10">
+                    <ArrowUpRight size={16} />
+                  </span>
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleAddToCart}
+                  className="group mt-7 flex w-full items-center justify-between rounded-full border border-[var(--foreground)] px-6 py-3 text-[9px] uppercase tracking-[0.17em] text-[var(--foreground)] transition-all duration-300 hover:bg-[var(--foreground)] hover:text-[var(--background)]"
+                >
+                  <span>Add to cart</span>
+
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--primary)]/10 transition-colors group-hover:bg-white/10">
+                    <Plus size={16} />
+                  </span>
+                </button>
+              )}
 
               {cartMessage && (
                 <p
