@@ -73,9 +73,9 @@ const FAQsPage = () => {
   };
 
   return (
-    <main>
+    <main className="overflow-x-clip">
       {/* ================= HERO SECTION ================= */}
-      <section className="pt-10 lg:pt-15">
+      <section className="relative overflow-hidden pt-10 lg:pt-15">
         {/* Decorative Background */}
         <div className="pointer-events-none absolute -right-32 top-10 h-80 w-80 rounded-full bg-[var(--primary)]/[0.045] blur-3xl" />
 
