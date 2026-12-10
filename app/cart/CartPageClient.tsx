@@ -51,6 +51,7 @@ const CartPage = () => {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [cartLoaded, setCartLoaded] = useState(false);
   const [bookingSubmitted, setBookingSubmitted] = useState(false);
+  const [submittedStayCount, setSubmittedStayCount] = useState(0);
   const [bookingError, setBookingError] = useState("");
 
   const handleBookRooms = () => {
@@ -81,6 +82,7 @@ const CartPage = () => {
         JSON.stringify([...existingRequests, bookingRequest]),
       );
 
+      setSubmittedStayCount(cartItems.length);
       localStorage.setItem("hotelCart", JSON.stringify([]));
       setCartItems([]);
       window.dispatchEvent(new Event("cartUpdated"));
@@ -172,8 +174,8 @@ const CartPage = () => {
 
           <p className="mx-auto mt-5 max-w-md text-xs leading-7 text-[var(--muted)]">
             Thank you for choosing us. Your booking request for{" "}
-            {cartItems.length} selected{" "}
-            {cartItems.length === 1 ? "stay" : "stays"} has been submitted
+            {submittedStayCount} selected{" "}
+            {submittedStayCount === 1 ? "stay" : "stays"} has been submitted
             successfully. Our team will confirm availability and pricing.
           </p>
 
