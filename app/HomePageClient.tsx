@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { BRAND_NAME } from "./components/brand";
 import { useEscapeKey } from "./utils/useEscapeKey";
+import { getLargestPartySize, getRoomsLeft } from "./utils/roomAvailability";
 import { getWishlist, saveWishlist } from "./utils/wishlist";
 import { useRoomRating } from "./utils/roomReviews";
 import { useRouter } from "next/navigation";
@@ -41,27 +42,6 @@ const cormorant = Cormorant_Garamond({
 });
 
 const sectionHeadingClass = `${cormorant.className} text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.05] tracking-tight text-[var(--foreground)]`;
-
-const roomUnavailablePeriods: Record<
-  number,
-  { checkIn: string; checkOut: string }[]
-> = {
-  // Example:
-  // 1: [
-  //   { checkIn: "2026-12-10", checkOut: "2026-12-13" },
-  // ],
-  // 2: [
-  //   { checkIn: "2026-12-15", checkOut: "2026-12-18" },
-  // ],
-};
-
-const isRoomAvailable = (roomId: number, checkIn: string, checkOut: string) => {
-  const unavailablePeriods = roomUnavailablePeriods[roomId] || [];
-
-  return !unavailablePeriods.some(
-    (period) => checkIn < period.checkOut && checkOut > period.checkIn,
-  );
-};
 
 const HomePage = () => {
   // Live room rating (built-in + visitor reviews), same as the room page
@@ -269,7 +249,7 @@ const HomePage = () => {
 
     const totalGuests = adults + children;
 
-    // Find rooms at the selected destination
+    // Find room types at the selected destination
     const locationRooms = rooms.filter((room) => room.location === destination);
 
     if (locationRooms.length === 0) {
@@ -279,52 +259,44 @@ const HomePage = () => {
       return;
     }
 
-    // Check total listed rooms and their combined guest capacity
-    const capacityRooms = [...locationRooms].sort(
-      (a, b) => b.guests - a.guests,
+    // First check the hotel itself: every room, booked or not
+    const hotelRoomCount = locationRooms.reduce(
+      (total, room) => total + room.totalRooms,
+      0,
+    );
+    const hotelPartySize = getLargestPartySize(
+      locationRooms.map((room) => ({
+        guests: room.guests,
+        roomsLeft: room.totalRooms,
+      })),
+      roomCount,
     );
 
-    const totalLocationRooms = capacityRooms.length;
-
-    const maximumCapacity = capacityRooms
-      .slice(0, roomCount)
-      .reduce((total, room) => total + room.guests, 0);
-
-    if (totalLocationRooms < roomCount || maximumCapacity < totalGuests) {
-      const locationMaximumCapacity = capacityRooms.reduce(
-        (total, room) => total + room.guests,
-        0,
-      );
-
+    if (hotelRoomCount < roomCount || hotelPartySize < totalGuests) {
       setSearchError(
-        `We currently have ${totalLocationRooms} listed room${
-          totalLocationRooms === 1 ? "" : "s"
-        } in ${destination}, with a maximum combined capacity of ${locationMaximumCapacity} guests. Your search requires ${roomCount} rooms for ${totalGuests} guests. Please adjust your guest or room count, or choose another destination.`,
+        hotelRoomCount < roomCount
+          ? `Our ${destination} hotel has ${hotelRoomCount} rooms in total. Please choose fewer rooms or another destination.`
+          : `${roomCount} ${roomCount === 1 ? "room" : "rooms"} in ${destination} can sleep up to ${hotelPartySize} guests. Please add rooms or reduce your guest count.`,
       );
       return;
     }
 
-    // Check room availability for the selected dates
-    const availableRooms = locationRooms
-      .filter((room) => isRoomAvailable(room.id, checkIn, checkOut))
-      .sort((a, b) => b.guests - a.guests);
+    // Then check what is still free for the chosen dates
+    const roomsLeftByType = locationRooms.map((room) => ({
+      guests: room.guests,
+      roomsLeft: getRoomsLeft(room.id, checkIn, checkOut),
+    }));
+    const roomsLeft = roomsLeftByType.reduce(
+      (total, type) => total + type.roomsLeft,
+      0,
+    );
+    const availablePartySize = getLargestPartySize(roomsLeftByType, roomCount);
 
-    const availableRoomCount = availableRooms.length;
-
-    const availableCapacity = availableRooms
-      .slice(0, roomCount)
-      .reduce((total, room) => total + room.guests, 0);
-
-    if (availableRoomCount < roomCount || availableCapacity < totalGuests) {
-      const maximumAvailableCapacity = availableRooms.reduce(
-        (total, room) => total + room.guests,
-        0,
-      );
-
+    if (roomsLeft < roomCount || availablePartySize < totalGuests) {
       setSearchError(
-        `Only ${availableRoomCount} room${
-          availableRoomCount === 1 ? " is" : "s are"
-        } currently available in ${destination} for your selected dates, accommodating up to ${maximumAvailableCapacity} guests. Your search requires ${roomCount} rooms for ${totalGuests} guests. Please adjust your guest or room count, try different dates, or choose another destination.`,
+        roomsLeft < roomCount
+          ? `Only ${roomsLeft} ${roomsLeft === 1 ? "room is" : "rooms are"} left in ${destination} for your dates. Please choose fewer rooms, other dates or another destination.`
+          : `The rooms left in ${destination} for your dates can sleep up to ${availablePartySize} guests in ${roomCount} ${roomCount === 1 ? "room" : "rooms"}. Please add rooms, try other dates or choose another destination.`,
       );
       return;
     }

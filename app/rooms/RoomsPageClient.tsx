@@ -30,6 +30,7 @@ import {
 import { getWishlist, saveWishlist } from "@/app/utils/wishlist";
 import { useRoomRating } from "@/app/utils/roomReviews";
 import { useEscapeKey } from "@/app/utils/useEscapeKey";
+import { getRoomsLeft } from "@/app/utils/roomAvailability";
 import { CURRENCY, formatCurrency } from "../components/Currency";
 
 const cormorant = Cormorant_Garamond({
@@ -38,30 +39,6 @@ const cormorant = Cormorant_Garamond({
 });
 
 const sectionHeadingClass = `${cormorant.className} text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.05] tracking-tight text-[var(--foreground)]`;
-
-// Frontend demo availability data
-// Checkout dates are exclusive.
-const roomUnavailablePeriods: Record<
-  number,
-  { checkIn: string; checkOut: string }[]
-> = {
-  // Example:
-  // 1: [
-  //   { checkIn: "2026-12-10", checkOut: "2026-12-13" },
-  // ],
-  //
-  // 2: [
-  //   { checkIn: "2026-12-15", checkOut: "2026-12-18" },
-  // ],
-};
-
-const isRoomAvailable = (roomId: number, checkIn: string, checkOut: string) => {
-  const unavailablePeriods = roomUnavailablePeriods[roomId] || [];
-
-  return !unavailablePeriods.some(
-    (period) => checkIn < period.checkOut && checkOut > period.checkIn,
-  );
-};
 
 const RoomsPage = () => {
   const searchParams = useSearchParams();
@@ -89,6 +66,7 @@ const RoomsPage = () => {
 
     if (searchAdults) params.set("adults", String(searchAdults));
     if (searchChildren) params.set("children", String(searchChildren));
+    if (searchParams.has("rooms")) params.set("rooms", String(searchRoomCount));
 
     return `?${params.toString()}`;
   })();
@@ -194,7 +172,7 @@ const RoomsPage = () => {
     const matchesDates =
       hasAppliedRoomFilters ||
       !hasDateSearch ||
-      isRoomAvailable(room.id, searchCheckIn, searchCheckOut);
+      getRoomsLeft(room.id, searchCheckIn, searchCheckOut) > 0;
 
     const matchesHomepageDestination =
       hasAppliedRoomFilters ||

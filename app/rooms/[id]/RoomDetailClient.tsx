@@ -41,6 +41,7 @@ import {
   useRoomRating,
 } from "@/app/utils/roomReviews";
 import { useEscapeKey } from "@/app/utils/useEscapeKey";
+import { getRoomsLeft } from "@/app/utils/roomAvailability";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -75,12 +76,21 @@ const RoomDetailContent = () => {
   const [checkOut, setCheckOut] = useState(addDays(today, 1));
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
+  const [roomCount, setRoomCount] = useState(1);
+  // Rooms of this type still free for the chosen dates (null until known)
+  const [roomsLeft, setRoomsLeft] = useState<number | null>(null);
+  // Set when the searched party didn't fit this room type
+  const [searchFitNote, setSearchFitNote] = useState("");
   const [showGuests, setShowGuests] = useState(false);
   const [favorites, setFavorites] = useState<number[]>([]);
   const [showAllPhotos, setShowAllPhotos] = useState(false);
   const [activePhoto, setActivePhoto] = useState(0);
   const [cartMessage, setCartMessage] = useState("");
-  const [isInCart, setIsInCart] = useState(false);
+  // "same": this exact stay is in the cart; "overlap": a different stay of
+  // this room overlaps these dates and Add would replace it
+  const [cartMatch, setCartMatch] = useState<"none" | "same" | "overlap">(
+    "none",
+  );
 
   const [activeDatePicker, setActiveDatePicker] = useState<
     "checkIn" | "checkOut" | null
@@ -277,6 +287,8 @@ const RoomDetailContent = () => {
   const handleAddToCart = () => {
     if (!room) return;
 
+    if (roomsLeft !== null && roomCount > roomsLeft) return;
+
     try {
       const savedCart = localStorage.getItem("hotelCart");
       const existingCart = savedCart ? JSON.parse(savedCart) : [];
@@ -285,21 +297,17 @@ const RoomDetailContent = () => {
         throw new Error("Invalid cart data");
       }
 
-      // Prevent overlapping bookings for the same room
-      const hasDateConflict = existingCart.some((item) => {
-        return (
-          String(item.roomId) === String(room.id) &&
-          checkIn < item.checkOut &&
-          checkOut > item.checkIn
-        );
-      });
-
-      if (hasDateConflict) {
-        setCartMessage(
-          "This room is already booked in your cart for overlapping dates. Please select different dates.",
-        );
-        return;
-      }
+      // A stay of this room on overlapping dates is replaced rather than
+      // added twice, so the cart can never double-book it
+      const otherItems = existingCart.filter(
+        (item) =>
+          !(
+            String(item.roomId) === String(room.id) &&
+            checkIn < item.checkOut &&
+            checkOut > item.checkIn
+          ),
+      );
+      const isUpdate = otherItems.length !== existingCart.length;
 
       const cartItem = {
         id: `CART-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
@@ -313,24 +321,36 @@ const RoomDetailContent = () => {
         adults,
         children,
         guests: adults + children,
-        rooms: 1,
+        rooms: roomCount,
         nights,
         totalPrice,
       };
-      const updatedCart = [...existingCart, cartItem];
 
-      localStorage.setItem("hotelCart", JSON.stringify(updatedCart));
+      localStorage.setItem(
+        "hotelCart",
+        JSON.stringify([...otherItems, cartItem]),
+      );
 
       window.dispatchEvent(new Event("cartUpdated"));
 
-      setIsInCart(true);
-      setCartMessage("Room added to your cart successfully.");
+      setCartMessage(
+        isUpdate
+          ? "Your cart has been updated."
+          : `${roomCount === 1 ? "Room" : `${roomCount} rooms`} added to your cart.`,
+      );
     } catch {
       setCartMessage("Unable to add this room. Please try again.");
     }
   };
 
-  // Show "View cart" when this room is already in the cart for overlapping dates
+  // Rooms still free for these dates
+  useEffect(() => {
+    if (!room) return;
+
+    setRoomsLeft(getRoomsLeft(room.id, checkIn, checkOut));
+  }, [room, checkIn, checkOut]);
+
+  // Compare the current selection with what is already in the cart
   useEffect(() => {
     if (!room) return;
 
@@ -338,18 +358,32 @@ const RoomDetailContent = () => {
       try {
         const savedCart = localStorage.getItem("hotelCart");
         const parsedCart = savedCart ? JSON.parse(savedCart) : [];
-
-        setIsInCart(
-          Array.isArray(parsedCart) &&
-            parsedCart.some(
+        const overlapping = Array.isArray(parsedCart)
+          ? parsedCart.filter(
               (item) =>
                 String(item.roomId) === String(room.id) &&
                 checkIn < item.checkOut &&
                 checkOut > item.checkIn,
-            ),
-        );
+            )
+          : [];
+
+        if (overlapping.length === 0) {
+          setCartMatch("none");
+          return;
+        }
+
+        const [item] = overlapping;
+        const isSameStay =
+          overlapping.length === 1 &&
+          item.checkIn === checkIn &&
+          item.checkOut === checkOut &&
+          (Number(item.rooms) || 1) === roomCount &&
+          item.adults === adults &&
+          item.children === children;
+
+        setCartMatch(isSameStay ? "same" : "overlap");
       } catch {
-        setIsInCart(false);
+        setCartMatch("none");
       }
     };
 
@@ -359,7 +393,12 @@ const RoomDetailContent = () => {
     return () => {
       window.removeEventListener("cartUpdated", checkCart);
     };
-  }, [room, checkIn, checkOut]);
+  }, [room, checkIn, checkOut, adults, children, roomCount]);
+
+  // An old "added" message no longer applies once the selection changes
+  useEffect(() => {
+    setCartMessage("");
+  }, [checkIn, checkOut, adults, children, roomCount]);
 
   const nights = useMemo(() => {
     if (!checkIn || !checkOut) return 1;
@@ -429,20 +468,39 @@ const RoomDetailContent = () => {
       setCheckOut(queryCheckOut);
     }
 
-    const capacity = room?.guests ?? 2;
+    // Rooms and guests from the search, kept within what this room type
+    // can take: up to its room count, one adult per room and its guest limit
+    const queryRooms = searchParams.get("rooms");
+    const inventory = room?.totalRooms ?? 1;
+    const perRoom = room?.guests ?? 2;
 
+    const requestedRooms = Math.max(1, Math.floor(Number(queryRooms)) || 1);
     const requestedAdults = Math.max(1, Number(queryAdults) || 2);
     const requestedChildren = Math.max(0, Number(queryChildren) || 0);
 
-    const validAdults = Math.min(requestedAdults, capacity);
+    const validRooms = Math.min(requestedRooms, inventory);
+    const capacity = perRoom * validRooms;
+    const validAdults = Math.min(Math.max(requestedAdults, validRooms), capacity);
     const validChildren = Math.min(
       requestedChildren,
       Math.max(0, capacity - validAdults),
     );
 
+    setRoomCount(validRooms);
     setAdults(validAdults);
     setChildren(validChildren);
-  }, [searchParams, room?.guests, today]);
+
+    const isPartyCut =
+      (queryRooms !== null && validRooms < requestedRooms) ||
+      (queryAdults !== null && validAdults < requestedAdults) ||
+      (queryChildren !== null && validChildren < requestedChildren);
+
+    setSearchFitNote(
+      isPartyCut
+        ? "This room can't fit your whole search, so we've set the most it can take. Add another room type for the rest of your party."
+        : "",
+    );
+  }, [searchParams, room?.guests, room?.totalRooms, today]);
 
   useEffect(() => {
     // Load the saved wishlist
@@ -494,7 +552,17 @@ const RoomDetailContent = () => {
     .filter((item) => String(item.id) !== String(room.id))
     .slice(0, 4);
 
-  const totalPrice = room.price * nights;
+  const totalPrice = room.price * nights * roomCount;
+
+  // Guests the selected rooms can sleep, and the most rooms the party can use
+  const guestCapacity = room.guests * roomCount;
+  const maxRoomCount = Math.min(adults, roomsLeft ?? room.totalRooms);
+  const availabilityError =
+    roomsLeft === 0
+      ? "This room is fully booked for these dates. Please try other dates."
+      : roomsLeft !== null && roomCount > roomsLeft
+        ? `Only ${roomsLeft} ${roomsLeft === 1 ? "room" : "rooms"} of this type ${roomsLeft === 1 ? "is" : "are"} left for these dates. Choose fewer rooms or other dates.`
+        : "";
   return (
     <main>
       {/* PAGE INTRO */}
@@ -526,7 +594,7 @@ const RoomDetailContent = () => {
 
               <span className="inline-flex items-center gap-2">
                 <Users size={14} />
-                Up to {room.guests} guests
+                Up to {room.guests} guests per room
               </span>
             </div>
           </div>
@@ -781,7 +849,7 @@ const RoomDetailContent = () => {
                 {
                   icon: Users,
                   value: `${room.guests} Guests`,
-                  label: "Maximum occupancy",
+                  label: "Maximum per room",
                 },
                 {
                   icon: BedDouble,
@@ -1164,7 +1232,8 @@ const RoomDetailContent = () => {
                     <span className="block">
                       <span className="block text-xs font-medium">
                         {adults + children}{" "}
-                        {adults + children === 1 ? "Guest" : "Guests"}
+                        {adults + children === 1 ? "Guest" : "Guests"} ·{" "}
+                        {roomCount} {roomCount === 1 ? "Room" : "Rooms"}
                       </span>
 
                       <span className="mt-1 block text-[10px] text-[var(--muted)]">
@@ -1217,8 +1286,11 @@ const RoomDetailContent = () => {
                       <div className="flex items-center gap-4">
                         <button
                           type="button"
-                          onClick={() => setAdults(Math.max(1, adults - 1))}
-                          disabled={adults <= 1}
+                          onClick={() =>
+                            setAdults(Math.max(roomCount, adults - 1))
+                          }
+                          // Each room needs at least one adult
+                          disabled={adults <= roomCount}
                           aria-label="Remove adult"
                           className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] transition hover:border-[var(--primary)] hover:text-[var(--primary)] disabled:cursor-not-allowed disabled:opacity-30"
                         >
@@ -1232,7 +1304,7 @@ const RoomDetailContent = () => {
                         <button
                           type="button"
                           onClick={() => setAdults(adults + 1)}
-                          disabled={adults + children >= room.guests}
+                          disabled={adults + children >= guestCapacity}
                           aria-label="Add adult"
                           className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] transition hover:border-[var(--primary)] hover:text-[var(--primary)] disabled:cursor-not-allowed disabled:opacity-30"
                         >
@@ -1268,8 +1340,51 @@ const RoomDetailContent = () => {
                         <button
                           type="button"
                           onClick={() => setChildren(children + 1)}
-                          disabled={adults + children >= room.guests}
+                          disabled={adults + children >= guestCapacity}
                           aria-label="Add child"
+                          className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] transition hover:border-[var(--primary)] hover:text-[var(--primary)] disabled:cursor-not-allowed disabled:opacity-30"
+                        >
+                          <Plus size={14} />
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* ROOMS */}
+                    <div className="flex items-center justify-between border-b border-[var(--border)] py-5">
+                      <div>
+                        <p className="text-xs font-medium">Rooms</p>
+                        <p className="mt-1 text-[10px] text-[var(--muted)]">
+                          Up to {room.guests} guests and at least 1 adult per
+                          room
+                          {roomsLeft !== null &&
+                            ` · ${roomsLeft} left for your dates`}
+                        </p>
+                      </div>
+
+                      <div className="flex items-center gap-4">
+                        <button
+                          type="button"
+                          onClick={() => setRoomCount(roomCount - 1)}
+                          // Fewer rooms must still sleep everyone
+                          disabled={
+                            roomCount <= 1 ||
+                            adults + children > room.guests * (roomCount - 1)
+                          }
+                          aria-label="Remove room"
+                          className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] transition hover:border-[var(--primary)] hover:text-[var(--primary)] disabled:cursor-not-allowed disabled:opacity-30"
+                        >
+                          <Minus size={14} />
+                        </button>
+
+                        <span className="w-5 text-center text-sm tabular-nums">
+                          {roomCount}
+                        </span>
+
+                        <button
+                          type="button"
+                          onClick={() => setRoomCount(roomCount + 1)}
+                          disabled={roomCount >= maxRoomCount}
+                          aria-label="Add room"
                           className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] transition hover:border-[var(--primary)] hover:text-[var(--primary)] disabled:cursor-not-allowed disabled:opacity-30"
                         >
                           <Plus size={14} />
@@ -1301,9 +1416,10 @@ const RoomDetailContent = () => {
                     <span className="text-[var(--muted)]">
                       {formatCurrency(room.price)} × {nights}{" "}
                       {nights === 1 ? "night" : "nights"}
+                      {roomCount > 1 && ` × ${roomCount} rooms`}
                     </span>
 
-                    <span>{formatCurrency(room.price * nights)}</span>
+                    <span>{formatCurrency(totalPrice)}</span>
                   </div>
 
                   <div className="flex items-center justify-between text-xs">
@@ -1326,7 +1442,8 @@ const RoomDetailContent = () => {
                   </p>
 
                   <p className="mt-2 text-[10px] text-[var(--muted)]">
-                    {nights} {nights === 1 ? "night" : "nights"} · 1 room
+                    {nights} {nights === 1 ? "night" : "nights"} · {roomCount}{" "}
+                    {roomCount === 1 ? "room" : "rooms"}
                   </p>
                 </div>
 
@@ -1335,8 +1452,17 @@ const RoomDetailContent = () => {
                 </p>
               </div>
 
-              {/* ADD TO CART / VIEW CART */}
-              {isInCart ? (
+              {(availabilityError || searchFitNote) && (
+                <p
+                  role="status"
+                  className="mt-6 rounded-2xl border border-[var(--primary)]/30 bg-[var(--primary)]/5 px-4 py-3 text-[10px] leading-[1.7] text-[var(--foreground)]"
+                >
+                  {availabilityError || searchFitNote}
+                </p>
+              )}
+
+              {/* ADD TO CART / UPDATE CART / VIEW CART */}
+              {cartMatch === "same" ? (
                 <Link
                   href="/cart"
                   className="group mt-7 flex w-full items-center justify-between rounded-full border border-[var(--foreground)] bg-[var(--foreground)] px-6 py-3 text-[9px] uppercase tracking-[0.17em] text-[var(--background)] transition-opacity duration-300 hover:opacity-85"
@@ -1348,17 +1474,36 @@ const RoomDetailContent = () => {
                   </span>
                 </Link>
               ) : (
-                <button
-                  type="button"
-                  onClick={handleAddToCart}
-                  className="group mt-7 flex w-full items-center justify-between rounded-full border border-[var(--foreground)] px-6 py-3 text-[9px] uppercase tracking-[0.17em] text-[var(--foreground)] transition-all duration-300 hover:bg-[var(--foreground)] hover:text-[var(--background)]"
-                >
-                  <span>Add to cart</span>
+                <>
+                  <button
+                    type="button"
+                    onClick={handleAddToCart}
+                    disabled={Boolean(availabilityError)}
+                    className="group mt-7 flex w-full items-center justify-between rounded-full border border-[var(--foreground)] px-6 py-3 text-[9px] uppercase tracking-[0.17em] text-[var(--foreground)] transition-all duration-300 hover:bg-[var(--foreground)] hover:text-[var(--background)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-[var(--foreground)]"
+                  >
+                    <span>
+                      {cartMatch === "overlap" ? "Update cart" : "Add to cart"}
+                    </span>
 
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--primary)]/10 transition-colors group-hover:bg-white/10">
-                    <Plus size={16} />
-                  </span>
-                </button>
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--primary)]/10 transition-colors group-hover:bg-white/10">
+                      <Plus size={16} />
+                    </span>
+                  </button>
+
+                  {/* This room is already in the cart for overlapping dates */}
+                  {cartMatch === "overlap" && (
+                    <p className="mt-3 text-center text-[10px] leading-[1.7] text-[var(--muted)]">
+                      This room is already in your cart for overlapping dates.
+                      Updating replaces it.{" "}
+                      <Link
+                        href="/cart"
+                        className="text-[var(--primary)] underline underline-offset-2"
+                      >
+                        View cart
+                      </Link>
+                    </p>
+                  )}
+                </>
               )}
 
               {cartMessage && (

@@ -14,6 +14,7 @@ import {
   Users,
 } from "lucide-react";
 import { formatCurrency } from "../components/Currency";
+import { getRoomInventory, getRoomsLeft } from "@/app/utils/roomAvailability";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -119,6 +120,60 @@ const formatDate = (date: string) => {
   });
 };
 
+const getLocalToday = () => {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(
+    now.getDate(),
+  ).padStart(2, "0")}`;
+};
+
+const plural = (count: number, one: string, many: string) =>
+  `${count} ${count === 1 ? one : many}`;
+
+// Opens the room page with this stay filled in, so it can be changed there
+const getEditStayHref = (item: CartItem) =>
+  `/rooms/${item.roomId}?${new URLSearchParams({
+    checkIn: item.checkIn,
+    checkOut: item.checkOut,
+    adults: String(item.adults),
+    children: String(item.children),
+    rooms: String(item.rooms),
+  }).toString()}`;
+
+// Why a stay can't be booked as it is, or "" when it can
+const getStayIssue = (item: CartItem, cartItems: CartItem[], today: string) => {
+  if (getRoomInventory(item.roomId) === 0) {
+    return "This room is no longer offered. Please remove it.";
+  }
+
+  if (item.checkIn < today) {
+    return "These dates have passed. Edit the stay or remove it.";
+  }
+
+  // Other stays of the same room in this cart share its rooms
+  const otherStays = cartItems.filter(
+    (other) => other.id !== item.id && String(other.roomId) === String(item.roomId),
+  );
+  const roomsLeft = getRoomsLeft(
+    item.roomId,
+    item.checkIn,
+    item.checkOut,
+    otherStays,
+  );
+
+  if (roomsLeft === 0) {
+    return "This room is now fully booked for these dates. Edit the stay or remove it.";
+  }
+
+  if (item.rooms > roomsLeft) {
+    return `Only ${plural(roomsLeft, "room", "rooms")} of this type ${
+      roomsLeft === 1 ? "is" : "are"
+    } left for these dates. Edit the stay or remove it.`;
+  }
+
+  return "";
+};
+
 const CartPage = () => {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [cartLoaded, setCartLoaded] = useState(false);
@@ -132,6 +187,20 @@ const CartPage = () => {
   });
   const [guestErrors, setGuestErrors] = useState<GuestDetailErrors>({});
   const [submittedEmail, setSubmittedEmail] = useState("");
+  const [today, setToday] = useState("");
+
+  // Re-checked on every render, so a stay booked in another tab shows up here
+  const stayIssues = useMemo(
+    () =>
+      Object.fromEntries(
+        cartItems.map((item) => [
+          item.id,
+          today ? getStayIssue(item, cartItems, today) : "",
+        ]),
+      ),
+    [cartItems, today],
+  );
+  const hasStayIssues = Object.values(stayIssues).some(Boolean);
 
   const handleGuestChange = (field: keyof GuestDetails, value: string) => {
     setGuestDetails((current) => ({ ...current, [field]: value }));
@@ -145,6 +214,20 @@ const CartPage = () => {
   const handleBookRooms = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (cartItems.length === 0) return;
+
+    // Check availability again right before booking
+    const currentToday = getLocalToday();
+    const hasIssueNow = cartItems.some((item) =>
+      getStayIssue(item, cartItems, currentToday),
+    );
+
+    if (hasIssueNow) {
+      setToday(currentToday);
+      setBookingError(
+        "Some stays need attention before booking. Please edit or remove them.",
+      );
+      return;
+    }
 
     // The hotel needs a way to reply, so contact details are required
     const errors = validateGuestDetails(guestDetails);
@@ -213,7 +296,16 @@ const CartPage = () => {
         const savedCart = localStorage.getItem("hotelCart");
         const parsedCart = savedCart ? JSON.parse(savedCart) : [];
 
-        setCartItems(Array.isArray(parsedCart) ? parsedCart : []);
+        // Stays saved before multi-room booking have no room count: that was 1
+        setCartItems(
+          Array.isArray(parsedCart)
+            ? parsedCart.map((item: CartItem) => ({
+                ...item,
+                rooms: Number(item.rooms) || 1,
+              }))
+            : [],
+        );
+        setToday(getLocalToday());
       } catch {
         setCartItems([]);
       } finally {
@@ -390,7 +482,7 @@ const CartPage = () => {
                 >
                   {/* ROOM IMAGE */}
                   <Link
-                    href={`/rooms/${item.roomId}`}
+                    href={getEditStayHref(item)}
                     className="group relative block h-[220px] overflow-hidden rounded-[20px] bg-[var(--surface)] sm:h-[190px]"
                   >
                     <img
@@ -410,7 +502,7 @@ const CartPage = () => {
                           </p>
 
                           <Link
-                            href={`/rooms/${item.roomId}`}
+                            href={getEditStayHref(item)}
                             className={`${cormorant.className} block text-3xl leading-tight transition-colors hover:text-[var(--primary)] sm:text-4xl`}
                           >
                             {item.roomName}
@@ -474,9 +566,9 @@ const CartPage = () => {
                               Guests
                             </p>
                             <p className="mt-1 text-xs">
-                              {item.adults} adults
+                              {plural(item.adults, "adult", "adults")}
                               {item.children > 0
-                                ? `, ${item.children} children`
+                                ? `, ${plural(item.children, "child", "children")}`
                                 : ""}
                             </p>
                           </div>
@@ -510,13 +602,34 @@ const CartPage = () => {
                         </p>
 
                         <p className="mt-1 text-[9px] text-[var(--muted)]">
-                          {item.rooms} room(s) × {item.nights} night(s)
+                          {plural(item.rooms, "room", "rooms")} ×{" "}
+                          {plural(item.nights, "night", "nights")}
                         </p>
                       </div>
 
                       <p className={`${cormorant.className} text-3xl`}>
                         {formatCurrency(item.totalPrice)}
                       </p>
+                    </div>
+
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                      {stayIssues[item.id] ? (
+                        <p
+                          role="alert"
+                          className="text-[10px] leading-[1.7] text-red-500"
+                        >
+                          {stayIssues[item.id]}
+                        </p>
+                      ) : (
+                        <span />
+                      )}
+
+                      <Link
+                        href={getEditStayHref(item)}
+                        className="text-[9px] uppercase tracking-[0.15em] text-[var(--primary)] underline-offset-4 hover:underline"
+                      >
+                        Edit stay
+                      </Link>
                     </div>
                   </div>
                 </article>
@@ -658,12 +771,13 @@ const CartPage = () => {
                   </span>
                 </button>
 
-                {bookingError && (
+                {(bookingError || hasStayIssues) && (
                   <p
                     role="alert"
                     className="mt-3 text-center text-xs text-red-500"
                   >
-                    {bookingError}
+                    {bookingError ||
+                      "Some stays need attention before booking. Please edit or remove them."}
                   </p>
                 )}
               </form>
