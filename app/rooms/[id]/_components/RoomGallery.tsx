@@ -42,8 +42,8 @@ export default function RoomGallery({ roomName, photos }: RoomGalleryProps) {
 
   return (
     <>
-      <section className="py-4 lg:py-6 border-b border-[var(--border)]">
-        <div>
+      <section className="py-4 lg:flex lg:min-h-0 lg:flex-col lg:py-6 border-b border-[var(--border)]">
+        <div className="lg:flex lg:min-h-0 lg:flex-col">
           {/* MOBILE / TABLET: ONE COVER PHOTO */}
           <div className="lg:hidden">
             <button
@@ -71,7 +71,7 @@ export default function RoomGallery({ roomName, photos }: RoomGalleryProps) {
           </div>
 
           {/* DESKTOP: EDITORIAL GRID */}
-          <div className="hidden lg:grid lg:h-[640px] lg:grid-cols-12 lg:grid-rows-2 lg:gap-4">
+          <div className="hidden lg:grid lg:h-[640px] lg:min-h-[360px] lg:grid-cols-12 lg:grid-rows-2 lg:gap-4">
             {/* FEATURED PHOTO */}
             <button
               type="button"

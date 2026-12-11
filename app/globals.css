@@ -22,6 +22,11 @@
   --hero-privacy-h: clamp(480px, 100svh - 150px, 650px);
   /* journal: two-line title above the featured story */
   --hero-featured-h: clamp(300px, 100svh - 360px, 560px);
+
+  /* Screen height left under the 65px navbar (minus breathing room). Heroes
+     whose heading can wrap to any number of lines cap their heading + media
+     block at this and let the media shrink into whatever is left. */
+  --below-nav-h: calc(100svh - 65px - 1rem);
 }
 
 :root {

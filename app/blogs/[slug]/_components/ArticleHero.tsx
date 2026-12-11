@@ -10,8 +10,11 @@ import { detailedBlogPageData } from "@/app/data/blogDetailData";
  */
 export default function ArticleHero({ post }: { post: BlogPost }) {
   return (
-    <>
-      <section className="pt-10 lg:pt-15">
+    // On desktop, title + cover + byline stay on the first screen: the
+    // block is capped at the space under the navbar and the cover shrinks
+    // to fit however many lines the title takes
+    <div className="lg:flex lg:max-h-[var(--below-nav-h)] lg:flex-col">
+      <section className="pt-10 lg:shrink-0 lg:pt-15">
         <div className="mx-auto max-w-[1450px]">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
             <div className="lg:col-span-10">
@@ -26,9 +29,9 @@ export default function ArticleHero({ post }: { post: BlogPost }) {
         </div>
       </section>
 
-      <section className="mt-5">
-        <div className="mx-auto max-w-[1500px]">
-          <div className="relative h-[var(--hero-media-h)] overflow-hidden rounded-4xl">
+      <section className="mt-5 lg:flex lg:min-h-0 lg:flex-col">
+        <div className="mx-auto max-w-[1500px] lg:flex lg:min-h-0 lg:w-full lg:flex-col">
+          <div className="relative h-[var(--hero-media-h)] overflow-hidden rounded-4xl lg:min-h-[280px]">
             <Image
               src={post.image}
               alt={post.title}
@@ -50,7 +53,7 @@ export default function ArticleHero({ post }: { post: BlogPost }) {
             </div>
           </div>
 
-          <div className="mt-8 flex justify-between border-t border-[var(--border)] pt-3 sm:gap-5">
+          <div className="mt-8 flex justify-between border-t border-[var(--border)] pt-3 sm:gap-5 lg:shrink-0">
             <p className=" text-xs font-medium">{post.author}</p>
 
             <div className="flex gap-3 lg:gap-10">
@@ -67,6 +70,6 @@ export default function ArticleHero({ post }: { post: BlogPost }) {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

@@ -14,7 +14,7 @@ const { intro } = detailedRoomPageContent;
  */
 export default function RoomIntro({ room }: { room: Room }) {
   return (
-    <section className="pt-10 lg:pt-15">
+    <section className="pt-10 lg:shrink-0 lg:pt-15">
       <div className="flex flex-col justify-between gap-4 lg:gap-7 lg:flex-row lg:items-end">
         <div>
           <h1

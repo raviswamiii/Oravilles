@@ -193,9 +193,13 @@ async function RoomDetailContent({ params }: Props) {
       <JsonLd data={roomOfferJsonLd(room, getDescription(room))} />
       <JsonLd data={breadcrumbs} />
 
-      <RoomIntro room={room} />
+      {/* On desktop, title + photo grid stay on the first screen: capped at
+          the space under the navbar, the grid shrinks to fit long names */}
+      <div className="lg:flex lg:max-h-[var(--below-nav-h)] lg:flex-col">
+        <RoomIntro room={room} />
 
-      <RoomGallery roomName={room.name} photos={getRoomPhotos(room)} />
+        <RoomGallery roomName={room.name} photos={getRoomPhotos(room)} />
+      </div>
 
       {/* ROOM DETAILS + BOOKING */}
       <section className="grid grid-cols-1 gap-5 lg:gap-12 py-10 lg:grid-cols-[1fr_420px]">
