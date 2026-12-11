@@ -85,7 +85,7 @@ const addDays = (date: string, days: number) => {
   return getLocalDate(result);
 };
 
-const sectionHeadingClass = `${cormorant.className} text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.05] tracking-tight text-[var(--foreground)] max-sm:text-center`;
+const sectionHeadingClass = `${cormorant.className} text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.05] tracking-tight text-[var(--foreground)]`;
 
 const RoomDetailContent = () => {
   const params = useParams();
@@ -1758,7 +1758,7 @@ const RoomDetailContent = () => {
           <div className="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div>
               <h2
-                className={`${cormorant.className} text-4xl font-medium leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl max-sm:text-center`}
+                className={`${cormorant.className} text-4xl font-medium leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl`}
               >
                 Guest reviews<span className="text-[var(--primary)]">.</span>
               </h2>

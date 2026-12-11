@@ -22,7 +22,7 @@ const cormorant = Cormorant_Garamond({
   weight: ["400", "500", "600"],
 });
 
-const sectionHeadingClass = `${cormorant.className} font-medium leading-[0.95] tracking-tight text-[var(--foreground)] max-sm:text-center`;
+const sectionHeadingClass = `${cormorant.className} font-medium leading-[0.95] tracking-tight text-[var(--foreground)]`;
 
 const categoryIcons: Record<string, React.ElementType> = {
   "All Questions": Sparkles,

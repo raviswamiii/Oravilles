@@ -38,7 +38,7 @@ const cormorant = Cormorant_Garamond({
   weight: ["400", "500", "600"],
 });
 
-const sectionHeadingClass = `${cormorant.className} text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.05] tracking-tight text-[var(--foreground)] max-sm:text-center`;
+const sectionHeadingClass = `${cormorant.className} text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.05] tracking-tight text-[var(--foreground)]`;
 
 const RoomsPage = () => {
   const searchParams = useSearchParams();
@@ -331,7 +331,7 @@ const RoomsPage = () => {
       {/* Room Collection */}
       <section id="room-collection" className="w-full pt-12 lg:py-15 lg:mt-10">
         {/* Heading */}
-        <div className="text-center sm:text-start">
+        <div>
           <h2 className={`${sectionHeadingClass}`}>
             {roomsCollectionContent.heading}
           </h2>

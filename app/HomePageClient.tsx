@@ -42,9 +42,7 @@ const cormorant = Cormorant_Garamond({
   weight: ["400", "500", "600"],
 });
 
-const sectionHeadingBaseClass = `${cormorant.className} text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.05] tracking-tight text-[var(--foreground)]`;
-// Section headings center on phones; the editorial slideshow keeps the base (left) style
-const sectionHeadingClass = `${sectionHeadingBaseClass} max-sm:text-center`;
+const sectionHeadingClass = `${cormorant.className} text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.05] tracking-tight text-[var(--foreground)]`;
 
 const HomePage = () => {
   // Live room rating (built-in + visitor reviews), same as the room page
@@ -1758,7 +1756,7 @@ const HomePage = () => {
             className="editorial-slide-content order-2 flex flex-col w-fit items-start lg:order-1"
           >
             {/* Heading */}
-            <h2 className={`${sectionHeadingBaseClass} max-w-[550px]`}>
+            <h2 className={`${sectionHeadingClass} max-w-[550px]`}>
               {currentSlide.title}
               <span className="block italic text-[var(--primary)]">
                 {currentSlide.highlight}
@@ -1964,7 +1962,7 @@ const HomePage = () => {
               <p
                 id="newsletter-error"
                 role="alert"
-                className="mt-2 text-xs text-red-500 max-sm:text-center"
+                className="mt-2 text-xs text-red-500"
               >
                 {newsletterError}
               </p>
@@ -1995,7 +1993,7 @@ const HomePage = () => {
 
           {/* Privacy Note */}
           {!isSubscribed && (
-            <p className="mt-3 text-center text-xs leading-5 tracking-wide text-[var(--foreground)]/45 sm:mt-1 sm:text-left">
+            <p className="mt-3 text-xs leading-5 tracking-wide text-[var(--foreground)]/45 sm:mt-1">
               {homeNewsletterData.description}
             </p>
           )}

@@ -20,7 +20,7 @@ const cormorant = Cormorant_Garamond({
   weight: ["400", "500", "600"],
 });
 
-const sectionHeadingClass = `${cormorant.className} text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.05] tracking-tight text-[var(--foreground)] max-sm:text-center`;
+const sectionHeadingClass = `${cormorant.className} text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.05] tracking-tight text-[var(--foreground)]`;
 
 const TermsAndConditionsPageClient = () => {
   return (
@@ -122,7 +122,7 @@ const TermsAndConditionsPageClient = () => {
           <div className="mb-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div>
               <h2
-                className={`${cormorant.className} text-4xl tracking-[-0.025em] sm:text-5xl max-sm:text-center`}
+                className={`${cormorant.className} text-4xl tracking-[-0.025em] sm:text-5xl`}
               >
                 Terms & Conditions
               </h2>

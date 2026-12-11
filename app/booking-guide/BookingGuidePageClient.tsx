@@ -19,7 +19,7 @@ const cormorant = Cormorant_Garamond({
   weight: ["400", "500", "600"],
 });
 
-const sectionHeadingClass = `${cormorant.className} text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.05] tracking-tight text-[var(--foreground)] max-sm:text-center`;
+const sectionHeadingClass = `${cormorant.className} text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.05] tracking-tight text-[var(--foreground)]`;
 const featureHeadingClass = `${cormorant.className} text-3xl sm:text-4xl lg:text-5xl font-medium leading-[1.05] tracking-tight text-[var(--foreground)]`;
 
 const BookingGuidePageClient = () => {
