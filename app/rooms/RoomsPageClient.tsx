@@ -128,6 +128,26 @@ const RoomsPage = () => {
 
   const [hasAppliedRoomFilters, setHasAppliedRoomFilters] = useState(false);
 
+  // A minimum above the maximum can never match, so flag it instead of filtering
+  const priceRangeError =
+    minPrice !== "" && maxPrice !== "" && minPrice > maxPrice
+      ? "Minimum price can't be higher than maximum price."
+      : "";
+
+  const priceBoxStateClass = priceRangeError
+    ? "border-red-500 focus-within:border-red-500"
+    : "border-[var(--border)] focus-within:border-[var(--primary)]/60";
+
+  const applyFilters = (minPriceInputId: string) => {
+    if (priceRangeError) {
+      document.getElementById(minPriceInputId)?.focus();
+      return;
+    }
+
+    setHasAppliedRoomFilters(true);
+    setIsFilterOpen(false);
+  };
+
   const filteredRooms = rooms.filter((room) => {
     // Category
     const matchesCategory =
@@ -137,10 +157,11 @@ const RoomsPage = () => {
     const matchesLocation =
       activeLocation === "All Locations" || room.location === activeLocation;
 
-    // Price
+    // Price (ignored while the range is invalid; the filter panel shows the error)
     const matchesPrice =
-      (minPrice === "" || room.price >= minPrice) &&
-      (maxPrice === "" || room.price <= maxPrice);
+      priceRangeError !== "" ||
+      ((minPrice === "" || room.price >= minPrice) &&
+        (maxPrice === "" || room.price <= maxPrice));
 
     // Rating
     const matchesRating = getRoomRating(room.id) >= minRating;
@@ -173,6 +194,11 @@ const RoomsPage = () => {
       matchesHomepageDestination
     );
   });
+
+  // Homepage search criteria only apply until rooms-page filters are applied
+  const isHomepageSearchActive =
+    !hasAppliedRoomFilters &&
+    (hasDateSearch || hasGuestSearch || Boolean(searchedDestination));
 
   const activeFilterCount =
     Number(minPrice === "" || minPrice > MIN_ROOM_PRICE) +
@@ -445,7 +471,7 @@ const RoomsPage = () => {
 
                     <div className="grid grid-cols-2 gap-3">
                       {/* MINIMUM PRICE */}
-                      <div className="flex h-11 justify-between items-center rounded-lg border border-[var(--border)] bg-[var(--background)] pl-3 pr-2 transition-colors focus-within:border-[var(--primary)]/60">
+                      <div className={`flex h-11 justify-between items-center rounded-lg border bg-[var(--background)] pl-3 pr-2 transition-colors ${priceBoxStateClass}`}>
                         <div>
                           <label
                             htmlFor="min-room-price"
@@ -475,6 +501,10 @@ const RoomsPage = () => {
                               }}
                               className="w-full min-w-0 bg-transparent text-sm font-semibold tabular-nums text-[var(--foreground)] outline-none appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                               aria-label="Minimum price"
+                              aria-invalid={Boolean(priceRangeError)}
+                              aria-describedby={
+                                priceRangeError ? "price-range-error" : undefined
+                              }
                             />
                           </div>
                         </div>
@@ -525,7 +555,7 @@ const RoomsPage = () => {
                       </div>
 
                       {/* MAXIMUM PRICE */}
-                      <div className="flex h-11 justify-between items-center rounded-lg border border-[var(--border)] bg-[var(--background)] pl-3 pr-2 transition-colors focus-within:border-[var(--primary)]/60">
+                      <div className={`flex h-11 justify-between items-center rounded-lg border bg-[var(--background)] pl-3 pr-2 transition-colors ${priceBoxStateClass}`}>
                         <div>
                           <label
                             htmlFor="max-room-price"
@@ -555,6 +585,10 @@ const RoomsPage = () => {
                               }}
                               className="w-full min-w-0 bg-transparent text-sm font-semibold tabular-nums text-[var(--foreground)] outline-none appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                               aria-label="Maximum price"
+                              aria-invalid={Boolean(priceRangeError)}
+                              aria-describedby={
+                                priceRangeError ? "price-range-error" : undefined
+                              }
                             />
                           </div>
                         </div>
@@ -604,6 +638,16 @@ const RoomsPage = () => {
                         </div>
                       </div>
                     </div>
+
+                    {priceRangeError && (
+                      <p
+                        id="price-range-error"
+                        role="alert"
+                        className="text-[11px] text-red-500"
+                      >
+                        {priceRangeError}
+                      </p>
+                    )}
                   </div>
 
                   {/* GUEST RATING */}
@@ -688,10 +732,7 @@ const RoomsPage = () => {
                     </button>
 
                     <button
-                      onClick={() => {
-                        setHasAppliedRoomFilters(true);
-                        setIsFilterOpen(false);
-                      }}
+                      onClick={() => applyFilters("min-room-price")}
                       className="group flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[var(--primary)] px-5 text-xs font-semibold text-white transition-all duration-300 hover:brightness-110"
                     >
                       Apply
@@ -758,7 +799,7 @@ const RoomsPage = () => {
 
                         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                           {/* MINIMUM PRICE */}
-                          <div className="flex h-12 min-w-0 items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--background)] pl-3 pr-2 transition-colors focus-within:border-[var(--primary)]/60">
+                          <div className={`flex h-12 min-w-0 items-center justify-between rounded-xl border bg-[var(--background)] pl-3 pr-2 transition-colors ${priceBoxStateClass}`}>
                             <div className="min-w-0 flex-1">
                               <label
                                 htmlFor="mobile-min-room-price"
@@ -788,6 +829,12 @@ const RoomsPage = () => {
                                   }}
                                   className="w-full min-w-0 bg-transparent text-sm font-semibold tabular-nums text-[var(--foreground)] outline-none appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                                   aria-label="Minimum price"
+                                  aria-invalid={Boolean(priceRangeError)}
+                                  aria-describedby={
+                                    priceRangeError
+                                      ? "mobile-price-range-error"
+                                      : undefined
+                                  }
                                 />
                               </div>
                             </div>
@@ -840,7 +887,7 @@ const RoomsPage = () => {
                           </div>
 
                           {/* MAXIMUM PRICE */}
-                          <div className="flex h-12 min-w-0 items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--background)] pl-3 pr-2 transition-colors focus-within:border-[var(--primary)]/60">
+                          <div className={`flex h-12 min-w-0 items-center justify-between rounded-xl border bg-[var(--background)] pl-3 pr-2 transition-colors ${priceBoxStateClass}`}>
                             <div className="min-w-0 flex-1">
                               <label
                                 htmlFor="mobile-max-room-price"
@@ -868,6 +915,12 @@ const RoomsPage = () => {
                                   }}
                                   className="w-full min-w-0 bg-transparent text-sm font-semibold tabular-nums text-[var(--foreground)] outline-none appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                                   aria-label="Maximum price"
+                                  aria-invalid={Boolean(priceRangeError)}
+                                  aria-describedby={
+                                    priceRangeError
+                                      ? "mobile-price-range-error"
+                                      : undefined
+                                  }
                                 />
                               </div>
                             </div>
@@ -919,6 +972,16 @@ const RoomsPage = () => {
                             </div>
                           </div>
                         </div>
+
+                        {priceRangeError && (
+                          <p
+                            id="mobile-price-range-error"
+                            role="alert"
+                            className="mt-3 text-xs text-red-500"
+                          >
+                            {priceRangeError}
+                          </p>
+                        )}
                       </div>
 
                       {/* GUEST RATING */}
@@ -1024,10 +1087,7 @@ const RoomsPage = () => {
 
                       <button
                         type="button"
-                        onClick={() => {
-                          setHasAppliedRoomFilters(true);
-                          setIsFilterOpen(false);
-                        }}
+                        onClick={() => applyFilters("mobile-min-room-price")}
                         className="flex flex-[1.5] items-center justify-center gap-2 rounded-2xl bg-[var(--primary)] py-4 text-sm font-semibold text-white shadow-lg transition hover:brightness-90 active:scale-[0.98]"
                       >
                         Apply Filters
@@ -1167,9 +1227,9 @@ const RoomsPage = () => {
             </h3>
 
             <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-[var(--foreground)]/55">
-              We couldn't find rooms matching your destination, dates, and guest
-              requirements. Try adjusting your search or exploring another
-              location.
+              {isHomepageSearchActive
+                ? "We couldn't find rooms matching your search and filters. Try changing your destination, dates or guests, or widening your filters."
+                : "No rooms match your current filters. Try widening the price range, lowering the rating or guest count, or choosing another location or category."}
             </p>
 
             <button
