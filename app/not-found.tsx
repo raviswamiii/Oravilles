@@ -1,16 +1,12 @@
 import Link from "next/link";
-import { Cormorant_Garamond } from "next/font/google";
+import { cormorant } from "@/app/lib/fonts";
 import { ArrowUpRight } from "lucide-react";
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
 
 export const metadata = {
   title: "Page not found",
 };
 
+/** 404 page with links back home and to the rooms. Static. */
 export default function NotFound() {
   return (
     <main className="flex min-h-[70svh] items-center justify-center py-16">

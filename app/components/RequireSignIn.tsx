@@ -2,8 +2,9 @@
 
 import React from "react";
 import { UserRound } from "lucide-react";
-import { useAuthState } from "@/app/utils/auth";
-import { SignInLinks } from "./SignInPrompt";
+import { useAuthState } from "@/app/lib/auth";
+import { SignInLinks } from "@/app/components/SignInPrompt";
+import { signInPromptContent } from "@/app/data/authData";
 
 type RequireSignInProps = {
   // Why an account is needed, e.g. "Please sign in to view your cart."
@@ -11,16 +12,18 @@ type RequireSignInProps = {
   children: React.ReactNode;
 };
 
-// Account pages (cart, wishlist, bookings) only show their content to a
-// signed-in user. Anyone else sees a short note with sign-in links and
-// stays on the page; nobody is redirected.
+/**
+ * Gate for account pages (cart, wishlist, bookings): renders children for
+ * a signed-in user; anyone else sees a short note with sign-in links and
+ * stays on the page. Nobody is redirected. Stateless (reads auth state).
+ */
 const RequireSignIn = ({ message, children }: RequireSignInProps) => {
   const { user, ready } = useAuthState();
 
   if (!ready) {
     return (
       <main className="flex min-h-[70svh] items-center justify-center">
-        <p className="text-xs text-[var(--muted)]">Loading…</p>
+        <p className="text-xs text-[var(--muted)]">{signInPromptContent.loading}</p>
       </main>
     );
   }
@@ -33,7 +36,7 @@ const RequireSignIn = ({ message, children }: RequireSignInProps) => {
             <UserRound size={20} strokeWidth={1.6} />
           </span>
           <h1 className="mb-2 text-xl font-medium text-[var(--foreground)]">
-            Sign in required
+            {signInPromptContent.title}
           </h1>
           <p className="mb-7 text-sm leading-6 text-[var(--foreground)]/65">
             {message}

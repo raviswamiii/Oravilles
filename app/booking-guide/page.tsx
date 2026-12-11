@@ -1,23 +1,25 @@
 import type { Metadata } from "next";
 
-import { BRAND_NAME } from "../components/brand";
-import { SITE_URL } from "@/lib/site";
+import { BRAND_NAME } from "@/app/lib/brand";
+import { absoluteUrl, breadcrumbJsonLd } from "@/app/lib/seo";
+import JsonLd from "@/app/components/JsonLd";
 import { bookingGuidePageData } from "@/app/data/bookingGuideData";
 
-import BookingGuidePageClient from "./BookingGuidePageClient";
+import GuideHero from "@/app/booking-guide/_components/GuideHero";
+import BookingJourney from "@/app/booking-guide/_components/BookingJourney";
+import BookingEssentials from "@/app/booking-guide/_components/BookingEssentials";
+import GuideFinalCta from "@/app/booking-guide/_components/GuideFinalCta";
 
-const canonicalUrl = `${SITE_URL}/booking-guide`;
+const PATH = "/booking-guide";
+const canonicalUrl = absoluteUrl(PATH);
+const pageTitle = `Hotel Booking Guide | ${BRAND_NAME}`;
 
-const bookingGuideDescription =
-  "Learn how to book your next stay with Oravilles. Explore our simple booking process, choose your dates, review reservation details and prepare for your getaway.";
+const bookingGuideDescription = `Learn how to book your next stay with ${BRAND_NAME}. Explore our simple booking process, choose your dates, review reservation details and prepare for your getaway.`;
 
-const heroImageUrl = new URL(
-  bookingGuidePageData.hero.image,
-  SITE_URL,
-).toString();
+const heroImageUrl = absoluteUrl(bookingGuidePageData.hero.image);
 
 export const metadata: Metadata = {
-  title: { absolute: `Hotel Booking Guide | ${BRAND_NAME}` },
+  title: { absolute: pageTitle },
   description: bookingGuideDescription,
 
   keywords: [
@@ -37,7 +39,7 @@ export const metadata: Metadata = {
 
   openGraph: {
     type: "website",
-    title: `Hotel Booking Guide | ${BRAND_NAME}`,
+    title: pageTitle,
     description: bookingGuideDescription,
     url: canonicalUrl,
     siteName: BRAND_NAME,
@@ -51,7 +53,7 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: `Hotel Booking Guide | ${BRAND_NAME}`,
+    title: pageTitle,
     description: bookingGuideDescription,
     images: [heroImageUrl],
   },
@@ -67,6 +69,21 @@ export const metadata: Metadata = {
   },
 };
 
+const breadcrumbs = breadcrumbJsonLd([
+  { name: "Home", path: "/" },
+  { name: "Booking Guide", path: PATH },
+]);
+
+/** Booking guide: static sections composed on the server. */
 export default function BookingGuidePage() {
-  return <BookingGuidePageClient />;
+  return (
+    <main>
+      <JsonLd data={breadcrumbs} />
+
+      <GuideHero />
+      <BookingJourney />
+      <BookingEssentials />
+      <GuideFinalCta />
+    </main>
+  );
 }

@@ -9,8 +9,9 @@ import {
   type SignInPromptDetail,
   getSignInHref,
   setSignInReason,
-} from "@/app/utils/auth";
-import { useEscapeKey } from "@/app/utils/useEscapeKey";
+} from "@/app/lib/auth";
+import { useEscapeKey } from "@/app/hooks/useEscapeKey";
+import { signInPromptContent } from "@/app/data/authData";
 
 type SignInLinksProps = {
   message: string;
@@ -18,7 +19,7 @@ type SignInLinksProps = {
   onChoose?: () => void;
 };
 
-// "Sign in" / "Create account" buttons that bring the visitor back afterwards
+/** "Sign in" / "Create account" buttons that bring the visitor back afterwards. */
 export const SignInLinks = ({
   message,
   returnTo,
@@ -37,22 +38,24 @@ export const SignInLinks = ({
         onClick={handleChoose}
         className="flex h-11 w-full items-center justify-center whitespace-nowrap rounded-full bg-[var(--primary)] px-4 text-[10px] font-semibold uppercase tracking-[0.14em] sm:flex-1 text-[var(--on-primary)] transition hover:brightness-95"
       >
-        Sign in
+        {signInPromptContent.signIn}
       </Link>
       <Link
         href={getSignInHref(returnTo, "signup")}
         onClick={handleChoose}
         className="flex h-11 w-full items-center justify-center whitespace-nowrap rounded-full border border-[var(--border)] px-4 text-[10px] font-semibold uppercase tracking-[0.14em] sm:flex-1 text-[var(--foreground)] transition hover:border-[var(--primary)] hover:text-[var(--primary)]"
       >
-        Create account
+        {signInPromptContent.createAccount}
       </Link>
     </div>
   );
 };
 
-// Small popup shown when a signed-out visitor tries something that needs an
-// account (wishlist, add to cart, reviews). They stay on the page unless
-// they pick a link.
+/**
+ * Small popup shown when a signed-out visitor tries something that needs
+ * an account (wishlist, add to cart, reviews). Owns the open prompt; it
+ * closes on Esc, the backdrop, a link choice or leaving the page.
+ */
 const SignInPrompt = () => {
   const pathname = usePathname();
   const [prompt, setPrompt] = useState<SignInPromptDetail | null>(null);
@@ -76,11 +79,13 @@ const SignInPrompt = () => {
     return () => window.removeEventListener(SIGN_IN_PROMPT_EVENT, open);
   }, []);
 
-  // Leaving the page closes it
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+  // Leaving the page closes it. Adjusting state during render (not in an
+  // effect) means the old prompt never paints on the new page.
+  const [promptPathname, setPromptPathname] = useState(pathname);
+  if (promptPathname !== pathname) {
+    setPromptPathname(pathname);
     setPrompt(null);
-  }, [pathname]);
+  }
 
   useEscapeKey(prompt !== null, close);
 
@@ -125,7 +130,7 @@ const SignInPrompt = () => {
         <button
           type="button"
           onClick={close}
-          aria-label="Close sign-in message"
+          aria-label={signInPromptContent.closeLabel}
           className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full text-[var(--foreground)]/50 transition hover:bg-[var(--background)] hover:text-[var(--primary)]"
         >
           <X size={16} />
@@ -136,7 +141,7 @@ const SignInPrompt = () => {
         </span>
 
         <h2 id="sign-in-prompt-title" className="mb-1.5 text-lg font-medium">
-          Sign in required
+          {signInPromptContent.title}
         </h2>
         <p
           id="sign-in-prompt-message"

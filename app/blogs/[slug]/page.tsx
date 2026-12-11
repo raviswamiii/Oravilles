@@ -1,10 +1,21 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { BRAND_NAME } from "../../components/brand";
-import { SITE_URL } from "@/lib/site";
-import { blogPosts } from "@/app/data/blogPosts";
-import BlogDetailPageClient from "./BlogDetailPageClient";
+import { BRAND_NAME } from "@/app/lib/brand";
+import { absoluteUrl, breadcrumbJsonLd, truncateAtWord } from "@/app/lib/seo";
+import JsonLd from "@/app/components/JsonLd";
+import { blogPosts, type BlogPost } from "@/app/data/blogPostsData";
+import {
+  blogPostPath,
+  blogPostingJsonLd,
+  toIsoDate,
+} from "@/app/blogs/_lib/blogStructuredData";
+import { getPostBySlug, getRelatedPosts } from "@/app/blogs/_lib/relatedPosts";
+
+import ArticleHero from "@/app/blogs/[slug]/_components/ArticleHero";
+import ArticleBody from "@/app/blogs/[slug]/_components/ArticleBody";
+import RelatedStories from "@/app/blogs/[slug]/_components/RelatedStories";
+import ArticleClosing from "@/app/blogs/[slug]/_components/ArticleClosing";
 
 export const instant = false;
 
@@ -13,6 +24,13 @@ type BlogPageProps = {
     slug: string;
   }>;
 };
+
+/** Meta description: the excerpt, or the opening paragraphs as a fallback. */
+const getDescription = (post: BlogPost) =>
+  truncateAtWord(
+    post.excerpt ||
+      post.content.flatMap((section) => section.paragraphs).join(" "),
+  );
 
 // Generate static routes for all blog articles
 export function generateStaticParams() {
@@ -26,8 +44,7 @@ export async function generateMetadata({
   params,
 }: BlogPageProps): Promise<Metadata> {
   const { slug } = await params;
-
-  const post = blogPosts.find((item) => item.slug === slug);
+  const post = getPostBySlug(slug);
 
   if (!post) {
     return {
@@ -40,33 +57,14 @@ export async function generateMetadata({
   }
 
   const title = `${post.title} | ${BRAND_NAME}`;
-
-  const description =
-    post.excerpt ||
-    post.content
-      .flatMap((section) => section.paragraphs)
-      .join(" ")
-      .slice(0, 160);
-
-  const imageUrl = post.image
-    ? new URL(post.image, SITE_URL).toString()
-    : undefined;
-
-  const canonicalUrl = `${SITE_URL}/blogs/${post.slug}`;
+  const description = getDescription(post);
+  const imageUrl = post.image ? absoluteUrl(post.image) : undefined;
+  const canonicalUrl = absoluteUrl(blogPostPath(post));
+  const publishedTime = toIsoDate(post.date);
 
   return {
     title: { absolute: title },
     description,
-
-    keywords: [
-      post.title,
-      post.category,
-      post.author,
-      "travel inspiration",
-      "luxury travel",
-      "hospitality",
-      "travel journal",
-    ],
 
     alternates: {
       canonical: canonicalUrl,
@@ -79,14 +77,8 @@ export async function generateMetadata({
       url: canonicalUrl,
       authors: [post.author],
       section: post.category,
-      images: imageUrl
-        ? [
-            {
-              url: imageUrl,
-              alt: post.title,
-            },
-          ]
-        : [],
+      ...(publishedTime && { publishedTime }),
+      images: imageUrl ? [{ url: imageUrl, alt: post.title }] : [],
     },
 
     twitter: {
@@ -108,15 +100,35 @@ export async function generateMetadata({
   };
 }
 
-// Blog Detail Page
+/** One journal article: static sections composed on the server. */
 export default async function BlogDetailPage({ params }: BlogPageProps) {
   const { slug } = await params;
-
-  const post = blogPosts.find((item) => item.slug === slug);
+  const post = getPostBySlug(slug);
 
   if (!post) {
     notFound();
   }
 
-  return <BlogDetailPageClient slug={slug} />;
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    ...blogPostingJsonLd(post, getDescription(post)),
+  };
+
+  const breadcrumbs = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Blogs", path: "/blogs" },
+    { name: post.title, path: blogPostPath(post) },
+  ]);
+
+  return (
+    <main>
+      <JsonLd data={articleJsonLd} />
+      <JsonLd data={breadcrumbs} />
+
+      <ArticleHero post={post} />
+      <ArticleBody post={post} />
+      <RelatedStories posts={getRelatedPosts(post)} />
+      <ArticleClosing />
+    </main>
+  );
 }

@@ -2,11 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import Navbar from "./Navbar";
-import Footer from "./Footer";
-import AuthBanner from "./AuthBanner";
-import SignInPrompt from "./SignInPrompt";
-import { useSmoothScroll } from "@/app/utils/useSmoothScroll";
+import Navbar from "@/app/components/Navbar";
+import Footer from "@/app/components/Footer";
+import AuthBanner from "@/app/components/AuthBanner";
+import SignInPrompt from "@/app/components/SignInPrompt";
+import { useSmoothScroll } from "@/app/hooks/useSmoothScroll";
 
 // Next.js scrolls the new page's first element into view, which leaves the
 // sticky navbar's height (and any top margin) still scrolled. Go fully to the
@@ -38,6 +38,11 @@ const useScrollToTopOnNavigate = (pathname: string) => {
   }, [pathname]);
 };
 
+/**
+ * Client shell around every page: navbar, auth banner, sign-in prompt and
+ * footer (left out on the full-screen sign-in / sign-up pages), plus
+ * scroll-to-top on navigation and smooth wheel scrolling.
+ */
 export default function LayoutContent({
   children,
 }: {

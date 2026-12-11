@@ -1,4 +1,5 @@
-import HeroImage from "@/public/HomePageImages/HeroImage.png";
+import HeroImage from "@/public/HomePageImages/HeroImage.webp";
+import { BRAND_NAME } from "@/app/lib/brand";
 
 // ============================================
 // 1. HERO SECTION
@@ -9,6 +10,91 @@ export const homeHeroData = {
   title: "Dream Stay",
   image: HeroImage,
   imageAlt: "Luxury hotel and hospitality experience",
+};
+
+// ============================================
+// 1b. HERO SEARCH (desktop bar + phone sheet)
+// ============================================
+
+const plural = (count: number, one: string, many: string) =>
+  `${count} ${count === 1 ? one : many}`;
+
+export const homeSearchData = {
+  mobilePrompt: "Start your search...",
+  searchButtonLabel: "Search stays",
+  openSheetLabel: "Open stay search",
+
+  destination: {
+    label: "Choose Destination",
+    placeholder: "Where to?",
+    popularHeading: "POPULAR DESTINATIONS",
+  },
+
+  dates: {
+    label: "Select Dates",
+    placeholder: "Check-in / Check-out",
+    popoverTitle: "Choose Your Stay",
+    checkIn: "Check-in",
+    checkOut: "Check-out",
+    emptyValue: "Select date",
+    apply: "Apply Dates",
+  },
+
+  guests: {
+    label: "Choose Occupancy",
+    popoverTitle: "Guests & Rooms",
+    popoverDescription: "Choose who is joining your stay.",
+    apply: "Apply",
+    decreaseLabel: (field: string) => `Fewer ${field.toLowerCase()}`,
+    increaseLabel: (field: string) => `More ${field.toLowerCase()}`,
+    summary: (guests: number, rooms: number) =>
+      `${guests} Guests, ${rooms} ${rooms === 1 ? "Room" : "Rooms"}`,
+    // Each room needs at least one adult (enforced in GuestCounters)
+    fields: {
+      adults: { label: "Adults", description: "Age 18 or above" },
+      children: { label: "Children", description: "Age 0–17" },
+      rooms: { label: "Rooms", description: "At least one adult per room" },
+    },
+  },
+
+  error: {
+    title: "Almost there!",
+    closeLabel: "Close error message",
+  },
+
+  sheet: {
+    label: "Search your stay",
+    title: "Find your escape",
+    description: "Let's plan your perfect stay.",
+    closeLabel: "Close search panel",
+    destinationHeading: "DESTINATION",
+    destinationPlaceholder: "Where would you like to go?",
+    matchingDestinations: "Matching destinations",
+    availableDestinations: "Available destinations",
+    noMatches: "No matching destinations found.",
+    stayHeading: "YOUR STAY",
+    emptyDate: "Add date",
+    guestsHeading: "GUESTS & ROOMS",
+    submit: "Search Stays",
+  },
+
+  errors: {
+    missingDestination: "Please select a destination.",
+    missingDates: "Please select your check-in and check-out dates.",
+    invalidRange: "Check-out date must be after check-in date.",
+    noAdults: "At least one adult is required.",
+    noRooms: "Please select at least one room.",
+    noListings: (destination: string) =>
+      `We currently have no listed rooms in ${destination}. Please choose another destination.`,
+    hotelTooSmall: (destination: string, hotelRooms: number) =>
+      `Our ${destination} hotel has ${hotelRooms} rooms in total. Please choose fewer rooms or another destination.`,
+    hotelTooFewBeds: (destination: string, rooms: number, partySize: number) =>
+      `${plural(rooms, "room", "rooms")} in ${destination} can sleep up to ${partySize} guests. Please add rooms or reduce your guest count.`,
+    notEnoughLeft: (destination: string, roomsLeft: number) =>
+      `Only ${plural(roomsLeft, "room is", "rooms are")} left in ${destination} for your dates. Please choose fewer rooms, other dates or another destination.`,
+    notEnoughBedsLeft: (destination: string, rooms: number, partySize: number) =>
+      `The rooms left in ${destination} for your dates can sleep up to ${partySize} guests in ${plural(rooms, "room", "rooms")}. Please add rooms, try other dates or choose another destination.`,
+  },
 };
 
 // ============================================
@@ -117,6 +203,8 @@ export const featuredExperiencesData = {
   promotion: {
     title: "Make Every Stay Special",
     description: "Discover experiences that make every stay special.",
+    href: "/rooms",
+    linkLabel: "Explore all rooms",
   },
 };
 
@@ -132,6 +220,22 @@ export const hotelCollectionData = {
     "Beautiful spaces, thoughtful details and destinations worth travelling for. Find a place that feels like it was made just for you.",
 
   trendingHeading: "Top trending stays worldwide",
+
+  featuredLabel: "Featured Stay",
+  priceLabel: "Starting from",
+  perNightLabel: "Per night",
+
+  panelHeading: "A little more",
+  panelHighlightedHeading: "than just a stay.",
+  handpickedLabel: "Handpicked stays",
+  ctaLabel: "Find your perfect stay",
+  ctaHref: "/rooms#room-collection",
+
+  allLocationsTab: "All Locations",
+  viewAllLabel: "View all stays",
+  emptyTitle: "No stays found",
+  emptyDescription: "Explore another destination.",
+  wishlistSignInMessage: "Please sign in to save rooms to your wishlist.",
 };
 
 // ============================================
@@ -184,6 +288,9 @@ export const editorialHotelsData = [
 export const editorialShowcaseData = {
   eyebrow: "A NEW WAY TO EXPERIENCE HOSPITALITY",
   captionLabel: "DISCOVER EXTRAORDINARY PLACES",
+  carouselLabel: `${BRAND_NAME} stories`,
+  ctaLabel: "DISCOVER OUR COLLECTION",
+  ctaHref: "/rooms#room-collection",
 
   slides: [
     {
@@ -234,4 +341,16 @@ export const homeNewsletterData = {
   highlightedTitle: "straight to your inbox.",
   description:
     "Travel inspiration and exclusive offers, straight to your inbox.",
+
+  inputLabel: "Email address",
+  placeholder: "Enter Email Address",
+  submitLabel: "Subscribe",
+  errors: {
+    empty: "Please enter your email address.",
+    invalid: "Please enter a valid email address, e.g. name@example.com.",
+  },
+  success: {
+    title: "Thank you for subscribing!",
+    description: "You will receive updates about our latest stays and offers.",
+  },
 };

@@ -1,3 +1,5 @@
+import { BRAND_NAME } from "@/app/lib/brand";
+
 // =========================================================
 // 1. HERO SECTION
 // =========================================================
@@ -56,7 +58,10 @@ export const aboutUsStory = {
     heading: "Thoughtful stays. Meaningful moments.",
 
     description:
-      "We bring beautiful places and thoughtful hospitality together to make every journey feel special.",
+      `At ${BRAND_NAME}, We bring beautiful places and thoughtful hospitality together to make every journey feel special.`,
+
+    ctaText: "Explore Our Stays",
+    ctaHref: "/rooms#room-collection",
 
     image: {
       src: "/AboutUsPageImages/OurApproach.jpg",
@@ -102,6 +107,9 @@ export const aboutUsValues = {
 export const aboutUsExperiences = {
   heading: "More than a destination.",
   highlightedHeading: "A feeling to remember.",
+
+  // Label over the large featured image
+  featuredLabel: "THE HIGHLIGHT",
 
   experiences: [
     {
@@ -161,4 +169,7 @@ export const aboutUsBrandStatement = {
 export const aboutUsFinalSection = {
   heading: "Your next beautiful",
   highlightedHeading: "escape awaits.",
+
+  ctaText: "Explore Our Collection",
+  ctaHref: "/rooms#room-collection",
 };

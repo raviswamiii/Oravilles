@@ -1,20 +1,42 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Palette, Check, ChevronDown } from "lucide-react";
-import { useEscapeKey } from "@/app/utils/useEscapeKey";
+import { useEscapeKey } from "@/app/hooks/useEscapeKey";
+import {
+  DEFAULT_THEME,
+  THEME_STORAGE_KEY,
+  THEMES as themes,
+} from "@/app/data/themesData";
 
-const themes = [
-  { id: "earth", name: "Warm Earth", color: "#7b4d31" },
-  { id: "ocean", name: "Ocean Blue", color: "#3562b0" },
-  { id: "forest", name: "Forest Green", color: "#4d6752" },
-  { id: "purple", name: "Royal Purple", color: "#704c9e" },
-  { id: "rose", name: "Rose Pink", color: "#9d404d" },
-  { id: "dark", name: "Midnight Dark", color: "#d19b65" },
-];
+// The active theme lives on <html data-theme>, set before paint by the
+// script in layout.tsx. Reading it as an external store keeps the picker
+// in sync without a setState-in-effect, and the server snapshot keeps
+// hydration stable.
+const subscribeToTheme = (onChange: () => void) => {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+  return () => observer.disconnect();
+};
+const readTheme = () => document.documentElement.dataset.theme ?? DEFAULT_THEME;
+const readServerTheme = () => DEFAULT_THEME;
+
+// Switches the theme and remembers it. Changing the attribute re-renders
+// the picker through the store subscription above.
+const applyTheme = (theme: string) => {
+  document.documentElement.dataset.theme = theme;
+  localStorage.setItem(THEME_STORAGE_KEY, theme);
+};
 
 export default function ChangeTheme() {
-  const [selected, setSelected] = useState("earth");
+  const selected = useSyncExternalStore(
+    subscribeToTheme,
+    readTheme,
+    readServerTheme,
+  );
   const [open, setOpen] = useState(false);
   const themeRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -23,15 +45,6 @@ export default function ChangeTheme() {
     setOpen(false);
     triggerRef.current?.focus({ preventScroll: true });
   });
-
-  useEffect(() => {
-    const saved = localStorage.getItem("website-theme") || "earth";
-
-    const validThemes = themes.map((theme) => theme.id);
-    const activeTheme = validThemes.includes(saved) ? saved : "earth";
-
-    setSelected(activeTheme);
-  }, []);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -49,12 +62,6 @@ export default function ChangeTheme() {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
-
-  const changeTheme = (theme: string) => {
-    setSelected(theme);
-    document.documentElement.dataset.theme = theme;
-    localStorage.setItem("website-theme", theme);
-  };
 
   return (
     <div ref={themeRef} className="relative">
@@ -87,7 +94,7 @@ export default function ChangeTheme() {
                 type="button"
                 aria-pressed={selected === theme.id}
                 onClick={() => {
-                  changeTheme(theme.id);
+                  applyTheme(theme.id);
                   setOpen(false);
                 }}
                 className="flex w-full items-center justify-between rounded-xl px-2.5 py-2.5 text-xs text-[var(--foreground)] transition hover:bg-[var(--background)] sm:px-3 sm:py-3 sm:text-sm"

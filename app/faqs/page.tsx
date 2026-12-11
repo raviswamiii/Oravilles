@@ -1,36 +1,38 @@
 import type { Metadata } from "next";
 
-import { BRAND_NAME } from "../components/brand";
-import { SITE_URL } from "@/lib/site";
-import { faqsPageData } from "../data/faqs";
+import { BRAND_NAME } from "@/app/lib/brand";
+import { absoluteUrl, breadcrumbJsonLd } from "@/app/lib/seo";
+import JsonLd from "@/app/components/JsonLd";
+import { faqsPageData } from "@/app/data/faqsData";
 
-import FAQsPageClient from "./FAQsPageClient";
+import FaqHero from "@/app/faqs/_components/FaqHero";
+import FaqHelpDesk from "@/app/faqs/_components/FaqHelpDesk";
+import FaqSidebar from "@/app/faqs/_components/FaqSidebar";
+import FaqBottomCta from "@/app/faqs/_components/FaqBottomCta";
 
 // =====================================================
 // FAQ PAGE SEO METADATA
 // =====================================================
 
-const canonicalUrl = `${SITE_URL}/faqs`;
+const PATH = "/faqs";
+const canonicalUrl = absoluteUrl(PATH);
+const pageTitle = `Frequently Asked Questions | ${BRAND_NAME}`;
 
 const faqDescription =
   "Find answers to frequently asked questions about hotel reservations, accommodation, payments, cancellations, booking changes and guest support.";
 
-const faqKeywords = [
-  "hotel booking FAQs",
-  "frequently asked questions",
-  "hotel reservations",
-  "hotel booking help",
-  "hotel cancellation policy",
-  "hotel payment information",
-  "guest accommodation questions",
-  ...faqsPageData.map((faq) => faq.question),
-  ...Array.from(new Set(faqsPageData.map((faq) => faq.category))),
-];
-
 export const metadata: Metadata = {
-  title: { absolute: `Frequently Asked Questions | ${BRAND_NAME}` },
+  title: { absolute: pageTitle },
   description: faqDescription,
-  keywords: faqKeywords,
+  keywords: [
+    "hotel booking FAQs",
+    "frequently asked questions",
+    "hotel reservations",
+    "hotel booking help",
+    "hotel cancellation policy",
+    "hotel payment information",
+    "guest accommodation questions",
+  ],
 
   alternates: {
     canonical: canonicalUrl,
@@ -38,7 +40,7 @@ export const metadata: Metadata = {
 
   openGraph: {
     type: "website",
-    title: `Frequently Asked Questions | ${BRAND_NAME}`,
+    title: pageTitle,
     description: faqDescription,
     url: canonicalUrl,
     siteName: BRAND_NAME,
@@ -46,7 +48,7 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary",
-    title: `Frequently Asked Questions | ${BRAND_NAME}`,
+    title: pageTitle,
     description: faqDescription,
   },
 
@@ -61,6 +63,46 @@ export const metadata: Metadata = {
   },
 };
 
+// =====================================================
+// STRUCTURED DATA
+// =====================================================
+
+const faqPageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  url: canonicalUrl,
+  mainEntity: faqsPageData.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
+    },
+  })),
+};
+
+const breadcrumbs = breadcrumbJsonLd([
+  { name: "Home", path: "/" },
+  { name: "FAQs", path: PATH },
+]);
+
+// =====================================================
+// FAQ PAGE
+// =====================================================
+
+/**
+ * FAQ page. Hero, sidebar and closing CTA are static; the searchable,
+ * filterable accordion is the only client component.
+ */
 export default function FAQsPage() {
-  return <FAQsPageClient />;
+  return (
+    <main className="overflow-x-clip">
+      <JsonLd data={faqPageJsonLd} />
+      <JsonLd data={breadcrumbs} />
+
+      <FaqHero />
+      <FaqHelpDesk sidebar={<FaqSidebar />} />
+      <FaqBottomCta />
+    </main>
+  );
 }

@@ -1,4 +1,4 @@
-import { getBuiltInRating } from "./roomReviews";
+import { getBuiltInRating } from "@/app/data/roomReviewsData";
 
 // ============================================================
 // ROOMS PAGE — HERO SECTION
@@ -227,8 +227,11 @@ export const rooms = [
 // ROOMS PAGE — LOCATIONS
 // ============================================================
 
+/** First entry of the location filter; matches every room. */
+export const ALL_LOCATIONS = "All Locations";
+
 export const roomLocations = [
-  "All Locations",
+  ALL_LOCATIONS,
   "Italy",
   "Japan",
   "Australia",
@@ -245,6 +248,78 @@ export const guestExperienceContent = {
   highlightedHeading: "with us.",
   bottomMessage:
     "The finest memories are the ones we create together. We look forward to welcoming you.",
+  /** Small caption beside the guest name on the featured story. */
+  reviewBadge: "GUEST REVIEW",
+};
+
+// ============================================================
+// ROOMS PAGE — FILTERS (category tabs, location, price/rating/guests)
+// ============================================================
+
+export const roomFilterContent = {
+  allCategories: "All Rooms",
+  allLocations: ALL_LOCATIONS,
+
+  filtersButton: "Filters",
+  /** Accessible name of both the inline (xl) panel and the phone sheet. */
+  panelLabel: "Room filters",
+
+  priceHeading: "Price per night",
+  minPriceLabel: "Minimum price",
+  maxPriceLabel: "Maximum price",
+  decreaseMinPrice: "Decrease minimum price",
+  increaseMinPrice: "Increase minimum price",
+  decreaseMaxPrice: "Decrease maximum price",
+  increaseMaxPrice: "Increase maximum price",
+
+  ratingHeading: "Guest rating",
+  ratingOptions: [
+    { label: "Any", value: 0 },
+    { label: "4.0+", value: 4 },
+    { label: "4.5+", value: 4.5 },
+  ],
+
+  guestsHeading: "Guests",
+  minGuestsLabel: "Minimum guests",
+  minGuestsHint: "Number of guests staying",
+  decreaseGuests: "Decrease guests",
+  increaseGuests: "Increase guests",
+
+  // Inline panel (xl and up)
+  reset: "Reset filters",
+  apply: "Apply",
+
+  // Bottom sheet (below xl)
+  sheetTitle: "Refine your stay",
+  sheetDescription: "Customize your room preferences.",
+  sheetClose: "Close filters",
+  sheetReset: "Reset",
+  sheetApply: "Apply Filters",
+
+  errors: {
+    negativePrice: "Prices can't be negative.",
+    invertedRange: "Minimum price can't be higher than maximum price.",
+  },
+};
+
+// ============================================================
+// ROOMS PAGE — ROOM GRID
+// ============================================================
+
+export const roomGridContent = {
+  /** Accessible name of the link that covers each card. */
+  cardLinkLabel: (roomName: string) => `View and book ${roomName}`,
+  signInToSave: "Please sign in to save rooms to your wishlist.",
+};
+
+export const noRoomsContent = {
+  heading: "No Rooms Available",
+  /** Shown while the home-page search (destination, dates, guests) applies. */
+  searchMessage:
+    "We couldn't find rooms matching your search and filters. Try changing your destination, dates or guests, or widening your filters.",
+  filterMessage:
+    "No rooms match your current filters. Try widening the price range, lowering the rating or guest count, or choosing another location or category.",
+  resetLabel: "Reset Filters",
 };
 
 // ============================================================
@@ -282,3 +357,11 @@ export const guestReviews = [
     rating: 5,
   },
 ];
+
+// Copy for the shared RoomCard (home trending stays, rooms grid, related rooms)
+export const roomCardContent = {
+  favouriteLabel: (room: string) => `Toggle favourite for ${room}`,
+  guests: (guests: number) => `${guests} Guests`,
+  perNight: "/ night",
+  defaultLinkLabel: (room: string) => `Enquire about ${room}`,
+};

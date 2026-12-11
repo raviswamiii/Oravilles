@@ -1,8 +1,10 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "../lib/site";
-import { rooms } from "./data/roomsPageData";
-import { blogPosts } from "./data/blogPosts";
+import { SITE_URL } from "@/app/lib/site";
+import { rooms } from "@/app/data/roomsPageData";
+import { blogPosts } from "@/app/data/blogPostsData";
+import { toIsoDate } from "@/app/blogs/_lib/blogStructuredData";
 
+/** Every public, indexable page. Account and auth pages are left out. */
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     // Homepage
@@ -50,6 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Individual Blog Article Pages
     ...blogPosts.map((post) => ({
       url: `${SITE_URL}/blogs/${post.slug}`,
+      lastModified: toIsoDate(post.date),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),

@@ -3,6 +3,7 @@ import { Eye, LockKeyhole, UserRound } from "lucide-react";
 export const privacyPolicyBusiness = {
   legalName: "Your Legal Business Name",
   effectiveDate: "25 November 2026",
+  effectiveDateLabel: "Effective date",
 };
 
 // HERO CONTENT
@@ -15,6 +16,7 @@ export const privacyHero = {
   heading: ["Privacy is", "personal."],
   description:
     "We believe trust is built through transparency. Discover how we handle your information and the choices that remain yours.",
+  ctaText: "Read our privacy policy",
 };
 
 // PRIVACY PRINCIPLES
@@ -289,7 +291,21 @@ export const privacyContact = {
   heading: ["Questions about", "your privacy?"],
   description:
     "If you have a question, concern, or request about your personal information, our team is available to help.",
+  ctaText: "Get in touch",
 };
 
 // OTHER PAGE CONTENT
 export const privacyRelatedHeading = "Other policies";
+
+export const privacyRelatedLinks = [
+  {
+    title: "Terms & Conditions",
+    description: "The terms governing your use of our platform.",
+    href: "/terms-and-conditions",
+  },
+  {
+    title: "Booking Guide",
+    description: "Reservation, cancellation and refund guidelines.",
+    href: "/booking-guide",
+  },
+];

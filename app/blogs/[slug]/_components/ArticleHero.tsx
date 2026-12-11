@@ -1,0 +1,72 @@
+import Image from "next/image";
+import { CalendarDays, Clock3 } from "lucide-react";
+import { cormorant } from "@/app/lib/fonts";
+import type { BlogPost } from "@/app/data/blogPostsData";
+import { detailedBlogPageData } from "@/app/data/blogDetailData";
+
+/**
+ * Article opening: the title as the page's <h1>, the full-width cover
+ * image (LCP) with the tagline, and the author/date/read-time row. Static.
+ */
+export default function ArticleHero({ post }: { post: BlogPost }) {
+  return (
+    <>
+      <section className="pt-10 lg:pt-15">
+        <div className="mx-auto max-w-[1450px]">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
+            <div className="lg:col-span-10">
+              <h1
+                className={`${cormorant.className} font-bold lg:font-semibold text-[clamp(2.5rem,8vw,5.5rem)] leading-none`}
+              >
+                {post.title}
+                <span className="text-[var(--primary)]">.</span>
+              </h1>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mt-5">
+        <div className="mx-auto max-w-[1500px]">
+          <div className="relative h-[var(--hero-media-h)] overflow-hidden rounded-4xl">
+            <Image
+              src={post.image}
+              alt={post.title}
+              fill
+              loading="eager"
+              fetchPriority="high"
+              sizes="100vw"
+              className="object-cover"
+            />
+
+            <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+
+            <div className="absolute bottom-7 left-7 sm:bottom-12 sm:left-12">
+              <p
+                className={`${cormorant.className} text-4xl italic text-white sm:text-6xl`}
+              >
+                {detailedBlogPageData.heroTagline}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-8 flex justify-between border-t border-[var(--border)] pt-3 sm:gap-5">
+            <p className=" text-xs font-medium">{post.author}</p>
+
+            <div className="flex gap-3 lg:gap-10">
+              <span className=" flex items-center gap-2 text-xs">
+                <CalendarDays size={13} className="text-[var(--primary)]" />
+                {post.date}
+              </span>
+
+              <span className=" flex items-center gap-2 text-xs">
+                <Clock3 size={13} className="text-[var(--primary)]" />
+                {post.readTime}
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

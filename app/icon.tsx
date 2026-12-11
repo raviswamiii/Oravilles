@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { BRAND_NAME } from "@/app/components/brand";
+import { BRAND_NAME } from "@/app/lib/brand";
 
 export const size = {
   width: 64,

@@ -3,6 +3,9 @@ export const bookingGuidePageData = {
     image: "/BookingGuidePageImages/BookingGuideHero.jpg",
     imageAlt: "Beautiful secluded holiday cabin surrounded by nature",
     eyebrow: "Everything you need to know",
+    badge: "A simpler way to stay",
+    tagline: "Discover · Plan · Experience",
+    ctaText: "Explore the guide",
     title: "The art of",
     highlightedTitle: "booking well.",
     description:
@@ -17,6 +20,7 @@ export const bookingGuidePageData = {
         image: "/BookingGuidePageImages/Discovery.jpg",
         imageAlt: "Beautiful destination surrounded by mountains and nature",
         imageLabel: "The discovery",
+        actionLabel: "Explore places & properties",
         eyebrow: "First things first",
         title: "Find somewhere",
         highlightedTitle: "to fall for.",
@@ -28,6 +32,7 @@ export const bookingGuidePageData = {
         imageAlt:
           "Peaceful luxury accommodation overlooking a scenic landscape",
         imageLabel: "The planning",
+        actionLabel: "Select dates & guests",
         eyebrow: "Make it your own",
         title: "Choose your",
         highlightedTitle: "perfect moment.",
@@ -38,6 +43,7 @@ export const bookingGuidePageData = {
         image: "/BookingGuidePageImages/Details.jpg",
         imageAlt: "Elegant interior of a carefully designed accommodation",
         imageLabel: "The details",
+        actionLabel: "Review your reservation",
         eyebrow: "A moment to review",
         title: "Every detail,",
         highlightedTitle: "just right.",
@@ -48,6 +54,7 @@ export const bookingGuidePageData = {
         image: "/BookingGuidePageImages/Beginning.jpg",
         imageAlt: "Beautiful scenic destination ready to be explored",
         imageLabel: "The beginning",
+        actionLabel: "Your stay is within reach",
         eyebrow: "And just like that",
         title: "It's time to",
         highlightedTitle: "look forward.",
@@ -81,5 +88,8 @@ export const bookingGuidePageData = {
     highlightedTitle: "is to get away.",
     description:
       "Find somewhere special, make it yours and start looking forward to the moments ahead.",
+    ctaText: "Explore stays",
+    helpText: "Need a little help?",
+    helpLinkText: "Contact us",
   },
 };

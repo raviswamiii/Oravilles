@@ -21,24 +21,28 @@ export const contactUsPageData = {
 
     // Hotel email information
     email: {
+      label: "Email",
       address: "hello@example.com",
       description: "For general enquiries",
     },
 
     // Hotel phone information
     phone: {
+      label: "Phone",
       number: "+91 98765 43210",
       description: "Speak with our team",
     },
 
     // Hotel working days and hours
     workingHours: {
+      label: "Working hours",
       days: "Monday – Saturday",
       hours: "10:00 AM – 6:00 PM",
     },
 
     // Hotel social media information
     social: {
+      label: "Follow along",
       platform: "Instagram",
       url: "https://instagram.com/",
       description: "A little inspiration every day",
@@ -68,6 +72,9 @@ export const contactUsPageData = {
 
     heading: "Your next beautiful",
     highlight: "escape awaits.",
+
+    ctaText: "Explore our stays",
+    ctaHref: "/rooms#room-collection",
   },
 
   /* ==============================
@@ -79,6 +86,8 @@ export const contactUsPageData = {
 
     description:
       "From planning your stay to finding the right property, here are a few answers to help you get started.",
+
+    footnote: "Still have questions? We'd be happy to help.",
 
     // Hotel frequently asked questions and answers
     items: [
@@ -117,3 +126,42 @@ export const subjectOptions = [
   "Partnership enquiry",
   "Something else",
 ];
+
+/* ==============================
+   CONTACT FORM
+   LABELS, PLACEHOLDERS AND MESSAGES
+================================ */
+export const contactFormContent = {
+  fields: {
+    name: { label: "Your name", placeholder: "Enter your name" },
+    email: { label: "Email address", placeholder: "Enter your email" },
+    subject: {
+      label: "What can we help you with?",
+      placeholder: "Choose an enquiry type",
+      listLabel: "Enquiry type",
+    },
+    message: {
+      label: "Your message",
+      placeholder: "Tell us what you have in mind...",
+    },
+  },
+
+  privacyNote:
+    "Your details are safe with us. We'll only use them to respond to your enquiry.",
+
+  submit: "Send enquiry",
+  submitting: "Sending...",
+
+  successMessage: "Thank you! Your enquiry has been received successfully.",
+  errorMessage: "Something went wrong. Please try again.",
+
+  validation: {
+    nameRequired: "Please enter your name.",
+    nameTooShort: "Name must be at least 2 characters.",
+    emailRequired: "Please enter your email address.",
+    emailInvalid: "Please enter a valid email address, e.g. name@example.com.",
+    messageRequired: "Please enter your message.",
+    messageTooShort: (min: number) =>
+      `Message must be at least ${min} characters.`,
+  },
+};

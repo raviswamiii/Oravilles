@@ -1,16 +1,22 @@
 import type { Metadata } from "next";
 
-import { BRAND_NAME } from "../components/brand";
-import { SITE_URL } from "@/lib/site";
+import { BRAND_NAME } from "@/app/lib/brand";
+import { absoluteUrl, breadcrumbJsonLd } from "@/app/lib/seo";
+import JsonLd from "@/app/components/JsonLd";
 
-import TermsAndConditionsPageClient from "./TermsAndConditionsPageClient";
+import TermsHero from "@/app/terms-and-conditions/_components/TermsHero";
+import TermsContent from "@/app/terms-and-conditions/_components/TermsContent";
+import TermsRelatedLinks from "@/app/terms-and-conditions/_components/TermsRelatedLinks";
 
-const canonicalUrl = `${SITE_URL}/terms-and-conditions`;
+const PATH = "/terms-and-conditions";
+const canonicalUrl = absoluteUrl(PATH);
+const pageTitle = `Terms and Conditions | ${BRAND_NAME}`;
 
-const termsDescription = `Read the ${BRAND_NAME} Terms and Conditions to understand our hotel booking services, reservation requirements, payment conditions, cancellation policies and guest responsibilities.`;
+// Kept under 160 characters so search results show it in full
+const termsDescription = `Read the ${BRAND_NAME} Terms and Conditions covering our booking services, reservations, payments, cancellations and guest responsibilities.`;
 
 export const metadata: Metadata = {
-  title: { absolute: `Terms and Conditions | ${BRAND_NAME}` },
+  title: { absolute: pageTitle },
   description: termsDescription,
 
   keywords: [
@@ -29,7 +35,7 @@ export const metadata: Metadata = {
 
   openGraph: {
     type: "website",
-    title: `Terms and Conditions | ${BRAND_NAME}`,
+    title: pageTitle,
     description: termsDescription,
     url: canonicalUrl,
     siteName: BRAND_NAME,
@@ -37,7 +43,7 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary",
-    title: `Terms and Conditions | ${BRAND_NAME}`,
+    title: pageTitle,
     description: termsDescription,
   },
 
@@ -52,6 +58,20 @@ export const metadata: Metadata = {
   },
 };
 
+const breadcrumbs = breadcrumbJsonLd([
+  { name: "Home", path: "/" },
+  { name: "Terms and Conditions", path: PATH },
+]);
+
+/** Terms and conditions: static sections composed on the server. */
 export default function TermsAndConditionsPage() {
-  return <TermsAndConditionsPageClient />;
+  return (
+    <main>
+      <JsonLd data={breadcrumbs} />
+
+      <TermsHero />
+      <TermsContent />
+      <TermsRelatedLinks />
+    </main>
+  );
 }

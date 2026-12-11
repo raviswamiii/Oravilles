@@ -3,11 +3,15 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { CheckCircle2, X } from "lucide-react";
-import { AUTH_FLASH_EVENT, takeAuthFlash } from "@/app/utils/auth";
+import { AUTH_FLASH_EVENT, takeAuthFlash } from "@/app/lib/auth";
 
 const AUTO_HIDE_MS = 6000;
 
-// Shows one-time sign-in / sign-up / sign-out messages under the navbar
+/**
+ * One-time sign-in / sign-up / sign-out message under the navbar. Owns the
+ * message text; picks it up after navigation or when one is raised, and
+ * hides itself after a few seconds.
+ */
 const AuthBanner = () => {
   const pathname = usePathname();
   const [message, setMessage] = useState<string | null>(null);

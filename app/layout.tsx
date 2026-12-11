@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Suspense } from "react";
-import LayoutContent from "./components/LayoutContent";
-import { SITE_URL } from "../lib/site";
-import { BRAND_NAME } from "./components/brand";
+import LayoutContent from "@/app/components/LayoutContent";
+import { SITE_URL } from "@/app/lib/site";
+import { BRAND_NAME } from "@/app/lib/brand";
+import { manrope } from "@/app/lib/fonts";
+import {
+  DEFAULT_THEME,
+  THEME_STORAGE_KEY,
+  THEMES,
+} from "@/app/data/themesData";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -23,34 +29,30 @@ export const metadata: Metadata = {
   },
 };
 
+// Applies the saved colour theme before first paint so there is no flash
+// of the default theme. Built from static constants only (no user input).
+const themeBootScript = `(function () {
+  var fallback = ${JSON.stringify(DEFAULT_THEME)};
+  var valid = ${JSON.stringify(THEMES.map((theme) => theme.id))};
+  try {
+    var saved = localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});
+    document.documentElement.dataset.theme =
+      valid.indexOf(saved) !== -1 ? saved : fallback;
+  } catch (error) {
+    document.documentElement.dataset.theme = fallback;
+  }
+})();`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
+    <html
+      lang="en"
+      className={manrope.variable}
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+    >
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function () {
-                try {
-                  const theme = localStorage.getItem("website-theme") || "earth";
-                  const validThemes = [
-                    "earth",
-                    "ocean",
-                    "forest",
-                    "purple",
-                    "rose",
-                    "dark"
-                  ];
-
-                  document.documentElement.dataset.theme =
-                    validThemes.includes(theme) ? theme : "earth";
-                } catch (error) {
-                  document.documentElement.dataset.theme = "earth";
-                }
-              })();
-            `,
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
 
       <body>

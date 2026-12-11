@@ -1,0 +1,16 @@
+/**
+ * Renders schema.org structured data for search engines.
+ *
+ * `<` is escaped so a value containing `</script>` can never close the tag
+ * early, which keeps this safe even if the data one day comes from a CMS.
+ */
+export default function JsonLd({ data }: { data: Record<string, unknown> }) {
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(data).replace(/</g, "\\u003c"),
+      }}
+    />
+  );
+}

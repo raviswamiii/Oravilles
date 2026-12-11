@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
-import { BRAND_NAME } from "../components/brand";
-import { SITE_URL } from "@/lib/site";
-import CartPageClient from "./CartPageClient";
-import RequireSignIn from "../components/RequireSignIn";
+import { SITE_URL } from "@/app/lib/site";
+import { BRAND_NAME } from "@/app/lib/brand";
+import { cartSeo } from "@/app/data/cartData";
+import RequireSignIn from "@/app/components/RequireSignIn";
+import CartView from "@/app/cart/_components/CartView";
+import EmptyCart from "@/app/cart/_components/EmptyCart";
 
 const canonicalUrl = `${SITE_URL}/cart`;
 
+// A personal page: kept out of search results, links still followed
 export const metadata: Metadata = {
-  title: { absolute: `Your Cart | ${BRAND_NAME}` },
-  description:
-    "Review your selected stays, check your booking details, and submit your room booking request with ease.",
+  title: { absolute: cartSeo.title },
+  description: cartSeo.description,
   alternates: {
     canonical: canonicalUrl,
   },
@@ -23,24 +25,23 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    title: `Your Cart | ${BRAND_NAME}`,
-    description:
-      "Review your selected stays and booking details before submitting your booking request.",
+    title: cartSeo.title,
+    description: cartSeo.shareDescription,
     url: canonicalUrl,
     siteName: BRAND_NAME,
   },
   twitter: {
     card: "summary",
-    title: `Your Cart | ${BRAND_NAME}`,
-    description:
-      "Review your selected stays and booking details before submitting your booking request.",
+    title: cartSeo.title,
+    description: cartSeo.shareDescription,
   },
 };
 
+/** Cart page: the cart lives in the browser, so the body is a client island. */
 export default function CartPage() {
   return (
-    <RequireSignIn message="Please sign in to view your cart.">
-      <CartPageClient />
+    <RequireSignIn message={cartSeo.signInMessage}>
+      <CartView emptyState={<EmptyCart />} />
     </RequireSignIn>
   );
 }

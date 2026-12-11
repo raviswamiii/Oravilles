@@ -1,14 +1,16 @@
 import React from "react";
 import Link from "next/link";
-import { Cormorant_Garamond } from "next/font/google";
-import { BRAND_NAME } from "./brand";
+import { cormorant } from "@/app/lib/fonts";
+import { BRAND_NAME } from "@/app/lib/brand";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
+type LogoProps = {
+  name?: string;
+  /** "footer" uses the light-on-dark colours and a larger size. */
+  variant?: "default" | "footer";
+};
 
-const Logo = ({ name = BRAND_NAME, variant = "default" }) => {
+/** The ✦ brand wordmark, linking home. Stateless. */
+const Logo = ({ name = BRAND_NAME, variant = "default" }: LogoProps) => {
   const brandName = name.trim() || BRAND_NAME;
   const isFooter = variant === "footer";
 

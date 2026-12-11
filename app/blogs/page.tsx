@@ -1,32 +1,35 @@
 import type { Metadata } from "next";
-import { BRAND_NAME } from "../components/brand";
-import { SITE_URL } from "@/lib/site";
+import { BRAND_NAME } from "@/app/lib/brand";
+import { absoluteUrl, breadcrumbJsonLd, truncateAtWord } from "@/app/lib/seo";
+import JsonLd from "@/app/components/JsonLd";
+import { blogPosts, blogPageData } from "@/app/data/blogPostsData";
+import {
+  blogPostingJsonLd,
+  publisherJsonLd,
+} from "@/app/blogs/_lib/blogStructuredData";
 
-import { blogPosts, categories, blogPageData } from "@/app/data/blogPosts";
-
-import BlogPageClient from "./BlogPageClient";
+import BlogHero from "@/app/blogs/_components/BlogHero";
+import JournalCollection from "@/app/blogs/_components/JournalCollection";
+import BlogClosing from "@/app/blogs/_components/BlogClosing";
 
 // ============================================
 // BLOG PAGE SEO METADATA
 // ============================================
 
-const blogDescription = [
-  blogPageData.hero.title,
-  blogPageData.hero.highlight,
-  blogPageData.closingSection.description,
-  ...blogPosts.slice(0, 3).map((post) => post.excerpt),
-]
-  .filter(Boolean)
-  .join(" ")
-  .slice(0, 160);
+const PATH = "/blogs";
+const pageUrl = absoluteUrl(PATH);
+
+const blogDescription = truncateAtWord(
+  [
+    blogPageData.hero.title,
+    blogPageData.hero.highlight,
+    blogPageData.closingSection.description,
+    ...blogPosts.slice(0, 3).map((post) => post.excerpt),
+  ].join(" "),
+);
 
 const featuredPost = blogPosts.find((post) => post.featured) ?? blogPosts[0];
-
-const blogImage = featuredPost?.image;
-
-const blogImageUrl = blogImage
-  ? new URL(blogImage, SITE_URL).toString()
-  : undefined;
+const blogImageUrl = featuredPost ? absoluteUrl(featuredPost.image) : undefined;
 
 const blogTitle = `Stories Worth Travelling For | ${BRAND_NAME}`;
 
@@ -35,31 +38,17 @@ export const metadata: Metadata = {
 
   description: blogDescription,
 
-  keywords: [
-    ...categories.filter((category) => category !== "All Stories"),
-    ...blogPosts.map((post) => post.title),
-    "travel journal",
-    "travel inspiration",
-    "luxury travel",
-    "hospitality stories",
-  ],
-
   alternates: {
-    canonical: `${SITE_URL}/blogs`,
+    canonical: pageUrl,
   },
 
   openGraph: {
     type: "website",
     title: blogTitle,
     description: blogDescription,
-    url: `${SITE_URL}/blogs`,
+    url: pageUrl,
     images: blogImageUrl
-      ? [
-          {
-            url: blogImageUrl,
-            alt: featuredPost?.title ?? "Travel journal",
-          },
-        ]
+      ? [{ url: blogImageUrl, alt: featuredPost?.title ?? "Travel journal" }]
       : [],
   },
 
@@ -82,9 +71,41 @@ export const metadata: Metadata = {
 };
 
 // ============================================
+// STRUCTURED DATA
+// ============================================
+
+const blogJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  name: blogTitle,
+  description: blogDescription,
+  url: pageUrl,
+  publisher: publisherJsonLd,
+  blogPost: blogPosts.map((post) => blogPostingJsonLd(post)),
+};
+
+const breadcrumbs = breadcrumbJsonLd([
+  { name: "Home", path: "/" },
+  { name: "Blogs", path: PATH },
+]);
+
+// ============================================
 // BLOG PAGE
 // ============================================
 
+/**
+ * Journal listing. Hero and closing are static; only the filterable
+ * collection is a client component.
+ */
 export default function BlogPage() {
-  return <BlogPageClient />;
+  return (
+    <main>
+      <JsonLd data={blogJsonLd} />
+      <JsonLd data={breadcrumbs} />
+
+      <BlogHero />
+      <JournalCollection />
+      <BlogClosing />
+    </main>
+  );
 }

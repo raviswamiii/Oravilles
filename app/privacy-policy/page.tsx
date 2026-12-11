@@ -1,16 +1,23 @@
 import type { Metadata } from "next";
 
-import { BRAND_NAME } from "../components/brand";
-import { SITE_URL } from "@/lib/site";
+import { BRAND_NAME } from "@/app/lib/brand";
+import { absoluteUrl, breadcrumbJsonLd } from "@/app/lib/seo";
+import JsonLd from "@/app/components/JsonLd";
 
-import PrivacyPolicyPageClient from "./PrivacyPolicyPageClient";
+import PrivacyHero from "@/app/privacy-policy/_components/PrivacyHero";
+import PrivacyPrinciples from "@/app/privacy-policy/_components/PrivacyPrinciples";
+import PolicySections from "@/app/privacy-policy/_components/PolicySections";
+import PrivacyContact from "@/app/privacy-policy/_components/PrivacyContact";
+import RelatedPolicies from "@/app/privacy-policy/_components/RelatedPolicies";
 
-const canonicalUrl = `${SITE_URL}/privacy-policy`;
+const PATH = "/privacy-policy";
+const canonicalUrl = absoluteUrl(PATH);
+const pageTitle = `Privacy Policy | ${BRAND_NAME}`;
 
 const privacyDescription = `Read the ${BRAND_NAME} Privacy Policy to understand how we collect, use, store and protect personal information, manage cookies, and respect your privacy choices.`;
 
 export const metadata: Metadata = {
-  title: { absolute: `Privacy Policy | ${BRAND_NAME}` },
+  title: { absolute: pageTitle },
   description: privacyDescription,
 
   keywords: [
@@ -30,7 +37,7 @@ export const metadata: Metadata = {
 
   openGraph: {
     type: "website",
-    title: `Privacy Policy | ${BRAND_NAME}`,
+    title: pageTitle,
     description: privacyDescription,
     url: canonicalUrl,
     siteName: BRAND_NAME,
@@ -38,7 +45,7 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary",
-    title: `Privacy Policy | ${BRAND_NAME}`,
+    title: pageTitle,
     description: privacyDescription,
   },
 
@@ -53,6 +60,22 @@ export const metadata: Metadata = {
   },
 };
 
+const breadcrumbs = breadcrumbJsonLd([
+  { name: "Home", path: "/" },
+  { name: "Privacy Policy", path: PATH },
+]);
+
+/** Privacy policy: static sections composed on the server. */
 export default function PrivacyPolicyPage() {
-  return <PrivacyPolicyPageClient />;
+  return (
+    <main>
+      <JsonLd data={breadcrumbs} />
+
+      <PrivacyHero />
+      <PrivacyPrinciples />
+      <PolicySections />
+      <PrivacyContact />
+      <RelatedPolicies />
+    </main>
+  );
 }
