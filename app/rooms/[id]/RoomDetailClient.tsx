@@ -24,6 +24,15 @@ import {
   ChevronLeft,
   ChevronRight,
   Trash2,
+  Wifi,
+  AirVent,
+  Tv,
+  ShowerHead,
+  Coffee,
+  UtensilsCrossed,
+  LockKeyhole,
+  BrushCleaning,
+  type LucideIcon,
 } from "lucide-react";
 import { getWishlist, saveWishlist } from "@/app/utils/wishlist";
 import { useCurrentUser, useSignInGate } from "@/app/utils/auth";
@@ -44,6 +53,18 @@ import {
 } from "@/app/utils/roomReviews";
 import { useEscapeKey } from "@/app/utils/useEscapeKey";
 import { getRoomsLeft } from "@/app/utils/roomAvailability";
+
+// Icon for each roomAmenities entry in roomDetailContentData.ts
+const AMENITY_ICONS: Record<string, LucideIcon> = {
+  wifi: Wifi,
+  air: AirVent,
+  tv: Tv,
+  shower: ShowerHead,
+  coffee: Coffee,
+  dining: UtensilsCrossed,
+  safe: LockKeyhole,
+  housekeeping: BrushCleaning,
+};
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -900,8 +921,37 @@ const RoomDetailContent = () => {
             </div>
           </div>
 
+          {/* AMENITIES */}
+          <div className="mt-9">
+            <h3 className={`${cormorant.className} text-3xl font-medium`}>
+              What this room offers
+            </h3>
+
+            <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-4 sm:gap-x-6 xl:grid-cols-3">
+              {detailedRoomPageContent.roomAmenities.map((amenity) => {
+                const Icon = AMENITY_ICONS[amenity.icon] ?? Sparkles;
+
+                return (
+                  <li
+                    key={amenity.label}
+                    className="flex items-center gap-3 text-xs"
+                  >
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border)]">
+                      <Icon
+                        size={16}
+                        strokeWidth={1.4}
+                        className="text-[var(--primary)]"
+                      />
+                    </span>
+                    {amenity.label}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
           {/* GOOD TO KNOW */}
-          <div className="mt-4 lg:mt-9 rounded-[24px] border border-[var(--border)] bg-[var(--surface)] p-7 sm:p-9">
+          <div className="mt-9 rounded-[24px] border border-[var(--border)] bg-[var(--surface)] p-7 sm:p-9">
             <div className="mb-8 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--primary)]/10">
