@@ -178,7 +178,7 @@ const AboutPage = () => {
       <section className="relative left-1/2 flex w-screen -translate-x-1/2 editorial-showcase overflow-hidden px-[3vw] sm:px-[4vw] md:px-[6vw] lg:px-[8vw] xl:px-[10vw] py-10 lg:py-15 text-[var(--foreground)] transition-colors duration-500">
         <div className="mx-auto max-w-[1350px]">
           {/* Section Introduction */}
-          <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+          <div className="mb-4 grid gap-8 lg:mb-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
             <div>
               <p className="mb-5 text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--primary)]">
                 WHAT WE BELIEVE IN
@@ -195,7 +195,7 @@ const AboutPage = () => {
           </div>
 
           {/* Values List */}
-          <div className="border-t border-[var(--border)]">
+          <div>
             {aboutUsValues.values.map((item, index) => {
               const Icon = valueIcons[index] ?? Heart;
 
