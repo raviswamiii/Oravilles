@@ -35,6 +35,7 @@ export const bookingsPageContent = {
     question: "Cancel this booking?",
     confirm: "Yes, cancel",
     keep: "Keep booking",
+    closed: "Check-in date has passed, so this booking can no longer be cancelled.",
   },
 
   footnote:

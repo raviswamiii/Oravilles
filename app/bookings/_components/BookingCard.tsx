@@ -85,8 +85,10 @@ export default function BookingCard({
 }: BookingCardProps) {
   const isCancelled = booking.status === CANCELLED_STATUS;
   const firstCheckIn = booking.items.map((item) => item.checkIn).sort()[0];
-  // A stay can be cancelled until its first check-in day
-  const canCancel = !isCancelled && !!today && firstCheckIn > today;
+  // A stay can be cancelled up to and including its first check-in day
+  const canCancel = !isCancelled && !!today && firstCheckIn >= today;
+  // Pending, but the check-in day is already behind us
+  const isPastCancelWindow = !isCancelled && !!today && !canCancel;
 
   return (
     <article className="rounded-[26px] border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
@@ -143,6 +145,12 @@ export default function BookingCard({
             onConfirm={onConfirmCancel}
             onKeep={onKeep}
           />
+        )}
+
+        {isPastCancelWindow && (
+          <p className="max-w-[260px] text-[10px] leading-[1.7] text-[var(--muted)]">
+            {bookingsPageContent.cancel.closed}
+          </p>
         )}
       </div>
     </article>
