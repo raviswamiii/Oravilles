@@ -6,6 +6,9 @@ import { ArrowLeft, ArrowUpRight, Eye, EyeOff } from "lucide-react";
 import { Cormorant_Garamond } from "next/font/google";
 import { BRAND_NAME } from "@/app/components/brand";
 import { useRouter } from "next/navigation";
+import { setAuthFlash, signIn, signUp } from "@/app/utils/auth";
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -31,11 +34,28 @@ const SignIn = ({ mode }: AuthLayoutProps) => {
   const [acceptedTerms, setAcceptedTerms] = useState(false);
 
   const [error, setError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const router = useRouter();
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting) return;
     setError("");
+
+    if (isSignUp && name.trim().length < 2) {
+      setError("Please enter your full name.");
+      return;
+    }
+
+    if (!EMAIL_PATTERN.test(email.trim())) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+
+    if (password.length < 8) {
+      setError("Your password must be at least 8 characters.");
+      return;
+    }
 
     if (isSignUp && password !== confirmPassword) {
       setError("Your passwords do not match.");
@@ -47,7 +67,31 @@ const SignIn = ({ mode }: AuthLayoutProps) => {
       return;
     }
 
-    router.push("/");
+    setIsSubmitting(true);
+
+    try {
+      const result = isSignUp
+        ? await signUp(name, email, password)
+        : await signIn(email, password, rememberMe);
+
+      if (!result.ok) {
+        setError(result.error);
+        return;
+      }
+
+      const firstName = result.user.name.split(" ")[0];
+      setAuthFlash(
+        isSignUp
+          ? `Welcome, ${firstName}. Your account has been created and you are signed in.`
+          : `Welcome back, ${firstName}. You are signed in.`,
+      );
+
+      router.push("/");
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -292,9 +336,16 @@ const SignIn = ({ mode }: AuthLayoutProps) => {
               {/* Submit */}
               <button
                 type="submit"
-                className="group flex h-12 w-full items-center justify-center gap-3 rounded-xl bg-[var(--primary)] text-sm font-semibold text-white shadow-lg shadow-[var(--primary)]/15 transition duration-300 hover:-translate-y-0.5 hover:brightness-95 active:translate-y-0 sm:h-14"
+                disabled={isSubmitting}
+                className="group flex h-12 w-full items-center justify-center gap-3 rounded-xl bg-[var(--primary)] text-sm font-semibold text-white shadow-lg shadow-[var(--primary)]/15 transition duration-300 hover:-translate-y-0.5 hover:brightness-95 active:translate-y-0 disabled:cursor-wait disabled:opacity-70 sm:h-14"
               >
-                {isSignUp ? "Create Account" : "Sign In"}
+                {isSubmitting
+                  ? isSignUp
+                    ? "Creating account..."
+                    : "Signing in..."
+                  : isSignUp
+                    ? "Create Account"
+                    : "Sign In"}
 
                 <ArrowUpRight
                   size={18}

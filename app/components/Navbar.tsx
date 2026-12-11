@@ -1,15 +1,24 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { LogOut, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import ChangeTheme from "@/app/components/ChangeTheme";
+import { setAuthFlash, signOut, useCurrentUser } from "@/app/utils/auth";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
+  const currentUser = useCurrentUser();
+  const firstName = currentUser?.name.split(" ")[0];
+
+  const handleSignOut = () => {
+    signOut();
+    setAuthFlash("You have been signed out.");
+    setIsMenuOpen(false);
+  };
 
   // Close sidebar whenever the route changes
   useEffect(() => {
@@ -33,7 +42,8 @@ const Navbar = () => {
     { name: "Blogs", href: "/blogs", mainPage: true },
     { name: "Wishlist", href: "/wishlist" },
     { name: "Cart", href: "/cart" },
-    { name: "Login", href: "/sign-in" },
+    // Signed-in users get an account block with Sign out instead
+    ...(currentUser ? [] : [{ name: "Login", href: "/sign-in" }]),
   ];
   return (
     <div className="sticky top-0 z-40">
@@ -70,6 +80,12 @@ const Navbar = () => {
 
           {/* Right Controls */}
           <div className="flex items-center gap-3">
+            {firstName && (
+              <span className="hidden max-w-[140px] truncate text-xs text-[var(--foreground)]/70 md:inline">
+                Hi, {firstName}
+              </span>
+            )}
+
             <ChangeTheme />
 
             {/* Menu Button - Below LG Only */}
@@ -164,6 +180,31 @@ const Navbar = () => {
                 </Link>
               ))}
             </nav>
+
+            {/* Signed-in account */}
+            {currentUser && (
+              <div className="mt-10 rounded-2xl border border-[var(--primary)]/15 bg-[var(--surface)] p-5">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[var(--primary)]">
+                  Signed in as
+                </p>
+                <p className="mt-3 truncate text-sm font-medium">
+                  {currentUser.name}
+                </p>
+                <p className="mt-1 truncate text-xs text-[var(--foreground)]/55">
+                  {currentUser.email}
+                </p>
+
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  tabIndex={isMenuOpen ? 0 : -1}
+                  className="mt-5 inline-flex items-center gap-2 rounded-full border border-[var(--primary)]/25 px-4 py-2 text-xs font-medium transition-colors duration-300 hover:bg-[var(--primary)] hover:text-white"
+                >
+                  <LogOut size={14} strokeWidth={1.6} />
+                  Sign out
+                </button>
+              </div>
+            )}
           </div>
         </aside>
       </div>
