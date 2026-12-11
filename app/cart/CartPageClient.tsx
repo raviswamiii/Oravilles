@@ -37,6 +37,78 @@ type CartItem = {
   totalPrice: number;
 };
 
+type GuestDetails = {
+  name: string;
+  email: string;
+  phone: string;
+};
+
+type GuestDetailErrors = Partial<Record<keyof GuestDetails, string>>;
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+// Digits with optional +, spaces, dashes, dots or brackets
+const PHONE_PATTERN = /^\+?[\d\s\-().]+$/;
+
+const validateGuestDetails = (details: GuestDetails): GuestDetailErrors => {
+  const errors: GuestDetailErrors = {};
+  const name = details.name.trim();
+  const email = details.email.trim();
+  const phone = details.phone.trim();
+  const phoneDigits = phone.replace(/\D/g, "");
+
+  if (name.length < 2) {
+    errors.name = "Please enter your full name.";
+  }
+
+  if (!email) {
+    errors.email = "Please enter your email address.";
+  } else if (!EMAIL_PATTERN.test(email)) {
+    errors.email = "Please enter a valid email address.";
+  }
+
+  if (!phone) {
+    errors.phone = "Please enter your phone number.";
+  } else if (
+    !PHONE_PATTERN.test(phone) ||
+    phoneDigits.length < 7 ||
+    phoneDigits.length > 15
+  ) {
+    errors.phone = "Please enter a valid phone number.";
+  }
+
+  return errors;
+};
+
+const guestFields: {
+  key: keyof GuestDetails;
+  label: string;
+  type: string;
+  autoComplete: string;
+  placeholder: string;
+}[] = [
+  {
+    key: "name",
+    label: "Full name",
+    type: "text",
+    autoComplete: "name",
+    placeholder: "Enter your full name",
+  },
+  {
+    key: "email",
+    label: "Email address",
+    type: "email",
+    autoComplete: "email",
+    placeholder: "you@example.com",
+  },
+  {
+    key: "phone",
+    label: "Phone number",
+    type: "tel",
+    autoComplete: "tel",
+    placeholder: "+91 98765 43210",
+  },
+];
+
 const formatDate = (date: string) => {
   if (!date) return "";
 
@@ -53,9 +125,46 @@ const CartPage = () => {
   const [bookingSubmitted, setBookingSubmitted] = useState(false);
   const [submittedStayCount, setSubmittedStayCount] = useState(0);
   const [bookingError, setBookingError] = useState("");
+  const [guestDetails, setGuestDetails] = useState<GuestDetails>({
+    name: "",
+    email: "",
+    phone: "",
+  });
+  const [guestErrors, setGuestErrors] = useState<GuestDetailErrors>({});
+  const [submittedEmail, setSubmittedEmail] = useState("");
 
-  const handleBookRooms = () => {
+  const handleGuestChange = (field: keyof GuestDetails, value: string) => {
+    setGuestDetails((current) => ({ ...current, [field]: value }));
+
+    // Clear the field's error as soon as the guest edits it
+    if (guestErrors[field]) {
+      setGuestErrors((current) => ({ ...current, [field]: undefined }));
+    }
+  };
+
+  const handleBookRooms = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     if (cartItems.length === 0) return;
+
+    // The hotel needs a way to reply, so contact details are required
+    const errors = validateGuestDetails(guestDetails);
+
+    if (Object.keys(errors).length > 0) {
+      setGuestErrors(errors);
+      setBookingError("");
+
+      const firstInvalid = guestFields.find((field) => errors[field.key]);
+      if (firstInvalid) {
+        document.getElementById(`guest-${firstInvalid.key}`)?.focus();
+      }
+      return;
+    }
+
+    const guest = {
+      name: guestDetails.name.trim(),
+      email: guestDetails.email.trim(),
+      phone: guestDetails.phone.trim(),
+    };
 
     try {
       const savedRequests = localStorage.getItem("hotelBookingRequests");
@@ -67,6 +176,7 @@ const CartPage = () => {
 
       const bookingRequest = {
         id: `BOOKING-${Date.now()}`,
+        guest,
         items: cartItems,
         subtotal,
         totalRooms: cartItems.reduce(
@@ -83,6 +193,7 @@ const CartPage = () => {
       );
 
       setSubmittedStayCount(cartItems.length);
+      setSubmittedEmail(guest.email);
       localStorage.setItem("hotelCart", JSON.stringify([]));
       setCartItems([]);
       window.dispatchEvent(new Event("cartUpdated"));
@@ -176,7 +287,8 @@ const CartPage = () => {
             Thank you for choosing us. Your booking request for{" "}
             {submittedStayCount} selected{" "}
             {submittedStayCount === 1 ? "stay" : "stays"} has been submitted
-            successfully. Our team will confirm availability and pricing.
+            successfully. Our team will confirm availability and pricing at{" "}
+            <span className="text-[var(--foreground)]">{submittedEmail}</span>.
           </p>
 
           <Link
@@ -472,26 +584,89 @@ const CartPage = () => {
                 and pricing will be confirmed by our team.
               </p>
 
-              <button
-                type="button"
-                onClick={handleBookRooms}
-                className="group mt-7 flex w-full items-center justify-between rounded-full bg-[var(--foreground)] px-6 py-3 text-[9px] uppercase tracking-[0.16em] text-[var(--background)] transition-opacity hover:opacity-85"
-              >
-                <span>Book rooms</span>
+              {/* GUEST CONTACT DETAILS */}
+              <form onSubmit={handleBookRooms} noValidate className="mt-7">
+                <fieldset className="border-t border-[var(--border)] pt-6">
+                  <legend className="sr-only">Your contact details</legend>
 
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10">
-                  <ArrowUpRight size={16} />
-                </span>
-              </button>
+                  <p className="mb-1 text-[9px] uppercase tracking-[0.2em] text-[var(--primary)]">
+                    Your details
+                  </p>
+                  <p className="mb-5 text-[10px] leading-[1.8] text-[var(--muted)]">
+                    We will use these to confirm your booking.
+                  </p>
 
-              {bookingError && (
-                <p
-                  role="alert"
-                  className="mt-3 text-center text-xs text-red-500"
+                  <div className="space-y-4">
+                    {guestFields.map((field) => {
+                      const error = guestErrors[field.key];
+                      const inputId = `guest-${field.key}`;
+
+                      return (
+                        <div key={field.key}>
+                          <label
+                            htmlFor={inputId}
+                            className="mb-2 block text-[9px] font-semibold uppercase tracking-[0.14em] text-[var(--foreground)]/60"
+                          >
+                            {field.label}{" "}
+                            <span className="text-[var(--primary)]">*</span>
+                          </label>
+
+                          <input
+                            id={inputId}
+                            name={field.key}
+                            type={field.type}
+                            autoComplete={field.autoComplete}
+                            required
+                            value={guestDetails[field.key]}
+                            onChange={(e) =>
+                              handleGuestChange(field.key, e.target.value)
+                            }
+                            placeholder={field.placeholder}
+                            aria-invalid={!!error}
+                            aria-describedby={
+                              error ? `${inputId}-error` : undefined
+                            }
+                            className={`h-12 w-full rounded-xl border bg-[var(--background)]/60 px-4 text-xs text-[var(--foreground)] outline-none transition-all placeholder:text-[var(--foreground)]/35 focus:border-[var(--primary)] ${
+                              error
+                                ? "border-red-500"
+                                : "border-[var(--border)] hover:border-[var(--foreground)]/25"
+                            }`}
+                          />
+
+                          {error && (
+                            <p
+                              id={`${inputId}-error`}
+                              className="mt-1.5 text-[10px] text-red-500"
+                            >
+                              {error}
+                            </p>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </fieldset>
+
+                <button
+                  type="submit"
+                  className="group mt-7 flex w-full items-center justify-between rounded-full bg-[var(--foreground)] px-6 py-3 text-[9px] uppercase tracking-[0.16em] text-[var(--background)] transition-opacity hover:opacity-85"
                 >
-                  {bookingError}
-                </p>
-              )}
+                  <span>Book rooms</span>
+
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10">
+                    <ArrowUpRight size={16} />
+                  </span>
+                </button>
+
+                {bookingError && (
+                  <p
+                    role="alert"
+                    className="mt-3 text-center text-xs text-red-500"
+                  >
+                    {bookingError}
+                  </p>
+                )}
+              </form>
             </div>
           </aside>
         </section>
