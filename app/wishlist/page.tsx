@@ -73,7 +73,7 @@ const WishlistPage = () => {
       <section className="mx-auto w-full max-w-[1500px] pt-10 lg:pt-15">
         <div className="flex flex-col items-center text-center">
           <h1
-            className={`${cormorant.className} font-bold lg:font-semibold text-[13vw] xl:text-[6vw] leading-none`}
+            className={`${cormorant.className} font-bold lg:font-semibold text-[clamp(3rem,10vw,5.5rem)] leading-none`}
           >
             {wishlistPageContent.hero.heading}
           </h1>

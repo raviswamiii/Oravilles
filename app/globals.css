@@ -1,6 +1,17 @@
 @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
+/* Hero image heights: follow the screen width, never taller than ~3/4 of
+   the visible screen (svh ignores mobile browser bars), and never shorter
+   than their content needs - so rotating a phone or using a short laptop
+   keeps them in proportion */
+:root {
+  /* heroes with a heading over the image */
+  --hero-media-h: clamp(340px, min(52vw, 72svh), 600px);
+  /* image-only heroes */
+  --hero-media-h-plain: clamp(240px, min(52vw, 72svh), 600px);
+}
+
 :root {
   --background: #e2e0df;
   --surface: #f5f2ef;

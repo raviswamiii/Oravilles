@@ -13,7 +13,7 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-[70vh] items-center justify-center py-16">
+    <main className="flex min-h-[70svh] items-center justify-center py-16">
       <section className="w-full max-w-xl text-center">
         <p
           aria-hidden="true"

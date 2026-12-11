@@ -83,7 +83,7 @@ const FAQsPage = () => {
           <div className="flex flex-col items-center text-center">
             {/* Heading */}
             <h1
-              className={`${cormorant.className} font-bold lg:font-semibold text-[13vw] xl:text-[6vw] leading-none`}
+              className={`${cormorant.className} font-bold lg:font-semibold text-[clamp(3rem,10vw,5.5rem)] leading-none`}
             >
               {faqsPageContent.hero.heading}
               <span className="block italic text-[var(--primary)]">

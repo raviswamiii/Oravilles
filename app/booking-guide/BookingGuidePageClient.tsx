@@ -28,7 +28,7 @@ const BookingGuidePageClient = () => {
       {/* HERO */}
       <section className="pt-10 lg:pt-15">
         <div className="mx-auto max-w-[1450px]">
-          <div className="relative h-[25vh] min-h-[420px] sm:h-[35vh] md:h-[45vh] lg:h-[60vh] overflow-hidden rounded-4xl">
+          <div className="relative h-[var(--hero-media-h)] min-h-[420px] overflow-hidden rounded-4xl">
             <img
               src={bookingGuidePageData.hero.image}
               alt={bookingGuidePageData.hero.imageAlt}
@@ -50,7 +50,7 @@ const BookingGuidePageClient = () => {
 
               <div>
                 <h1
-                  className={`${cormorant.className} text-[13vw] font-bold leading-[0.95] sm:text-[11vw] sm:font-semibold xl:text-[6vw]`}
+                  className={`${cormorant.className} text-[clamp(2.75rem,9vw,5.5rem)] font-bold leading-[0.95] sm:font-semibold`}
                 >
                   {bookingGuidePageData.hero.title}
                   <br />

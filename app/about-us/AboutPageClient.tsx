@@ -33,7 +33,7 @@ const AboutPage = () => {
           {/*  Heading */}
           <div className="mb-10 lg:mb-16 text-center">
             <h1
-              className={`${cormorant.className} font-bold lg:font-semibold text-[13vw] xl:text-[6vw] leading-none`}
+              className={`${cormorant.className} font-bold lg:font-semibold text-[clamp(3rem,10vw,5.5rem)] leading-none`}
             >
               {aboutUsHero.heading}
             </h1>
@@ -53,7 +53,7 @@ const AboutPage = () => {
                   </div>
                 </div>
 
-                <div className="relative aspect-[1.12/1] overflow-hidden rounded-[24px] h-[25vh] sm:h-[35vh] md:h-[45vh] w-full">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[24px] sm:aspect-[16/10] lg:aspect-[1.12/1]">
                   <Image
                     src={item.image}
                     alt={item.alt}

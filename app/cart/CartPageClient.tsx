@@ -357,7 +357,7 @@ const CartPage = () => {
 
   if (!cartLoaded) {
     return (
-      <main className="flex min-h-[70vh] items-center justify-center">
+      <main className="flex min-h-[70svh] items-center justify-center">
         <p className="text-xs text-[var(--muted)]">Loading your cart...</p>
       </main>
     );
@@ -365,7 +365,7 @@ const CartPage = () => {
 
   if (bookingSubmitted) {
     return (
-      <main className="flex min-h-[75vh] items-center justify-center px-5">
+      <main className="flex min-h-[75svh] items-center justify-center px-5">
         <section className="w-full max-w-xl py-16 text-center">
           <div className="mx-auto mb-8 flex h-20 w-20 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)]">
             <ShoppingBag

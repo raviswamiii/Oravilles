@@ -33,7 +33,7 @@ const TermsAndConditionsPageClient = () => {
             {/* Left content */}
             <div className="relative z-10">
               <h1
-                className={`${cormorant.className} font-bold lg:font-semibold text-[13vw] xl:text-[6vw] leading-none`}
+                className={`${cormorant.className} font-bold lg:font-semibold text-[clamp(3rem,10vw,5.5rem)] leading-none`}
               >
                 The
                 <br />

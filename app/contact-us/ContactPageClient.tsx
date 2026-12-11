@@ -183,7 +183,7 @@ const ContactPage = () => {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
           <div className="lg:col-span-8">
             <h1
-              className={`${cormorant.className} font-bold lg:font-semibold text-[13vw] xl:text-[6vw] leading-none`}
+              className={`${cormorant.className} font-bold lg:font-semibold text-[clamp(3rem,10vw,5.5rem)] leading-none`}
             >
               {contactUsPageData.hero.title}
               <span className="italic text-[var(--primary)]">.</span>
@@ -198,7 +198,7 @@ const ContactPage = () => {
           {/* LEFT IMAGE AND INFORMATION */}
           <div className="flex flex-col lg:col-span-5">
             {/* Image */}
-            <div className="group relative h-[25vh] sm:h-[35vh] md:h-[45vh] overflow-hidden rounded-[28px] lg:rounded-[34px]">
+            <div className="group relative h-[var(--hero-media-h)] lg:h-[clamp(360px,50svh,480px)] overflow-hidden rounded-[28px] lg:rounded-[34px]">
               <Image
                 src={contactUsPageData.contactInfo.image.src}
                 alt={contactUsPageData.contactInfo.image.alt}

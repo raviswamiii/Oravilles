@@ -552,7 +552,7 @@ const RoomDetailContent = () => {
 
   if (!room) {
     return (
-      <main className="flex min-h-[70vh] flex-col items-center justify-center px-5 text-center">
+      <main className="flex min-h-[70svh] flex-col items-center justify-center px-5 text-center">
         <h1 className={`${cormorant.className} text-5xl`}>
           This room is unavailable.
         </h1>
@@ -592,7 +592,7 @@ const RoomDetailContent = () => {
         <div className="flex flex-col justify-between gap-4 lg:gap-7 lg:flex-row lg:items-end">
           <div>
             <h1
-              className={`${cormorant.className} font-bold lg:font-semibold text-[10vw] xl:text-[6vw] leading-none`}
+              className={`${cormorant.className} font-bold lg:font-semibold text-[clamp(2.5rem,8vw,5.5rem)] leading-none`}
             >
               {room.name}
             </h1>
@@ -641,7 +641,7 @@ const RoomDetailContent = () => {
             <button
               type="button"
               onClick={() => openGallery(0)}
-              className="group relative block h-[25vh] sm:h-[35vh] md:h-[45vh] lg:h-[60vh] w-full overflow-hidden rounded-[20px] text-left"
+              className="group relative block h-[var(--hero-media-h-plain)] w-full overflow-hidden rounded-[20px] text-left"
             >
               <img
                 src={roomImages[0]}

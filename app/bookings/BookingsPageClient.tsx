@@ -115,7 +115,7 @@ const BookingsPageClient = () => {
 
   if (!loaded) {
     return (
-      <main className="flex min-h-[70vh] items-center justify-center">
+      <main className="flex min-h-[70svh] items-center justify-center">
         <p className="text-xs text-[var(--muted)]">Loading your bookings...</p>
       </main>
     );

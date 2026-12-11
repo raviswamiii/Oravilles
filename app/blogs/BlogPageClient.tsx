@@ -53,7 +53,7 @@ const Page = () => {
           <div className="lg:mb-3 flex flex-col items-start justify-between gap-8 pb-5 sm:flex-row sm:items-end">
             <div className="max-w-3xl">
               <h1
-                className={`${cormorant.className} font-bold lg:font-semibold text-[13vw] xl:text-[6vw] leading-none`}
+                className={`${cormorant.className} font-bold lg:font-semibold text-[clamp(3rem,10vw,5.5rem)] leading-none`}
               >
                 {blogPageData.hero.title}
                 <span className="block italic text-[var(--primary)]">

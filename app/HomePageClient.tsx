@@ -430,7 +430,7 @@ const HomePage = () => {
   return (
     <main>
       {/* Hero Section */}
-      <section className="flex flex-col items-center pt-10 lg:pt-15 pb-[calc(25vh+2rem)] sm:pb-[calc(35vh+2rem)] md:pb-[calc(45vh+2rem)] lg:pb-[calc(55vh+2rem)]">
+      <section className="flex flex-col items-center pt-10 lg:pt-15 pb-[calc(var(--hero-media-h-plain)+2rem)]">
         <p
           className={`${cormorant.className} text-xl sm:text-2xl lg:text-3xl font-bold tracking-wide italic`}
         >
@@ -440,7 +440,7 @@ const HomePage = () => {
         <div className="relative w-full flex flex-col items-center mt-2">
           <div className="relative z-0 overflow-hidden">
             <h1
-              className={`${cormorant.className} dream-stay-animation font-bold lg:font-semibold text-[15vw] sm:text-[13vw] xl:text-[8vw] leading-none`}
+              className={`${cormorant.className} dream-stay-animation font-bold lg:font-semibold text-[clamp(3.5rem,13vw,7.5rem)] leading-none`}
             >
               {homeHeroData.title}
             </h1>
@@ -448,7 +448,7 @@ const HomePage = () => {
 
           <div className="absolute top-[95%] z-10 w-full">
             {/* Hero Image */}
-            <div className="relative h-[25vh] sm:h-[35vh] md:h-[45vh] lg:h-[55vh] w-full overflow-hidden rounded-4xl lg:rounded-[50px] border border-[var(--border)]/70 transition-colors duration-500">
+            <div className="relative h-[var(--hero-media-h-plain)] w-full overflow-hidden rounded-4xl lg:rounded-[50px] border border-[var(--border)]/70 transition-colors duration-500">
               <img
                 src={homeHeroData.image.src}
                 alt={homeHeroData.imageAlt}

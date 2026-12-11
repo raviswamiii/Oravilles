@@ -49,7 +49,7 @@ export default function BlogDetailPageClient({
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
             <div className="lg:col-span-10">
               <h1
-                className={`${cormorant.className} font-bold lg:font-semibold text-[10vw] xl:text-[6vw] leading-none`}
+                className={`${cormorant.className} font-bold lg:font-semibold text-[clamp(2.5rem,8vw,5.5rem)] leading-none`}
               >
                 {post.title}
                 <span className="text-[var(--primary)]">.</span>
@@ -62,7 +62,7 @@ export default function BlogDetailPageClient({
       {/* FEATURE IMAGE */}
       <section className="mt-5">
         <div className="mx-auto max-w-[1500px]">
-          <div className="relative h-[25vh] sm:h-[35vh] md:h-[45vh] lg:h-[60vh] overflow-hidden rounded-4xl">
+          <div className="relative h-[var(--hero-media-h)] overflow-hidden rounded-4xl">
             <img
               src={post.image}
               alt={post.title}

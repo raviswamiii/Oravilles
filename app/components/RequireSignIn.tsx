@@ -19,7 +19,7 @@ const RequireSignIn = ({ message, children }: RequireSignInProps) => {
 
   if (!ready) {
     return (
-      <main className="flex min-h-[70vh] items-center justify-center">
+      <main className="flex min-h-[70svh] items-center justify-center">
         <p className="text-xs text-[var(--muted)]">Loading…</p>
       </main>
     );
@@ -27,7 +27,7 @@ const RequireSignIn = ({ message, children }: RequireSignInProps) => {
 
   if (!user) {
     return (
-      <main className="flex min-h-[70vh] items-center justify-center py-16">
+      <main className="flex min-h-[70svh] items-center justify-center py-16">
         <section className="w-full max-w-md rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-7 text-center sm:p-9">
           <span className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--primary)]/10 text-[var(--primary)]">
             <UserRound size={20} strokeWidth={1.6} />

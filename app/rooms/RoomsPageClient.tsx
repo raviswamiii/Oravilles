@@ -297,14 +297,14 @@ const RoomsPage = () => {
       <section className="pt-10 lg:pt-15">
         <div className="text-center">
           <h1
-            className={`${cormorant.className} font-bold lg:font-semibold text-[13vw] xl:text-[6vw] leading-none`}
+            className={`${cormorant.className} font-bold lg:font-semibold text-[clamp(3rem,10vw,5.5rem)] leading-none`}
           >
             {roomsHero.title}
           </h1>
         </div>
 
         {/* Hero Image */}
-        <div className="group relative mt-5 h-[25vh] sm:h-[35vh] md:h-[45vh] lg:h-[60vh] overflow-hidden rounded-[25px] sm:mt-5 sm:rounded-[35px] lg:rounded-[45px]">
+        <div className="group relative mt-5 h-[var(--hero-media-h)] overflow-hidden rounded-[25px] sm:mt-5 sm:rounded-[35px] lg:rounded-[45px]">
           <img
             src={roomsHero.image}
             alt={roomsHero.imageAlt}
@@ -316,7 +316,7 @@ const RoomsPage = () => {
           <div className="absolute bottom-0 left-0 right-0 flex flex-col gap-5 p-6 text-white sm:flex-row sm:items-end sm:justify-between sm:p-10 lg:p-14">
             <div>
               <h2
-                className={`${cormorant.className} text-5xl font-medium leading-none sm:text-6xl lg:text-7xl`}
+                className={`${cormorant.className} text-[clamp(2.25rem,9vw,4.5rem)] font-medium leading-none`}
               >
                 {roomsHero.heading}
                 <span className="block italic">
