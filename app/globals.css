@@ -157,6 +157,8 @@ input {
 html {
   scrollbar-width: none;
   scroll-behavior: smooth;
+  /* Keep anchor targets clear of the 65px sticky navbar */
+  scroll-padding-top: 65px;
 }
 
 html::-webkit-scrollbar {
