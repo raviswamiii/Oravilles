@@ -29,6 +29,7 @@ import {
 } from "lucide-react";
 import { getWishlist, saveWishlist } from "@/app/utils/wishlist";
 import { useRoomRating } from "@/app/utils/roomReviews";
+import { useEscapeKey } from "@/app/utils/useEscapeKey";
 import { CURRENCY, formatCurrency } from "../components/Currency";
 
 const cormorant = Cormorant_Garamond({
@@ -127,6 +128,9 @@ const RoomsPage = () => {
   const mobileFilterRef = useRef<HTMLDivElement | null>(null);
 
   const [hasAppliedRoomFilters, setHasAppliedRoomFilters] = useState(false);
+
+  useEscapeKey(isLocationOpen, () => setIsLocationOpen(false));
+  useEscapeKey(isFilterOpen, () => setIsFilterOpen(false));
 
   // A minimum above the maximum can never match, so flag it instead of filtering
   const priceRangeError =
@@ -353,7 +357,7 @@ const RoomsPage = () => {
                     }}
                     className={`shrink-0 rounded-full px-5 py-3 text-[10px] font-medium transition-all duration-300 sm:px-7 sm:text-xs ${
                       activeCategory === category
-                        ? "bg-[var(--primary)] text-white shadow-md"
+                        ? "bg-[var(--primary)] text-[var(--on-primary)] shadow-md"
                         : "border border-[var(--border)] text-[var(--foreground)]/65 hover:border-[var(--primary)] hover:text-[var(--primary)]"
                     }`}
                   >
@@ -377,7 +381,7 @@ const RoomsPage = () => {
                   }}
                   className="flex h-[48px] w-full items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 transition-all duration-300 hover:border-[var(--primary)] lg:min-w-[190px]"
                 >
-                  <div className="flex min-w-0 items-center gap-2.5">
+                  <span className="flex min-w-0 items-center gap-2.5">
                     <MapPin
                       size={16}
                       className="shrink-0 text-[var(--primary)]"
@@ -386,7 +390,7 @@ const RoomsPage = () => {
                     <span className="truncate text-xs font-medium text-[var(--foreground)]">
                       {activeLocation}
                     </span>
-                  </div>
+                  </span>
 
                   <ChevronDown
                     size={15}
@@ -435,7 +439,7 @@ const RoomsPage = () => {
                     <SlidersHorizontal size={15} />
                     Filters
                     {activeFilterCount > 0 && (
-                      <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--primary)] px-1 text-[10px] text-white">
+                      <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--primary)] px-1 text-[10px] text-[var(--on-primary)]">
                         {activeFilterCount}
                       </span>
                     )}
@@ -733,7 +737,7 @@ const RoomsPage = () => {
 
                     <button
                       onClick={() => applyFilters("min-room-price")}
-                      className="group flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[var(--primary)] px-5 text-xs font-semibold text-white transition-all duration-300 hover:brightness-110"
+                      className="group flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[var(--primary)] px-5 text-xs font-semibold text-[var(--on-primary)] transition-all duration-300 hover:brightness-110"
                     >
                       Apply
                       <ArrowUpRight
@@ -1066,7 +1070,7 @@ const RoomsPage = () => {
                               }
                               disabled={minGuests >= MAX_GUESTS}
                               aria-label="Increase guests"
-                              className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--primary)] text-white transition hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-30"
+                              className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--primary)] text-[var(--on-primary)] transition hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-30"
                             >
                               <Plus size={14} />
                             </button>
@@ -1088,7 +1092,7 @@ const RoomsPage = () => {
                       <button
                         type="button"
                         onClick={() => applyFilters("mobile-min-room-price")}
-                        className="flex flex-[1.5] items-center justify-center gap-2 rounded-2xl bg-[var(--primary)] py-4 text-sm font-semibold text-white shadow-lg transition hover:brightness-90 active:scale-[0.98]"
+                        className="flex flex-[1.5] items-center justify-center gap-2 rounded-2xl bg-[var(--primary)] py-4 text-sm font-semibold text-[var(--on-primary)] shadow-lg transition hover:brightness-90 active:scale-[0.98]"
                       >
                         Apply Filters
                         <ArrowUpRight size={16} />
@@ -1234,7 +1238,7 @@ const RoomsPage = () => {
 
             <button
               onClick={resetFilters}
-              className="mt-6 rounded-xl bg-[var(--primary)] px-6 py-3 text-xs font-semibold text-white transition hover:brightness-90"
+              className="mt-6 rounded-xl bg-[var(--primary)] px-6 py-3 text-xs font-semibold text-[var(--on-primary)] transition hover:brightness-90"
             >
               Reset Filters
             </button>

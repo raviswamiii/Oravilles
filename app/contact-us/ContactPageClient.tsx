@@ -16,6 +16,7 @@ import {
 import { FaInstagram } from "react-icons/fa";
 import { BRAND_NAME } from "../components/brand";
 import { contactUsPageData, subjectOptions } from "@/app/data/contactUsData";
+import { useEscapeKey } from "@/app/utils/useEscapeKey";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -77,6 +78,8 @@ const ContactPage = () => {
   const [submitMessage, setSubmitMessage] = useState("");
   const [submitStatus, setSubmitStatus] = useState("");
   const [formErrors, setFormErrors] = useState<ContactFormErrors>({});
+
+  useEscapeKey(isSubjectOpen, () => setIsSubjectOpen(false));
 
   const [formData, setFormData] = useState<ContactFormData>({
     name: "",
@@ -546,7 +549,7 @@ const ContactPage = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="group inline-flex h-13 shrink-0 items-center justify-center gap-5 rounded-full bg-[var(--primary)] px-8 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition-all duration-300 hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="group inline-flex h-13 shrink-0 items-center justify-center gap-5 rounded-full bg-[var(--primary)] px-8 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--on-primary)] transition-all duration-300 hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {isSubmitting ? "Sending..." : "Send enquiry"}
 

@@ -101,7 +101,7 @@ export const metadata: Metadata = {
     canonical: "/rooms",
   },
 
-  title: `${roomsHero.title} | ${BRAND_NAME}`,
+  title: { absolute: `${roomsHero.title} | ${BRAND_NAME}` },
 
   description: getRoomsDescription(),
 

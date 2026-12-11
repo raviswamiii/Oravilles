@@ -116,7 +116,7 @@ const Page = () => {
                   className="group flex items-center justify-between border-b border-[var(--primary)]/50 pb-3 text-xs font-medium uppercase tracking-[0.15em] transition-colors hover:text-[var(--primary)]"
                 >
                   Read the full story
-                  <span className="group flex h-10 w-10 items-center justify-center rounded-full border border-[var(--primary)]/50 text-[var(--primary)] transition-all duration-300 group-hover:bg-[var(--primary)] group-hover:text-white">
+                  <span className="group flex h-10 w-10 items-center justify-center rounded-full border border-[var(--primary)]/50 text-[var(--primary)] transition-all duration-300 group-hover:bg-[var(--primary)] group-hover:text-[var(--on-primary)]">
                     <ArrowUpRight
                       className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                       size={19}
@@ -310,7 +310,7 @@ const Page = () => {
               className="group mt-7 inline-flex items-center justify-center gap-5 border-b border-[var(--primary)]/60 pb-3 text-[10px] font-medium uppercase tracking-[0.18em]"
             >
               Explore our stays
-              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--primary)]/50 text-[var(--primary)] transition-all duration-300 group-hover:bg-[var(--primary)] group-hover:text-white">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--primary)]/50 text-[var(--primary)] transition-all duration-300 group-hover:bg-[var(--primary)] group-hover:text-[var(--on-primary)]">
                 <ArrowUpRight
                   className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                   size={17}

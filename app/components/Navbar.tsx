@@ -1,12 +1,16 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { LogOut, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import ChangeTheme from "@/app/components/ChangeTheme";
 import { setAuthFlash, signOut, useCurrentUser } from "@/app/utils/auth";
+import { useEscapeKey } from "@/app/utils/useEscapeKey";
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -14,10 +18,49 @@ const Navbar = () => {
   const currentUser = useCurrentUser();
   const firstName = currentUser?.name.split(" ")[0];
 
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const sidebarRef = useRef<HTMLElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  // Close and hand focus back to the button that opened the menu
+  const closeMenu = () => {
+    setIsMenuOpen(false);
+    menuButtonRef.current?.focus();
+  };
+
+  useEscapeKey(isMenuOpen, closeMenu);
+
+  // Move focus into the drawer when it opens
+  useEffect(() => {
+    if (isMenuOpen) closeButtonRef.current?.focus();
+  }, [isMenuOpen]);
+
+  // Keep Tab / Shift+Tab inside the open drawer
+  const handleSidebarKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key !== "Tab" || !sidebarRef.current) return;
+
+    const focusable = Array.from(
+      sidebarRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+    ).filter((element) => element.getClientRects().length > 0);
+
+    if (focusable.length === 0) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
+
   const handleSignOut = () => {
     signOut();
     setAuthFlash("You have been signed out.");
-    setIsMenuOpen(false);
+    closeMenu();
   };
 
   // Close sidebar whenever the route changes
@@ -90,6 +133,7 @@ const Navbar = () => {
 
             {/* Menu Button - Below LG Only */}
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={() => setIsMenuOpen(true)}
               className="flex h-10 w-10 items-center justify-center rounded-full text-[var(--foreground)] transition-all duration-300 hover:bg-[var(--primary)]/10 hover:text-[var(--primary)]"
@@ -104,26 +148,31 @@ const Navbar = () => {
 
       {/* Sidebar Navigation */}
       <div
-        className={`fixed inset-0 z-50 transition-all duration-500 ${
-          isMenuOpen
-            ? "visible opacity-100"
-            : "invisible pointer-events-none opacity-0"
+        // inert (not visibility) keeps the closed drawer out of Tab order,
+        // so its links are focusable the moment it opens
+        inert={!isMenuOpen}
+        className={`fixed inset-0 z-50 transition-opacity duration-500 ${
+          isMenuOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
-        aria-hidden={!isMenuOpen}
       >
         {/* Backdrop */}
+        {/* Mouse-only: keyboard users close with the X button or Esc */}
         <button
           type="button"
-          aria-label="Close navigation menu"
-          tabIndex={isMenuOpen ? 0 : -1}
-          onClick={() => setIsMenuOpen(false)}
+          aria-hidden="true"
+          tabIndex={-1}
+          onClick={closeMenu}
           className="absolute inset-0 h-full w-full cursor-default bg-black/40 backdrop-blur-sm"
         />
 
         {/* Sidebar */}
         <aside
+          ref={sidebarRef}
           id="navigation-sidebar"
+          role="dialog"
+          aria-modal="true"
           aria-label="Main navigation"
+          onKeyDown={handleSidebarKeyDown}
           className={`absolute right-0 top-0 flex h-full w-full max-w-[420px] flex-col overflow-y-auto bg-[var(--background)] text-[var(--foreground)] shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-[420px] ${
             isMenuOpen ? "translate-x-0" : "translate-x-full"
           }`}
@@ -133,10 +182,11 @@ const Navbar = () => {
             <Logo />
 
             <button
+              ref={closeButtonRef}
               type="button"
-              onClick={() => setIsMenuOpen(false)}
+              onClick={closeMenu}
               aria-label="Close navigation menu"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--primary)]/20 text-[var(--foreground)] transition-all duration-300 hover:bg-[var(--primary)] hover:text-white"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--primary)]/20 text-[var(--foreground)] transition-all duration-300 hover:bg-[var(--primary)] hover:text-[var(--on-primary)]"
             >
               <X size={19} strokeWidth={1.5} />
             </button>
@@ -198,7 +248,7 @@ const Navbar = () => {
                   type="button"
                   onClick={handleSignOut}
                   tabIndex={isMenuOpen ? 0 : -1}
-                  className="mt-5 inline-flex items-center gap-2 rounded-full border border-[var(--primary)]/25 px-4 py-2 text-xs font-medium transition-colors duration-300 hover:bg-[var(--primary)] hover:text-white"
+                  className="mt-5 inline-flex items-center gap-2 rounded-full border border-[var(--primary)]/25 px-4 py-2 text-xs font-medium transition-colors duration-300 hover:bg-[var(--primary)] hover:text-[var(--on-primary)]"
                 >
                   <LogOut size={14} strokeWidth={1.6} />
                   Sign out

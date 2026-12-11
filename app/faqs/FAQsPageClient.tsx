@@ -158,7 +158,7 @@ const FAQsPage = () => {
                   onClick={() => handleCategoryChange(category)}
                   className={`flex shrink-0 items-center gap-2 rounded-full border px-4 py-3 text-xs transition-all duration-300 sm:px-5 ${
                     isActive
-                      ? "border-[var(--primary)] bg-[var(--primary)] text-white shadow-md shadow-[var(--primary)]/15"
+                      ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--on-primary)] shadow-md shadow-[var(--primary)]/15"
                       : "border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)]/60 hover:border-[var(--primary)]/50 hover:text-[var(--primary)]"
                   }`}
                 >
@@ -204,7 +204,7 @@ const FAQsPage = () => {
 
                   <Link
                     href="/contact-us"
-                    className="group flex w-full items-center justify-between rounded-full bg-[var(--primary)] px-5 py-4 text-xs font-medium text-white transition-all duration-300 hover:brightness-90"
+                    className="group flex w-full items-center justify-between rounded-full bg-[var(--primary)] px-5 py-4 text-xs font-medium text-[var(--on-primary)] transition-all duration-300 hover:brightness-90"
                   >
                     Get in touch
                     <span className="flex h-8 w-8 items-center justify-center rounded-full">
@@ -317,7 +317,7 @@ const FAQsPage = () => {
                           <span
                             className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
                               isOpen
-                                ? "rotate-180 border-[var(--primary)] bg-[var(--primary)] text-white"
+                                ? "rotate-180 border-[var(--primary)] bg-[var(--primary)] text-[var(--on-primary)]"
                                 : "border-[var(--border)] text-[var(--foreground)]/50 group-hover:border-[var(--primary)] group-hover:text-[var(--primary)]"
                             }`}
                           >
@@ -397,7 +397,7 @@ const FAQsPage = () => {
 
       {/* ================= BOTTOM CTA ================= */}
       <section className="pb-10">
-        <div className="relative mx-auto max-w-[1350px] overflow-hidden rounded-3xl bg-[var(--primary)] px-7 py-12 text-white sm:rounded-[35px] sm:px-12 sm:py-16 lg:px-20 lg:py-20">
+        <div className="relative mx-auto max-w-[1350px] overflow-hidden rounded-3xl bg-[var(--primary)] px-7 py-12 text-[var(--on-primary)] sm:rounded-[35px] sm:px-12 sm:py-16 lg:px-20 lg:py-20">
           {/* Decorative Elements */}
           <div className="pointer-events-none absolute -right-10 -top-24 text-[270px] font-light leading-none text-white/[0.07]">
             ✳
@@ -430,7 +430,7 @@ const FAQsPage = () => {
               className="group inline-flex w-fit shrink-0 items-center gap-8 rounded-full bg-white py-2 pl-6 pr-2 text-xs font-semibold text-[var(--primary)] hover:shadow-xl"
             >
               Contact our team
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--primary)] text-white">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--primary)] text-[var(--on-primary)]">
                 <ArrowUpRight
                   className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                   size={20}

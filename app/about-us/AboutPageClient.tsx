@@ -212,7 +212,7 @@ const AboutPage = () => {
                       {String(index + 1).padStart(2, "0")}
                     </span>
 
-                    <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] text-[var(--primary)] transition-all duration-500 group-hover:border-[var(--primary)] group-hover:bg-[var(--primary)] group-hover:text-white">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] text-[var(--primary)] transition-all duration-500 group-hover:border-[var(--primary)] group-hover:bg-[var(--primary)] group-hover:text-[var(--on-primary)]">
                       <Icon size={19} strokeWidth={1.5} />
                     </div>
                   </div>
@@ -384,7 +384,7 @@ const AboutPage = () => {
 
           <Link
             href="/rooms#room-collection"
-            className="group mx-auto mt-9 inline-flex items-center gap-6 rounded-full bg-[var(--primary)] px-7 py-4 text-xs font-medium text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:brightness-95 sm:text-sm"
+            className="group mx-auto mt-9 inline-flex items-center gap-6 rounded-full bg-[var(--primary)] px-7 py-4 text-xs font-medium text-[var(--on-primary)] shadow-lg transition-all duration-300 hover:-translate-y-1 hover:brightness-95 sm:text-sm"
           >
             Explore Our Collection
             <span className="flex h-4 h-4 md:h-8 md:w-8 items-center justify-center rounded-full transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">

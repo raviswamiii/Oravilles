@@ -10,7 +10,7 @@ const canonicalUrl = `${SITE_URL}/terms-and-conditions`;
 const termsDescription = `Read the ${BRAND_NAME} Terms and Conditions to understand our hotel booking services, reservation requirements, payment conditions, cancellation policies and guest responsibilities.`;
 
 export const metadata: Metadata = {
-  title: `Terms and Conditions | ${BRAND_NAME}`,
+  title: { absolute: `Terms and Conditions | ${BRAND_NAME}` },
   description: termsDescription,
 
   keywords: [

@@ -293,7 +293,7 @@ const TermsAndConditionsPageClient = () => {
 
                 <Link
                   href="/contact-us"
-                  className="group mt-8 inline-flex items-center gap-3 rounded-sm bg-[var(--primary)] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition-opacity hover:opacity-80"
+                  className="group mt-8 inline-flex items-center gap-3 rounded-sm bg-[var(--primary)] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--on-primary)] transition-opacity hover:opacity-80"
                 >
                   Get in touch{" "}
                   <ArrowUpRight

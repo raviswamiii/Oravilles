@@ -6,7 +6,7 @@ import CartPageClient from "./CartPageClient";
 const canonicalUrl = `${SITE_URL}/cart`;
 
 export const metadata: Metadata = {
-  title: `Your Cart | ${BRAND_NAME}`,
+  title: { absolute: `Your Cart | ${BRAND_NAME}` },
   description:
     "Review your selected stays, check your booking details, and submit your room booking request with ease.",
   alternates: {

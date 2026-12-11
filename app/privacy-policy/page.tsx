@@ -10,7 +10,7 @@ const canonicalUrl = `${SITE_URL}/privacy-policy`;
 const privacyDescription = `Read the ${BRAND_NAME} Privacy Policy to understand how we collect, use, store and protect personal information, manage cookies, and respect your privacy choices.`;
 
 export const metadata: Metadata = {
-  title: `Privacy Policy | ${BRAND_NAME}`,
+  title: { absolute: `Privacy Policy | ${BRAND_NAME}` },
   description: privacyDescription,
 
   keywords: [

@@ -337,7 +337,7 @@ const SignIn = ({ mode }: AuthLayoutProps) => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="group flex h-12 w-full items-center justify-center gap-3 rounded-xl bg-[var(--primary)] text-sm font-semibold text-white shadow-lg shadow-[var(--primary)]/15 transition duration-300 hover:-translate-y-0.5 hover:brightness-95 active:translate-y-0 disabled:cursor-wait disabled:opacity-70 sm:h-14"
+                className="group flex h-12 w-full items-center justify-center gap-3 rounded-xl bg-[var(--primary)] text-sm font-semibold text-[var(--on-primary)] shadow-lg shadow-[var(--primary)]/15 transition duration-300 hover:-translate-y-0.5 hover:brightness-95 active:translate-y-0 disabled:cursor-wait disabled:opacity-70 sm:h-14"
               >
                 {isSubmitting
                   ? isSignUp

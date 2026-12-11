@@ -227,7 +227,7 @@ export default function BlogDetailPageClient({
                       {fallbackPosts[0].readTime}
                     </span>
 
-                    <span className="group flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] transition-all duration-300 group-hover:border-[var(--primary)] group-hover:bg-[var(--primary)] group-hover:text-white">
+                    <span className="group flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] transition-all duration-300 group-hover:border-[var(--primary)] group-hover:bg-[var(--primary)] group-hover:text-[var(--on-primary)]">
                       <ArrowUpRight
                         className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                         size={18}
@@ -264,7 +264,7 @@ export default function BlogDetailPageClient({
                           {String(index + 2).padStart(2, "0")}
                         </span>
 
-                        <span className="group absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-[var(--background)] text-[var(--foreground)] group-hover:bg-[var(--primary)] group-hover:text-white">
+                        <span className="group absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-[var(--background)] text-[var(--foreground)] group-hover:bg-[var(--primary)] group-hover:text-[var(--on-primary)]">
                           <ArrowUpRight
                             className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                             size={17}
@@ -336,7 +336,7 @@ export default function BlogDetailPageClient({
                 className="group mt-8 inline-flex items-center gap-5 border-b border-[var(--primary)]/50 pb-3 text-[9px] font-medium uppercase tracking-[0.2em] transition-colors hover:text-[var(--primary)]"
               >
                 {detailedBlogPageData.closingSection.ctaText}
-                <span className="group flex h-10 w-10 items-center justify-center rounded-full border border-[var(--primary)]/50 text-[var(--primary)] transition-all duration-300 group-hover:bg-[var(--primary)] group-hover:text-white">
+                <span className="group flex h-10 w-10 items-center justify-center rounded-full border border-[var(--primary)]/50 text-[var(--primary)] transition-all duration-300 group-hover:bg-[var(--primary)] group-hover:text-[var(--on-primary)]">
                   <ArrowUpRight
                     className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                     size={17}

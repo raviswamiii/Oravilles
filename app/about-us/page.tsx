@@ -30,7 +30,7 @@ const aboutImageUrl = aboutImage
   : undefined;
 
 export const metadata: Metadata = {
-  title: `About Us | ${BRAND_NAME} — ${aboutUsHero.heading}`,
+  title: { absolute: `About Us | ${BRAND_NAME} — ${aboutUsHero.heading}` },
 
   description: aboutDescription,
 

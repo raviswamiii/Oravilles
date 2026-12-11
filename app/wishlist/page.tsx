@@ -137,7 +137,7 @@ const WishlistPage = () => {
 
             <Link
               href="/rooms"
-              className="group mt-8 flex items-center gap-4 rounded-full bg-[var(--primary)] px-7 py-4 text-[10px] font-medium uppercase tracking-[0.15em] text-white transition-all duration-300 hover:brightness-110"
+              className="group mt-8 flex items-center gap-4 rounded-full bg-[var(--primary)] px-7 py-4 text-[10px] font-medium uppercase tracking-[0.15em] text-[var(--on-primary)] transition-all duration-300 hover:brightness-110"
             >
               Explore our rooms
               <ArrowUpRight
@@ -257,7 +257,7 @@ const WishlistPage = () => {
 
                     <Link
                       href={`/rooms/${room.id}`}
-                      className="group/btn flex h-11 shrink-0 items-center gap-3 rounded-full bg-[var(--primary)] px-5 text-[10px] font-medium uppercase tracking-wider text-white transition-all duration-300 hover:brightness-110"
+                      className="group/btn flex h-11 shrink-0 items-center gap-3 rounded-full bg-[var(--primary)] px-5 text-[10px] font-medium uppercase tracking-wider text-[var(--on-primary)] transition-all duration-300 hover:brightness-110"
                     >
                       View Room
                       <ArrowUpRight
@@ -290,7 +290,7 @@ const WishlistPage = () => {
               className="group flex items-center gap-4 border-b border-[var(--primary)]/50 pb-2 text-[10px] font-medium uppercase tracking-[0.15em] transition-colors hover:text-[var(--primary)]"
             >
               Explore more stays
-              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--primary)]/50 text-[var(--primary)] transition-all duration-300 group-hover:bg-[var(--primary)] group-hover:text-white">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--primary)]/50 text-[var(--primary)] transition-all duration-300 group-hover:bg-[var(--primary)] group-hover:text-[var(--on-primary)]">
                 <ArrowUpRight
                   size={16}
                   className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"

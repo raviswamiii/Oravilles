@@ -31,7 +31,7 @@ const blogImageUrl = blogImage
 const blogTitle = `Stories Worth Travelling For | ${BRAND_NAME}`;
 
 export const metadata: Metadata = {
-  title: blogTitle,
+  title: { absolute: blogTitle },
 
   description: blogDescription,
 

@@ -17,7 +17,7 @@ const heroImageUrl = new URL(
 ).toString();
 
 export const metadata: Metadata = {
-  title: `Hotel Booking Guide | ${BRAND_NAME}`,
+  title: { absolute: `Hotel Booking Guide | ${BRAND_NAME}` },
   description: bookingGuideDescription,
 
   keywords: [

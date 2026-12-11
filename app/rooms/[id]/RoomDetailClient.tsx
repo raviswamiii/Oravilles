@@ -40,6 +40,7 @@ import {
   saveUserReviews,
   useRoomRating,
 } from "@/app/utils/roomReviews";
+import { useEscapeKey } from "@/app/utils/useEscapeKey";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -110,6 +111,11 @@ const RoomDetailContent = () => {
   const [reviewError, setReviewError] = useState("");
   const [showAllReviews, setShowAllReviews] = useState(false);
   const searchParams = useSearchParams();
+
+  // Esc closes the top-most open popup
+  useEscapeKey(showAllPhotos, () => setShowAllPhotos(false));
+  useEscapeKey(activeDatePicker !== null, () => setActiveDatePicker(null));
+  useEscapeKey(showGuests, () => setShowGuests(false));
 
   const averageReviewRating = useMemo(
     () => calculateRating(reviews),
@@ -517,7 +523,7 @@ const RoomDetailContent = () => {
                 className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
               />
 
-              <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+              <span className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
 
               <span className="absolute bottom-4 right-4 rounded-lg bg-[#292929]/80 px-3 py-2 text-[11px] font-medium tracking-wide text-white backdrop-blur-sm">
                 <Images
@@ -544,9 +550,9 @@ const RoomDetailContent = () => {
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-[1.04]"
               />
 
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10" />
+              <span className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10" />
 
-              <div className="absolute bottom-10 left-10 text-white">
+              <span className="absolute bottom-10 left-10 block text-white">
                 <span className="mb-3 block text-[9px] uppercase tracking-[0.25em] text-white/75">
                   {detailedRoomPageContent.roomExperience.galleryEyebrow}
                 </span>
@@ -556,7 +562,7 @@ const RoomDetailContent = () => {
                 >
                   {detailedRoomPageContent.roomExperience.galleryHeading}
                 </span>
-              </div>
+              </span>
             </button>
 
             {/* SECOND PHOTO */}
@@ -598,7 +604,7 @@ const RoomDetailContent = () => {
                   className="h-full w-full object-cover transition-transform duration-1000 group-hover:scale-[1.05]"
                 />
 
-                <div className="absolute inset-0 bg-black/25 transition-colors group-hover:bg-black/40" />
+                <span className="absolute inset-0 bg-black/25 transition-colors group-hover:bg-black/40" />
 
                 <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-white">
                   <Images size={22} strokeWidth={1.3} />
@@ -691,6 +697,8 @@ const RoomDetailContent = () => {
                   key={`${image}-${index}`}
                   type="button"
                   onClick={() => setActivePhoto(index)}
+                  aria-label={`Show photo ${index + 1} of ${roomImages.length}`}
+                  aria-current={activePhoto === index ? "true" : undefined}
                   className={`h-14 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition sm:h-16 sm:w-24 ${
                     activePhoto === index
                       ? "border-white opacity-100"
@@ -699,7 +707,7 @@ const RoomDetailContent = () => {
                 >
                   <img
                     src={image}
-                    alt={`Thumbnail ${index + 1}`}
+                    alt=""
                     className="h-full w-full object-cover"
                   />
                 </button>
@@ -1098,26 +1106,26 @@ const RoomDetailContent = () => {
                       : "border-[var(--border)] hover:border-[var(--primary)]/50"
                   }`}
                 >
-                  <div className="flex items-center gap-4">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--primary)]/10">
+                  <span className="flex items-center gap-4">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--primary)]/10">
                       <Users
                         size={17}
                         strokeWidth={1.4}
                         className="text-[var(--primary)]"
                       />
-                    </div>
+                    </span>
 
-                    <div>
-                      <p className="text-xs font-medium">
+                    <span className="block">
+                      <span className="block text-xs font-medium">
                         {adults + children}{" "}
                         {adults + children === 1 ? "Guest" : "Guests"}
-                      </p>
+                      </span>
 
-                      <p className="mt-1 text-[10px] text-[var(--muted)]">
+                      <span className="mt-1 block text-[10px] text-[var(--muted)]">
                         Select your stay details
-                      </p>
-                    </div>
-                  </div>
+                      </span>
+                    </span>
+                  </span>
 
                   <ChevronDown
                     size={17}
@@ -1759,7 +1767,7 @@ const RoomDetailContent = () => {
                 .map((review) => (
                   <article
                     key={review.id}
-                    className="border-t border-[var(--border)] py-7"
+                    className="min-w-0 border-t border-[var(--border)] py-7"
                   >
                     {/* REVIEWER */}
                     <div className="mb-5 flex items-start justify-between gap-4">
@@ -1773,7 +1781,9 @@ const RoomDetailContent = () => {
                         </div>
 
                         <div className="min-w-0">
-                          <p className="text-xs font-semibold">{review.name}</p>
+                          <p className="text-xs font-semibold [overflow-wrap:anywhere]">
+                            {review.name}
+                          </p>
                           <p className="mt-1 text-[10px] text-[var(--muted)]">
                             {review.date}
                           </p>
@@ -1811,7 +1821,7 @@ const RoomDetailContent = () => {
                     </div>
 
                     {/* REVIEW TEXT */}
-                    <p className="max-w-[550px] text-xs leading-[2] text-[var(--muted)]">
+                    <p className="max-w-[550px] text-xs leading-[2] text-[var(--muted)] [overflow-wrap:anywhere]">
                       {review.comment}
                     </p>
                   </article>

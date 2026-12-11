@@ -15,8 +15,11 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  Pause,
+  Play,
 } from "lucide-react";
 import { BRAND_NAME } from "./components/brand";
+import { useEscapeKey } from "./utils/useEscapeKey";
 import { getWishlist, saveWishlist } from "./utils/wishlist";
 import { useRoomRating } from "./utils/roomReviews";
 import { useRouter } from "next/navigation";
@@ -28,6 +31,9 @@ import {
   homeNewsletterData,
   editorialHotelsData,
 } from "./data/homePageData";
+
+const SLIDE_COUNT = editorialShowcaseData.slides.length;
+const SLIDE_INTERVAL_MS = 6000;
 import { formatCurrency } from "./components/Currency";
 
 const cormorant = Cormorant_Garamond({
@@ -85,6 +91,9 @@ const HomePage = () => {
   const [showMobileSearchPanel, setShowMobileSearchPanel] = useState(false);
 
   const [activeSlide, setActiveSlide] = useState(0);
+  const [isSlideshowPaused, setIsSlideshowPaused] = useState(false);
+  // True while the pointer or keyboard focus is on the slideshow
+  const [isSlideshowHeld, setIsSlideshowHeld] = useState(false);
 
   const [activeHotelTab, setActiveHotelTab] = useState("All Locations");
 
@@ -322,15 +331,30 @@ const HomePage = () => {
     };
   }, []);
 
+  // Auto-advance the brand story unless the visitor paused it, is hovering or
+  // focusing it, or prefers reduced motion
   useEffect(() => {
+    if (isSlideshowPaused || isSlideshowHeld) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const interval = setInterval(() => {
-      setActiveSlide(
-        (current) => (current + 1) % editorialShowcaseData.slides.length,
-      );
-    }, 3000);
+      setActiveSlide((current) => (current + 1) % SLIDE_COUNT);
+    }, SLIDE_INTERVAL_MS);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [isSlideshowPaused, isSlideshowHeld]);
+
+  const showSlide = (step: number) => {
+    setActiveSlide((current) => (current + step + SLIDE_COUNT) % SLIDE_COUNT);
+  };
+
+  // Esc closes whichever search popup is open
+  useEscapeKey(showDestinations || showDates || showOccupancy, () => {
+    setShowDestinations(false);
+    setShowDates(false);
+    setShowOccupancy(false);
+  });
+  useEscapeKey(showMobileSearchPanel, () => setShowMobileSearchPanel(false));
 
   useEffect(() => {
     setFavorites(getWishlist());
@@ -401,13 +425,13 @@ const HomePage = () => {
                   }}
                   className="hidden w-full lg:flex flex-col items-center justify-center gap-1 text-center cursor-pointer"
                 >
-                  <div className="flex flex-col lg:flex-row items-center justify-center gap-2">
+                  <span className="flex flex-col lg:flex-row items-center justify-center gap-2">
                     <MapPin className="text-[var(--primary)]" size={18} />
 
                     <span className="text-sm xl:text-base">
                       Choose Destination
                     </span>
-                  </div>
+                  </span>
 
                   <span className="text-sm xl:text-base font-semibold">
                     {destination || "Where to?"}
@@ -463,10 +487,10 @@ const HomePage = () => {
                   }}
                   className="hidden w-full lg:flex flex-col items-center justify-center gap-1 text-center cursor-pointer"
                 >
-                  <div className="flex flex-col lg:flex-row items-center justify-center gap-2">
+                  <span className="flex flex-col lg:flex-row items-center justify-center gap-2">
                     <CalendarDays className="text-[var(--primary)]" size={18} />
                     <span className="text-sm xl:text-base">Select Dates</span>
-                  </div>
+                  </span>
 
                   <span className="text-sm xl:text-base font-semibold">
                     {checkIn && checkOut
@@ -618,7 +642,7 @@ const HomePage = () => {
                         transition-all duration-200
                         ${
                           isSelected
-                            ? "bg-[var(--primary)] font-semibold text-white shadow-md"
+                            ? "bg-[var(--primary)] font-semibold text-[var(--on-primary)] shadow-md"
                             : isBetween
                               ? "rounded-none bg-[var(--primary)]/15 text-[var(--primary)]"
                               : isPast
@@ -654,7 +678,7 @@ const HomePage = () => {
                         type="button"
                         onClick={() => setShowDates(false)}
                         disabled={!checkIn || !checkOut}
-                        className="rounded-xl bg-[var(--primary)] px-5 py-2.5 text-xs font-semibold text-white shadow-md transition hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-40"
+                        className="rounded-xl bg-[var(--primary)] px-5 py-2.5 text-xs font-semibold text-[var(--on-primary)] shadow-md transition hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         Apply Dates
                       </button>
@@ -673,12 +697,12 @@ const HomePage = () => {
                   }}
                   className="hidden w-full lg:flex flex-col items-center justify-center gap-1 text-center cursor-pointer"
                 >
-                  <div className="flex flex-col lg:flex-row items-center justify-center gap-2">
+                  <span className="flex flex-col lg:flex-row items-center justify-center gap-2">
                     <Users className="text-[var(--primary)]" size={18} />
                     <span className="text-sm xl:text-base">
                       Choose Occupancy
                     </span>
-                  </div>
+                  </span>
                   {adults + children} Guests, {roomCount}{" "}
                   {roomCount === 1 ? "Room" : "Rooms"}
                 </button>
@@ -747,7 +771,7 @@ const HomePage = () => {
 
                           <button
                             onClick={() => item.setValue(item.value + 1)}
-                            className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--primary)] text-white transition hover:brightness-90"
+                            className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--primary)] text-[var(--on-primary)] transition hover:brightness-90"
                           >
                             +
                           </button>
@@ -757,7 +781,7 @@ const HomePage = () => {
 
                     <button
                       onClick={() => setShowOccupancy(false)}
-                      className="mt-4 w-full rounded-xl bg-[var(--primary)] py-3 text-sm font-semibold text-white shadow-md transition hover:brightness-90 active:scale-[0.98]"
+                      className="mt-4 w-full rounded-xl bg-[var(--primary)] py-3 text-sm font-semibold text-[var(--on-primary)] shadow-md transition hover:brightness-90 active:scale-[0.98]"
                     >
                       Apply
                     </button>
@@ -802,18 +826,28 @@ const HomePage = () => {
 
               {/* Desktop Search Button */}
               <button
+                type="button"
                 onClick={handleBookingSearch}
+                aria-label="Search stays"
                 className="hidden lg:block bg-[var(--primary)] p-2 lg:p-3 xl:p-4 rounded-xl lg:rounded-2xl cursor-pointer transition hover:brightness-90"
               >
-                <Search className="text-white size-5 sm:size-7" />
+                <Search
+                  className="text-[var(--on-primary)] size-5 sm:size-7"
+                  aria-hidden="true"
+                />
               </button>
 
               {/* Open Search Panel Button On Mobile */}
               <button
+                type="button"
                 onClick={() => setShowMobileSearchPanel(true)}
+                aria-label="Open stay search"
                 className="lg:hidden bg-[var(--primary)] p-2 lg:p-3 xl:p-4 rounded-xl lg:rounded-2xl cursor-pointer transition hover:brightness-90"
               >
-                <ArrowUpRight className="text-white size-4 md:size-5" />
+                <ArrowUpRight
+                  className="text-[var(--on-primary)] size-4 md:size-5"
+                  aria-hidden="true"
+                />
               </button>
             </div>
 
@@ -1058,7 +1092,7 @@ const HomePage = () => {
 
                             <button
                               onClick={() => item.setValue(item.value + 1)}
-                              className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--primary)] text-white transition hover:brightness-90"
+                              className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--primary)] text-[var(--on-primary)] transition hover:brightness-90"
                             >
                               +
                             </button>
@@ -1078,7 +1112,7 @@ const HomePage = () => {
                   <div className="border-t border-[var(--border)] bg-[var(--surface)]/95 px-5 py-4 pb-[max(16px,env(safe-area-inset-bottom))]">
                     <button
                       onClick={handleBookingSearch}
-                      className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--primary)] py-4 text-sm font-semibold text-white shadow-lg transition hover:brightness-90 active:scale-[0.98]"
+                      className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--primary)] py-4 text-sm font-semibold text-[var(--on-primary)] shadow-lg transition hover:brightness-90 active:scale-[0.98]"
                     >
                       <Search size={19} />
                       Search Stays
@@ -1107,7 +1141,7 @@ const HomePage = () => {
                 onClick={() => setActiveCategory(category)}
                 className={`whitespace-nowrap rounded-full px-3 sm:px-5 lg:px-7 py-2.5 sm:py-3 text-xs sm:text-sm transition-all duration-300 ${
                   activeCategory === category
-                    ? "bg-[var(--primary)] text-white shadow-md"
+                    ? "bg-[var(--primary)] text-[var(--on-primary)] shadow-md"
                     : "text-[var(--foreground)]/65 hover:bg-[var(--background)] hover:text-[var(--foreground)]"
                 }`}
               >
@@ -1151,7 +1185,7 @@ const HomePage = () => {
             ))}
 
           {/* Promotional Card */}
-          <div className="relative flex flex-col overflow-hidden rounded-3xl lg:rounded-[35px] bg-[var(--primary)] p-7 lg:p-8 text-white shadow-lg transition-all duration-500">
+          <div className="relative flex flex-col overflow-hidden rounded-3xl lg:rounded-[35px] bg-[var(--primary)] p-7 lg:p-8 text-[var(--on-primary)] shadow-lg transition-all duration-500">
             <h3
               className={`${cormorant.className} text-2xl text-4xl lg:text-5xl font-semibold leading-tight`}
             >
@@ -1260,7 +1294,7 @@ const HomePage = () => {
                 <h3
                   className={`${cormorant.className} mt-2 lg:mt-5 text-4xl font-medium leading-none lg:leading-tight sm:text-5xl`}
                 >
-                  A little more
+                  A little more{" "}
                   <br className="hidden lg:block" />
                   <span className="italic">than just a stay.</span>
                 </h3>
@@ -1299,7 +1333,7 @@ const HomePage = () => {
 
                 <Link
                   href="/rooms#room-collection"
-                  className="group mt-5 flex w-full items-center justify-between rounded-full bg-[var(--primary)] px-5 py-3 text-xs font-medium text-white transition-all duration-300 hover:brightness-90 lg:mt-7 lg:py-4 lg:text-sm"
+                  className="group mt-5 flex w-full items-center justify-between rounded-full bg-[var(--primary)] px-5 py-3 text-xs font-medium text-[var(--on-primary)] transition-all duration-300 hover:brightness-90 lg:mt-7 lg:py-4 lg:text-sm"
                 >
                   Find your perfect stay
                   <ArrowUpRight
@@ -1524,10 +1558,27 @@ const HomePage = () => {
         </div>
 
         {/* Editorial Slide */}
-        <div className="relative lg:w-full pr-[3vw] sm:px-[4vw] md:px-[6vw] lg:px-[8vw] xl:px-[10vw] flex flex-col justify-center items-center gap-10 lg:grid lg:grid-cols-2 lg:gap-16">
+        <div
+          role="region"
+          aria-roledescription="carousel"
+          aria-label={`${BRAND_NAME} stories`}
+          onMouseEnter={() => setIsSlideshowHeld(true)}
+          onMouseLeave={() => setIsSlideshowHeld(false)}
+          onFocus={() => setIsSlideshowHeld(true)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) {
+              setIsSlideshowHeld(false);
+            }
+          }}
+          className="relative lg:w-full pr-[3vw] sm:px-[4vw] md:px-[6vw] lg:px-[8vw] xl:px-[10vw] flex flex-col justify-center items-center gap-10 lg:grid lg:grid-cols-2 lg:gap-16"
+        >
           {/* Left Content */}
           <div
             key={`content-${activeSlide}`}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${activeSlide + 1} of ${SLIDE_COUNT}`}
+            aria-live={isSlideshowPaused || isSlideshowHeld ? "polite" : "off"}
             className="editorial-slide-content order-2 flex flex-col w-fit items-start lg:order-1"
           >
             {/* Heading */}
@@ -1552,7 +1603,7 @@ const HomePage = () => {
                 DISCOVER OUR COLLECTION
               </span>
 
-              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--primary)]/60 text-[var(--primary)] transition-all duration-300 group-hover:bg-[var(--primary)] group-hover:text-white">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--primary)]/60 text-[var(--primary)] transition-all duration-300 group-hover:bg-[var(--primary)] group-hover:text-[var(--on-primary)]">
                 <ArrowUpRight
                   size={19}
                   strokeWidth={1.4}
@@ -1645,6 +1696,49 @@ const HomePage = () => {
                   );
                 })}
               </div>
+
+              {/* Slideshow Controls */}
+              <div className="relative z-20 mt-6 flex items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => showSlide(-1)}
+                  aria-label="Previous story"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--primary)]/40 text-[var(--foreground)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
+                >
+                  <ChevronLeft size={18} strokeWidth={1.5} aria-hidden="true" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setIsSlideshowPaused((paused) => !paused)}
+                  aria-label={
+                    isSlideshowPaused ? "Play slideshow" : "Pause slideshow"
+                  }
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--primary)]/40 text-[var(--foreground)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
+                >
+                  {isSlideshowPaused ? (
+                    <Play size={16} strokeWidth={1.5} aria-hidden="true" />
+                  ) : (
+                    <Pause size={16} strokeWidth={1.5} aria-hidden="true" />
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => showSlide(1)}
+                  aria-label="Next story"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--primary)]/40 text-[var(--foreground)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
+                >
+                  <ChevronRight size={18} strokeWidth={1.5} aria-hidden="true" />
+                </button>
+
+                <p
+                  className="ml-2 text-xs tabular-nums text-[var(--foreground)]/65"
+                  aria-hidden="true"
+                >
+                  {activeSlide + 1} / {SLIDE_COUNT}
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -1688,7 +1782,7 @@ const HomePage = () => {
                 {/* Subscribe Button */}
                 <button
                   type="submit"
-                  className="group flex shrink-0 items-center justify-center gap-3 border border-[var(--primary)] bg-[var(--primary)] px-4 py-2 text-sm font-medium text-white transition-all duration-300 hover:brightness-110 sm:h-[58px]"
+                  className="group flex shrink-0 items-center justify-center gap-3 border border-[var(--primary)] bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--on-primary)] transition-all duration-300 hover:brightness-110 sm:h-[58px]"
                 >
                   Subscribe
                   <ArrowUpRight

@@ -31,7 +31,7 @@ export async function generateMetadata({
 
   if (!post) {
     return {
-      title: `Article Not Found | ${BRAND_NAME}`,
+      title: "Article Not Found",
       robots: {
         index: false,
         follow: false,
@@ -55,7 +55,7 @@ export async function generateMetadata({
   const canonicalUrl = `${SITE_URL}/blogs/${post.slug}`;
 
   return {
-    title,
+    title: { absolute: title },
     description,
 
     keywords: [

@@ -26,7 +26,7 @@ const contactImageUrl = contactImage
   : undefined;
 
 export const metadata: Metadata = {
-  title: `Contact Us | ${BRAND_NAME} — Get in Touch`,
+  title: { absolute: `Contact Us | ${BRAND_NAME} — Get in Touch` },
 
   description: contactDescription,
 

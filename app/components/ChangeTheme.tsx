@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Palette, Check, ChevronDown } from "lucide-react";
+import { useEscapeKey } from "@/app/utils/useEscapeKey";
 
 const themes = [
-  { id: "earth", name: "Warm Earth", color: "#b8754d" },
-  { id: "ocean", name: "Ocean Blue", color: "#4776c7" },
-  { id: "forest", name: "Forest Green", color: "#64866a" },
-  { id: "purple", name: "Royal Purple", color: "#8865b5" },
-  { id: "rose", name: "Rose Pink", color: "#c36c78" },
+  { id: "earth", name: "Warm Earth", color: "#7b4d31" },
+  { id: "ocean", name: "Ocean Blue", color: "#3562b0" },
+  { id: "forest", name: "Forest Green", color: "#4d6752" },
+  { id: "purple", name: "Royal Purple", color: "#704c9e" },
+  { id: "rose", name: "Rose Pink", color: "#9d404d" },
   { id: "dark", name: "Midnight Dark", color: "#d19b65" },
 ];
 
@@ -16,6 +17,12 @@ export default function ChangeTheme() {
   const [selected, setSelected] = useState("earth");
   const [open, setOpen] = useState(false);
   const themeRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
+  useEscapeKey(open, () => {
+    setOpen(false);
+    triggerRef.current?.focus();
+  });
 
   useEffect(() => {
     const saved = localStorage.getItem("website-theme") || "earth";
@@ -52,11 +59,18 @@ export default function ChangeTheme() {
   return (
     <div ref={themeRef} className="relative">
       <button
+        ref={triggerRef}
+        type="button"
         onClick={() => setOpen(!open)}
+        aria-label={`Change colour theme (current: ${
+          themes.find((theme) => theme.id === selected)?.name ?? "Warm Earth"
+        })`}
+        aria-haspopup="true"
+        aria-expanded={open}
         className="flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-2 py-1 lg:px-4 lg:py-2 text-[var(--foreground)]"
       >
-        <Palette size={18} />
-        <ChevronDown size={16} />
+        <Palette size={18} aria-hidden="true" />
+        <ChevronDown size={16} aria-hidden="true" />
       </button>
 
       {open && (
@@ -69,6 +83,8 @@ export default function ChangeTheme() {
             {themes.map((theme) => (
               <button
                 key={theme.id}
+                type="button"
+                aria-pressed={selected === theme.id}
                 onClick={() => {
                   changeTheme(theme.id);
                   setOpen(false);

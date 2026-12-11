@@ -28,7 +28,7 @@ const faqKeywords = [
 ];
 
 export const metadata: Metadata = {
-  title: `Frequently Asked Questions | ${BRAND_NAME}`,
+  title: { absolute: `Frequently Asked Questions | ${BRAND_NAME}` },
   description: faqDescription,
   keywords: faqKeywords,
 
