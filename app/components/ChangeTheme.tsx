@@ -21,7 +21,7 @@ export default function ChangeTheme() {
 
   useEscapeKey(open, () => {
     setOpen(false);
-    triggerRef.current?.focus();
+    triggerRef.current?.focus({ preventScroll: true });
   });
 
   useEffect(() => {

@@ -25,14 +25,14 @@ const Navbar = () => {
   // Close and hand focus back to the button that opened the menu
   const closeMenu = () => {
     setIsMenuOpen(false);
-    menuButtonRef.current?.focus();
+    menuButtonRef.current?.focus({ preventScroll: true });
   };
 
   useEscapeKey(isMenuOpen, closeMenu);
 
   // Move focus into the drawer when it opens
   useEffect(() => {
-    if (isMenuOpen) closeButtonRef.current?.focus();
+    if (isMenuOpen) closeButtonRef.current?.focus({ preventScroll: true });
   }, [isMenuOpen]);
 
   // Keep Tab / Shift+Tab inside the open drawer
@@ -50,10 +50,10 @@ const Navbar = () => {
 
     if (event.shiftKey && document.activeElement === first) {
       event.preventDefault();
-      last.focus();
+      last.focus({ preventScroll: true });
     } else if (!event.shiftKey && document.activeElement === last) {
       event.preventDefault();
-      first.focus();
+      first.focus({ preventScroll: true });
     }
   };
 

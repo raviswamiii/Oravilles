@@ -6,6 +6,7 @@ import Navbar from "./Navbar";
 import Footer from "./Footer";
 import AuthBanner from "./AuthBanner";
 import SignInPrompt from "./SignInPrompt";
+import { useSmoothScroll } from "@/app/utils/useSmoothScroll";
 
 // Next.js scrolls the new page's first element into view, which leaves the
 // sticky navbar's height (and any top margin) still scrolled. Go fully to the
@@ -44,6 +45,7 @@ export default function LayoutContent({
 }) {
   const pathname = usePathname();
   useScrollToTopOnNavigate(pathname);
+  useSmoothScroll();
 
   const isAuthPage = pathname === "/sign-in" || pathname === "/sign-up";
 
