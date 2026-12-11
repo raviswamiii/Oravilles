@@ -172,7 +172,7 @@ export default function BlogDetailPageClient({
             <div className="mb-10 lg:mb-16 flex flex-col justify-between gap-8 lg:mb-20 lg:flex-row lg:items-end">
               <div>
                 <h2
-                  className={`${cormorant.className} text-5xl font-medium leading-[0.88] tracking-[-0.045em] sm:text-7xl lg:text-[105px]`}
+                  className={`${cormorant.className} text-5xl font-medium leading-[0.88] tracking-[-0.045em] sm:text-6xl lg:text-7xl`}
                 >
                   {detailedBlogPageData.relatedStories.eyebrow}
                   <span className="italic text-[var(--primary)]">.</span>
@@ -212,7 +212,7 @@ export default function BlogDetailPageClient({
                   </div>
 
                   <h3
-                    className={`${cormorant.className} max-w-xl text-4xl font-medium leading-[1.02] tracking-[-0.025em] transition-colors duration-300 group-hover:text-[var(--primary)] sm:text-5xl lg:text-6xl xl:text-7xl`}
+                    className={`${cormorant.className} max-w-xl text-3xl font-medium leading-[1.02] tracking-[-0.025em] transition-colors duration-300 group-hover:text-[var(--primary)] sm:text-4xl lg:text-5xl`}
                   >
                     {fallbackPosts[0].title}
                   </h3>
@@ -249,7 +249,7 @@ export default function BlogDetailPageClient({
                       href={`/blogs/${relatedPost.slug}`}
                       className="group"
                     >
-                      <div className="relative mb-6 aspect-[5/4] overflow-hidden rounded-[24px]">
+                      <div className="relative mb-5 aspect-[5/4] overflow-hidden rounded-[24px]">
                         <img
                           src={relatedPost.image}
                           alt={relatedPost.title}
@@ -283,7 +283,7 @@ export default function BlogDetailPageClient({
                       </div>
 
                       <h3
-                        className={`${cormorant.className} text-3xl font-medium leading-[1.08] transition-colors duration-300 group-hover:text-[var(--primary)] sm:text-4xl`}
+                        className={`${cormorant.className} text-[clamp(1.6rem,2vw,2.2rem)] font-medium leading-[1.05] transition-colors duration-300 group-hover:text-[var(--primary)]`}
                       >
                         {relatedPost.title}
                       </h3>
@@ -312,7 +312,7 @@ export default function BlogDetailPageClient({
         <div className="mx-auto max-w-[1450px]">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-9">
-              <p className="mb-8 text-[9px] font-medium uppercase tracking-[0.3em] text-[var(--primary)]">
+              <p className="mb-8 text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--primary)]">
                 {detailedBlogPageData.closingSection.eyebrow}
               </p>
 

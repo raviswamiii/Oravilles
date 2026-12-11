@@ -229,7 +229,7 @@ const Page = () => {
 
                     <Link href={`/blogs/${post.slug}`}>
                       <h3
-                        className={`${cormorant.className} text-[32px] font-medium leading-[1.05] transition-colors duration-300 group-hover:text-[var(--primary)] sm:text-[35px]`}
+                        className={`${cormorant.className} text-[clamp(1.6rem,2vw,2.2rem)] font-medium leading-[1.05] transition-colors duration-300 group-hover:text-[var(--primary)]`}
                       >
                         {post.title}
                       </h3>
@@ -294,7 +294,7 @@ const Page = () => {
         <div className="mx-auto grid max-w-[1350px] grid-cols-1 items-center gap-10 lg:grid-cols-12">
           <div className="text-center lg:col-span-8 lg:text-left">
             <h2
-              className={`${cormorant.className} max-w-4xl text-5xl font-medium leading-[0.98] sm:text-6xl lg:text-[90px]`}
+              className={`${cormorant.className} max-w-4xl text-5xl font-medium leading-[0.98] sm:text-6xl lg:text-7xl`}
             >
               {blogPageData.closingSection.title}
               <span className="block italic text-[var(--primary)]">

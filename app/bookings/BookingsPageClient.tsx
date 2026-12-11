@@ -163,7 +163,7 @@ const BookingsPageClient = () => {
 
           <Link
             href="/rooms"
-            className="mt-8 inline-flex items-center gap-3 rounded-full bg-[var(--foreground)] px-7 py-4 text-[9px] uppercase tracking-[0.17em] text-[var(--background)] transition-opacity hover:opacity-80"
+            className="mt-8 inline-flex items-center gap-3 rounded-full bg-[var(--foreground)] px-7 py-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--background)] transition-opacity hover:opacity-80"
           >
             Explore rooms
             <ArrowUpRight size={15} />
@@ -303,7 +303,7 @@ const BookingsPageClient = () => {
                       <button
                         type="button"
                         onClick={() => setPendingCancel(booking.id)}
-                        className="rounded-full border border-[var(--border)] px-5 py-2.5 text-[9px] uppercase tracking-[0.15em] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
+                        className="rounded-full border border-[var(--border)] px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
                       >
                         Cancel booking
                       </button>

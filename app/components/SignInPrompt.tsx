@@ -35,14 +35,14 @@ export const SignInLinks = ({
       <Link
         href={getSignInHref(returnTo)}
         onClick={handleChoose}
-        className="flex h-11 w-full items-center justify-center whitespace-nowrap rounded-full bg-[var(--primary)] px-4 text-[11px] font-semibold uppercase tracking-[0.12em] sm:flex-1 text-[var(--on-primary)] transition hover:brightness-95"
+        className="flex h-11 w-full items-center justify-center whitespace-nowrap rounded-full bg-[var(--primary)] px-4 text-[10px] font-semibold uppercase tracking-[0.14em] sm:flex-1 text-[var(--on-primary)] transition hover:brightness-95"
       >
         Sign in
       </Link>
       <Link
         href={getSignInHref(returnTo, "signup")}
         onClick={handleChoose}
-        className="flex h-11 w-full items-center justify-center whitespace-nowrap rounded-full border border-[var(--border)] px-4 text-[11px] font-semibold uppercase tracking-[0.12em] sm:flex-1 text-[var(--foreground)] transition hover:border-[var(--primary)] hover:text-[var(--primary)]"
+        className="flex h-11 w-full items-center justify-center whitespace-nowrap rounded-full border border-[var(--border)] px-4 text-[10px] font-semibold uppercase tracking-[0.14em] sm:flex-1 text-[var(--foreground)] transition hover:border-[var(--primary)] hover:text-[var(--primary)]"
       >
         Create account
       </Link>

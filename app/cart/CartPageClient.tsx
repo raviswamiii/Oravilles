@@ -396,7 +396,7 @@ const CartPage = () => {
           <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/bookings"
-              className="inline-flex items-center gap-3 rounded-full bg-[var(--foreground)] px-7 py-4 text-[9px] uppercase tracking-[0.17em] text-[var(--background)] transition-opacity hover:opacity-80"
+              className="inline-flex items-center gap-3 rounded-full bg-[var(--foreground)] px-7 py-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--background)] transition-opacity hover:opacity-80"
             >
               View my bookings
               <ArrowUpRight size={15} />
@@ -404,7 +404,7 @@ const CartPage = () => {
 
             <Link
               href="/rooms"
-              className="inline-flex items-center gap-3 rounded-full border border-[var(--foreground)] px-7 py-4 text-[9px] uppercase tracking-[0.17em] transition-opacity hover:opacity-80"
+              className="inline-flex items-center gap-3 rounded-full border border-[var(--foreground)] px-7 py-4 text-[10px] font-semibold uppercase tracking-[0.14em] transition-opacity hover:opacity-80"
             >
               Explore more rooms
             </Link>
@@ -469,7 +469,7 @@ const CartPage = () => {
 
           <Link
             href="/rooms"
-            className="mt-8 inline-flex items-center gap-3 rounded-full bg-[var(--foreground)] px-7 py-4 text-[9px] uppercase tracking-[0.17em] text-[var(--background)] transition-opacity hover:opacity-80"
+            className="mt-8 inline-flex items-center gap-3 rounded-full bg-[var(--foreground)] px-7 py-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--background)] transition-opacity hover:opacity-80"
           >
             Explore rooms
             <ArrowUpRight size={15} />
@@ -781,7 +781,7 @@ const CartPage = () => {
 
                 <button
                   type="submit"
-                  className="group mt-7 flex w-full items-center justify-between rounded-full bg-[var(--foreground)] px-6 py-3 text-[9px] uppercase tracking-[0.16em] text-[var(--background)] transition-opacity hover:opacity-85"
+                  className="group mt-7 flex w-full items-center justify-between rounded-full bg-[var(--foreground)] px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--background)] transition-opacity hover:opacity-85"
                 >
                   <span>Book rooms</span>
 

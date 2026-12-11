@@ -49,7 +49,7 @@ const PrivacyPolicyPageClient = () => {
 
             <div className="max-w-[850px] py-10 sm:py-12 lg:py-16">
               <h1
-                className={`${cormorant.className} text-[clamp(3.5rem,8vw,7.5rem)] font-bold leading-[0.95] lg:font-semibold`}
+                className={`${cormorant.className} text-[clamp(3rem,6vw,5.4rem)] font-bold leading-[0.95] lg:font-semibold`}
               >
                 {privacyHero.heading[0]}
                 <br />
@@ -143,14 +143,14 @@ const PrivacyPolicyPageClient = () => {
                     </span>
 
                     <h3
-                      className={`${cormorant.className} mt-3 text-3xl leading-[1.05] sm:text-4xl lg:text-[42px]`}
+                      className={`${cormorant.className} mt-3 text-3xl font-medium leading-[1.05] sm:text-4xl`}
                     >
                       {section.title}
                     </h3>
                   </div>
                 </div>
 
-                <p className="mt-5 max-w-[570px] text-xs leading-7 text-[var(--foreground)]/60">
+                <p className="mt-5 max-w-[570px] text-sm leading-7 text-[var(--foreground)]/60">
                   {section.description}
                 </p>
 
@@ -160,11 +160,11 @@ const PrivacyPolicyPageClient = () => {
                       key={item.title}
                       className="grid grid-cols-1 gap-2 border-t border-[var(--border)]/70 py-4 md:grid-cols-[145px_minmax(0,1fr)] md:gap-5"
                     >
-                      <h4 className="text-[11px] font-semibold">
+                      <h4 className="text-sm font-semibold">
                         {item.title}
                       </h4>
 
-                      <p className="text-[11px] leading-6 text-[var(--foreground)]/55">
+                      <p className="text-sm leading-7 text-[var(--foreground)]/55">
                         {item.text}
                       </p>
                     </div>
@@ -172,7 +172,7 @@ const PrivacyPolicyPageClient = () => {
                 </div>
 
                 {section.note && (
-                  <p className="mt-5 border-l-2 border-[var(--primary)] pl-4 text-[11px] leading-6 text-[var(--foreground)]/55">
+                  <p className="mt-5 border-l-2 border-[var(--primary)] pl-4 text-sm leading-7 text-[var(--foreground)]/55">
                     {section.note}
                   </p>
                 )}
@@ -187,7 +187,7 @@ const PrivacyPolicyPageClient = () => {
         <div className="md:mx-auto grid max-w-[1350px] gap-10 sm:gap-12 lg:grid-cols-[1fr_0.7fr] lg:items-end">
           <div>
             <h2
-              className={`${cormorant.className} text-[clamp(2.8rem,7vw,6rem)] leading-[0.95]`}
+              className={`${cormorant.className} text-[clamp(3rem,5vw,4.5rem)] font-medium leading-[0.95]`}
             >
               {privacyContact.heading[0]}
               <br />
@@ -240,7 +240,7 @@ const PrivacyPolicyPageClient = () => {
                   Terms & Conditions
                 </h3>
 
-                <p className="mt-2 text-[11px] leading-6 text-[var(--foreground)]/50">
+                <p className="mt-2 text-xs leading-6 text-[var(--foreground)]/50">
                   The terms governing your use of our platform.
                 </p>
               </div>
@@ -266,7 +266,7 @@ const PrivacyPolicyPageClient = () => {
                   Booking Guide
                 </h3>
 
-                <p className="mt-2 text-[11px] leading-6 text-[var(--foreground)]/50">
+                <p className="mt-2 text-xs leading-6 text-[var(--foreground)]/50">
                   Reservation, cancellation and refund guidelines.
                 </p>
               </div>

@@ -88,7 +88,7 @@ const TermsAndConditionsPageClient = () => {
                 {/* Document footer */}
                 <div className="mt-14 grid grid-cols-2 gap-4 border-t border-[var(--border)] pt-6">
                   <div>
-                    <p className="text-[8px] uppercase tracking-[0.17em] text-[var(--foreground)]/45">
+                    <p className="text-[9px] uppercase tracking-[0.17em] text-[var(--foreground)]/45">
                       Effective date
                     </p>
                     <p className="mt-2 text-xs font-medium">
@@ -97,7 +97,7 @@ const TermsAndConditionsPageClient = () => {
                   </div>
 
                   <div className="text-right">
-                    <p className="text-[8px] uppercase tracking-[0.17em] text-[var(--foreground)]/45">
+                    <p className="text-[9px] uppercase tracking-[0.17em] text-[var(--foreground)]/45">
                       Version
                     </p>
                     <p className="mt-2 text-xs font-medium">
@@ -220,7 +220,7 @@ const TermsAndConditionsPageClient = () => {
 
                     <div className="min-w-0 flex-1">
                       <h3
-                        className={`${cormorant.className} text-[27px] font-medium leading-tight tracking-[-0.02em] sm:text-[32px]`}
+                        className={`${cormorant.className} text-3xl font-medium leading-tight tracking-[-0.02em] sm:text-4xl`}
                       >
                         {section.title}
                       </h3>
@@ -229,7 +229,7 @@ const TermsAndConditionsPageClient = () => {
                         {section.paragraphs.map((paragraph, index) => (
                           <p
                             key={index}
-                            className="text-[13px] leading-[1.9] text-[var(--foreground)]/65 sm:text-sm"
+                            className="text-sm leading-[1.9] text-[var(--foreground)]/65"
                           >
                             {paragraph}
                           </p>

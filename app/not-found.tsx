@@ -28,7 +28,7 @@ export default function NotFound() {
           This page could not be found
         </h1>
 
-        <p className="mx-auto mt-3 max-w-sm text-[11px] leading-6 text-[var(--muted)]">
+        <p className="mx-auto mt-3 max-w-sm text-sm leading-7 text-[var(--muted)]">
           The page you are looking for may have been moved or no longer exists.
           Let us take you somewhere more comfortable.
         </p>
@@ -36,7 +36,7 @@ export default function NotFound() {
         <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-3 rounded-full bg-[var(--foreground)] px-7 py-4 text-[9px] uppercase tracking-[0.17em] text-[var(--background)] transition-opacity hover:opacity-80"
+            className="inline-flex items-center gap-3 rounded-full bg-[var(--foreground)] px-7 py-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--background)] transition-opacity hover:opacity-80"
           >
             Back to home
             <ArrowUpRight size={15} />
@@ -44,7 +44,7 @@ export default function NotFound() {
 
           <Link
             href="/rooms"
-            className="inline-flex items-center gap-3 rounded-full border border-[var(--foreground)] px-7 py-4 text-[9px] uppercase tracking-[0.17em] text-[var(--foreground)] transition-colors hover:bg-[var(--foreground)] hover:text-[var(--background)]"
+            className="inline-flex items-center gap-3 rounded-full border border-[var(--foreground)] px-7 py-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--foreground)] transition-colors hover:bg-[var(--foreground)] hover:text-[var(--background)]"
           >
             Explore rooms
             <ArrowUpRight size={15} />

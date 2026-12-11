@@ -219,7 +219,7 @@ const AboutPage = () => {
 
                   {/* Value Title */}
                   <h3
-                    className={`${cormorant.className} text-3xl font-medium transition-transform duration-500 group-hover:translate-x-2 sm:text-4xl lg:text-[42px]`}
+                    className={`${cormorant.className} text-3xl font-medium transition-transform duration-500 group-hover:translate-x-2 sm:text-4xl`}
                   >
                     {item.title}
                   </h3>
@@ -280,7 +280,7 @@ const AboutPage = () => {
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-3 pt-6 sm:flex-row sm:items-start sm:justify-between">
+                <div className="flex flex-col gap-3 pt-5 sm:flex-row sm:items-start sm:justify-between">
                   <h3
                     className={`${cormorant.className} text-3xl font-medium sm:text-4xl lg:text-5xl`}
                   >
@@ -343,12 +343,12 @@ const AboutPage = () => {
         </div>
 
         <div className="relative z-10 mx-auto flex min-h-[420px] max-w-4xl flex-col items-center justify-center px-6 py-20 text-center text-white sm:min-h-[550px] lg:min-h-[620px]">
-          <p className="mb-6 text-[9px] font-medium uppercase tracking-[0.35em] text-white/70 sm:text-[10px]">
+          <p className="mb-6 text-[10px] font-medium uppercase tracking-[0.3em] text-white/70">
             OUR PROMISE TO YOU
           </p>
 
           <h2
-            className={`${cormorant.className} text-5xl font-medium leading-[1.05] sm:text-6xl lg:text-8xl`}
+            className={`${cormorant.className} text-5xl font-medium leading-[1.05] sm:text-6xl lg:text-7xl`}
           >
             {aboutUsBrandStatement.heading}
             <span className="block italic text-white/75">

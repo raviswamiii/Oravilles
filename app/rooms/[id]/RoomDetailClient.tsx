@@ -853,7 +853,7 @@ const RoomDetailContent = () => {
         <div>
           {/* SECTION INTRO */}
           <div className="mb-10">
-            <p className="mb-4 text-[9px] uppercase tracking-[0.25em] text-[var(--primary)]">
+            <p className="mb-4 text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--primary)]">
               {detailedRoomPageContent.roomExperience.eyebrow}
             </p>
 
@@ -864,7 +864,7 @@ const RoomDetailContent = () => {
               </span>
             </h2>
 
-            <p className="mt-5 max-w-[510px] text-xs leading-[2] text-[var(--muted)]">
+            <p className="mt-5 max-w-[510px] text-sm leading-7 text-[var(--muted)]">
               {detailedRoomPageContent.roomExperience.description}
             </p>
           </div>
@@ -1422,7 +1422,7 @@ const RoomDetailContent = () => {
                     <button
                       type="button"
                       onClick={() => setShowGuests(false)}
-                      className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[var(--foreground)] py-4 text-[9px] uppercase tracking-[0.18em] text-[var(--background)] transition-opacity hover:opacity-80"
+                      className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[var(--foreground)] py-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--background)] transition-opacity hover:opacity-80"
                     >
                       <Check size={14} />
                       Apply selection
@@ -1491,7 +1491,7 @@ const RoomDetailContent = () => {
               {cartMatch === "same" ? (
                 <Link
                   href="/cart"
-                  className="group mt-7 flex w-full items-center justify-between rounded-full border border-[var(--foreground)] bg-[var(--foreground)] px-6 py-3 text-[9px] uppercase tracking-[0.17em] text-[var(--background)] transition-opacity duration-300 hover:opacity-85"
+                  className="group mt-7 flex w-full items-center justify-between rounded-full border border-[var(--foreground)] bg-[var(--foreground)] px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--background)] transition-opacity duration-300 hover:opacity-85"
                 >
                   <span>View cart</span>
 
@@ -1505,7 +1505,7 @@ const RoomDetailContent = () => {
                     type="button"
                     onClick={handleAddToCart}
                     disabled={Boolean(availabilityError)}
-                    className="group mt-7 flex w-full items-center justify-between rounded-full border border-[var(--foreground)] px-6 py-3 text-[9px] uppercase tracking-[0.17em] text-[var(--foreground)] transition-all duration-300 hover:bg-[var(--foreground)] hover:text-[var(--background)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-[var(--foreground)]"
+                    className="group mt-7 flex w-full items-center justify-between rounded-full border border-[var(--foreground)] px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--foreground)] transition-all duration-300 hover:bg-[var(--foreground)] hover:text-[var(--background)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-[var(--foreground)]"
                   >
                     <span>
                       {cartMatch === "overlap" ? "Update cart" : "Add to cart"}
@@ -1547,7 +1547,7 @@ const RoomDetailContent = () => {
                   className="mt-0.5 shrink-0 text-[var(--primary)]"
                 />
 
-                <p className="max-w-[270px] text-[9px] leading-[1.8] text-[var(--muted)]">
+                <p className="max-w-[270px] text-[11px] leading-[1.8] text-[var(--muted)]">
                   Your request will be reviewed by our team. No payment is
                   collected at this stage.
                 </p>
@@ -1562,7 +1562,7 @@ const RoomDetailContent = () => {
         <div className="mx-auto max-w-[1500px]">
           <div className="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div>
-              <p className="mb-4 text-[9px] uppercase tracking-[0.24em] text-[var(--primary)]">
+              <p className="mb-4 text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--primary)]">
                 {detailedRoomPageContent.exploreRooms.eyebrow}
               </p>
 
@@ -1573,7 +1573,7 @@ const RoomDetailContent = () => {
                 </span>
               </h2>
 
-              <p className="mt-4 max-w-[450px] text-xs leading-[1.9] text-[var(--muted)]">
+              <p className="mt-4 max-w-[450px] text-sm leading-7 text-[var(--muted)]">
                 {detailedRoomPageContent.exploreRooms.description}
               </p>
             </div>
@@ -1721,17 +1721,17 @@ const RoomDetailContent = () => {
           {/* SECTION HEADER */}
           <div className="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div>
-              <p className="mb-4 text-[9px] font-medium uppercase tracking-[0.24em] text-[var(--primary)]">
+              <p className="mb-4 text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--primary)]">
                 Guest experiences
               </p>
 
               <h2
-                className={`${cormorant.className} text-5xl leading-[1.05] tracking-[-0.035em] sm:text-6xl`}
+                className={`${cormorant.className} text-4xl font-medium leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl`}
               >
                 Guest reviews<span className="text-[var(--primary)]">.</span>
               </h2>
 
-              <p className="mt-4 max-w-[480px] text-xs leading-7 text-[var(--muted)]">
+              <p className="mt-4 max-w-[480px] text-sm leading-7 text-[var(--muted)]">
                 Read about the experiences of guests who have stayed in this
                 room.
               </p>

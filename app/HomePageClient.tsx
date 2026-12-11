@@ -1224,7 +1224,7 @@ const HomePage = () => {
                 {/* Hotel Details */}
                 <div className="p-4 lg:p-5">
                   <h3
-                    className={`${cormorant.className} text-[25px] lg:text-[32px] truncate font-semibold leading-none`}
+                    className={`${cormorant.className} text-[clamp(1.6rem,2vw,2.2rem)] truncate font-medium leading-none`}
                   >
                     {hotel.name}
                   </h3>
@@ -1239,7 +1239,7 @@ const HomePage = () => {
           {/* Promotional Card */}
           <div className="relative flex flex-col overflow-hidden rounded-3xl lg:rounded-[35px] bg-[var(--primary)] p-7 lg:p-8 text-[var(--on-primary)] shadow-lg transition-all duration-500">
             <h3
-              className={`${cormorant.className} text-2xl text-4xl lg:text-5xl font-semibold leading-tight`}
+              className={`${cormorant.className} text-3xl sm:text-4xl lg:text-5xl font-medium leading-tight`}
             >
               {featuredExperiencesData.promotion.title}
             </h3>
@@ -1298,7 +1298,7 @@ const HomePage = () => {
 
               {/* Top Label */}
               <div className="absolute left-3 lg:left-5 top-3 lg:top-5 sm:left-8 sm:top-8">
-                <span className="rounded-full border border-white/30 bg-black/20 px-4 py-2 text-[8px] font-medium uppercase tracking-[0.2em] text-white backdrop-blur-md">
+                <span className="rounded-full border border-white/30 bg-black/20 px-4 py-2 text-[9px] font-medium uppercase tracking-[0.2em] text-white backdrop-blur-md">
                   Featured Stay
                 </span>
               </div>
@@ -1312,7 +1312,7 @@ const HomePage = () => {
                   </p>
 
                   <h3
-                    className={`${cormorant.className} text-3xl font-medium sm:text-5xl lg:text-6xl`}
+                    className={`${cormorant.className} text-3xl font-medium sm:text-4xl lg:text-5xl`}
                   >
                     {editorialHotelsData[0].name}
                   </h3>
@@ -1598,7 +1598,7 @@ const HomePage = () => {
       <section className="editorial-showcase relative left-1/2 flex w-screen -translate-x-1/2 flex-col items-center overflow-hidden px-5 pt-8 lg:pt-10 text-[var(--foreground)]">
         {/* Brand Title - Always Visible */}
         <div className="relative z-20 mx-auto mb-8 w-full max-w-[1400px] px-5 text-center sm:mb-10 lg:mb-8">
-          <p className="mb-5 text-[9px] font-medium tracking-[0.35em] text-[var(--primary)] sm:text-[10px]">
+          <p className="mb-5 text-[10px] font-medium tracking-[0.3em] text-[var(--primary)]">
             {editorialShowcaseData.eyebrow}
           </p>
 
@@ -1738,7 +1738,7 @@ const HomePage = () => {
 
                             <div className="mt-5 h-px w-full bg-white/30" />
 
-                            <p className="mt-3 text-[8px] tracking-[0.23em] text-white/65">
+                            <p className="mt-3 text-[9px] tracking-[0.23em] text-white/65">
                               {editorialShowcaseData.captionLabel}
                             </p>
                           </div>

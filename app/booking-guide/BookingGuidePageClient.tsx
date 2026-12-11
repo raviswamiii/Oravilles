@@ -20,6 +20,7 @@ const cormorant = Cormorant_Garamond({
 });
 
 const sectionHeadingClass = `${cormorant.className} text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.05] tracking-tight text-[var(--foreground)]`;
+const featureHeadingClass = `${cormorant.className} text-3xl sm:text-4xl lg:text-5xl font-medium leading-[1.05] tracking-tight text-[var(--foreground)]`;
 
 const BookingGuidePageClient = () => {
   return (
@@ -44,7 +45,7 @@ const BookingGuidePageClient = () => {
 
             <div className="relative flex h-full flex-col justify-between p-5 text-white sm:p-10 lg:p-16">
               <div className="flex items-center justify-between gap-3">
-                <span className="border border-white/40 px-3 py-2 text-[8px] uppercase tracking-[0.18em] sm:px-4 sm:text-[9px] sm:tracking-[0.22em]">
+                <span className="border border-white/40 px-3 py-2 text-[9px] uppercase tracking-[0.18em] sm:px-4 sm:text-[9px] sm:tracking-[0.22em]">
                   A simpler way to stay
                 </span>
 
@@ -54,7 +55,7 @@ const BookingGuidePageClient = () => {
               </div>
 
               <div>
-                <p className="mb-3 text-[9px] font-medium uppercase tracking-[0.2em] text-white/75 sm:mb-5 sm:text-[10px] sm:tracking-[0.3em]">
+                <p className="mb-3 text-[10px] font-medium uppercase tracking-[0.3em] text-white/75 sm:mb-5">
                   {bookingGuidePageData.hero.eyebrow}
                 </p>
 
@@ -69,13 +70,13 @@ const BookingGuidePageClient = () => {
                 </h1>
 
                 <div className="mt-5 flex flex-col justify-between gap-4 sm:mt-9 sm:flex-row sm:items-end sm:gap-7">
-                  <p className="max-w-[390px] text-[11px] leading-5 text-white/75 sm:text-sm sm:leading-6">
+                  <p className="max-w-[390px] text-sm leading-6 text-white/75">
                     {bookingGuidePageData.hero.description}
                   </p>
 
                   <a
                     href="#how-it-works"
-                    className="inline-flex w-fit items-center gap-3 border-b border-white/60 pb-2 text-[8px] font-semibold uppercase tracking-[0.2em] sm:pb-3 sm:text-[9px]"
+                    className="inline-flex w-fit items-center gap-3 border-b border-white/60 pb-2 text-[9px] font-semibold uppercase tracking-[0.2em] sm:pb-3 sm:text-[9px]"
                   >
                     Explore the guide
                     <ArrowDown size={14} />
@@ -132,10 +133,10 @@ const BookingGuidePageClient = () => {
               </div>
 
               <div className="lg:pl-4">
-                <p className="mb-5 text-[9px] font-semibold uppercase tracking-[0.25em] text-[var(--primary)]">
+                <p className="mb-5 text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--primary)]">
                   {bookingGuidePageData.journey.steps[0].eyebrow}
                 </p>
-                <h3 className={`${sectionHeadingClass}`}>
+                <h3 className={featureHeadingClass}>
                   {bookingGuidePageData.journey.steps[0].title}
                   <br />
                   <span className="italic">
@@ -161,10 +162,10 @@ const BookingGuidePageClient = () => {
             {/* Step 02 */}
             <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
               <div className="order-2 lg:order-1 lg:pl-12">
-                <p className="mb-5 text-[9px] font-semibold uppercase tracking-[0.25em] text-[var(--primary)]">
+                <p className="mb-5 text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--primary)]">
                   {bookingGuidePageData.journey.steps[1].eyebrow}
                 </p>
-                <h3 className={`${sectionHeadingClass}`}>
+                <h3 className={featureHeadingClass}>
                   {bookingGuidePageData.journey.steps[1].title}
                   <br />
                   <span className="italic">
@@ -224,10 +225,10 @@ const BookingGuidePageClient = () => {
               </div>
 
               <div className="lg:pl-4">
-                <p className="mb-5 text-[9px] font-semibold uppercase tracking-[0.25em] text-[var(--primary)]">
+                <p className="mb-5 text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--primary)]">
                   {bookingGuidePageData.journey.steps[2].eyebrow}
                 </p>
-                <h3 className={`${sectionHeadingClass}`}>
+                <h3 className={featureHeadingClass}>
                   {bookingGuidePageData.journey.steps[2].title}
                   <br />
                   <span className="italic">
@@ -253,10 +254,10 @@ const BookingGuidePageClient = () => {
             {/* Step 04 */}
             <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
               <div className="order-2 lg:order-1 lg:pl-12">
-                <p className="mb-5 text-[9px] font-semibold uppercase tracking-[0.25em] text-[var(--primary)]">
+                <p className="mb-5 text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--primary)]">
                   {bookingGuidePageData.journey.steps[3].eyebrow}
                 </p>
-                <h3 className={`${sectionHeadingClass}`}>
+                <h3 className={featureHeadingClass}>
                   {bookingGuidePageData.journey.steps[3].title}
                   <br />
                   <span className="italic">
@@ -324,7 +325,7 @@ const BookingGuidePageClient = () => {
           </div>
 
           <div>
-            <p className="mb-5 text-[9px] font-semibold uppercase tracking-[0.25em] text-[var(--primary)]">
+            <p className="mb-5 text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--primary)]">
               {bookingGuidePageData.essentials.eyebrow}
             </p>
 
@@ -366,12 +367,12 @@ const BookingGuidePageClient = () => {
           <div className="absolute -bottom-48 -right-20 h-[420px] w-[420px] rounded-full border border-[var(--foreground)]/[0.08]" />
 
           <div className="relative mx-auto max-w-[680px]">
-            <p className="mb-6 text-[9px] font-semibold uppercase tracking-[0.25em] text-[var(--foreground)]/55">
+            <p className="mb-6 text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--foreground)]/55">
               {bookingGuidePageData.finalCta.eyebrow}
             </p>
 
             <h2
-              className={`${cormorant.className} text-5xl font-medium leading-[0.95] tracking-[-0.035em] sm:text-7xl`}
+              className={`${cormorant.className} text-5xl font-medium leading-[0.95] tracking-[-0.035em] sm:text-6xl lg:text-7xl`}
             >
               {bookingGuidePageData.finalCta.title}
               <br />

@@ -137,7 +137,7 @@ const WishlistPage = () => {
 
             <Link
               href="/rooms"
-              className="group mt-8 flex items-center gap-4 rounded-full bg-[var(--primary)] px-7 py-4 text-[10px] font-medium uppercase tracking-[0.15em] text-[var(--on-primary)] transition-all duration-300 hover:brightness-110"
+              className="group mt-8 flex items-center gap-4 rounded-full bg-[var(--primary)] px-7 py-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--on-primary)] transition-all duration-300 hover:brightness-110"
             >
               Explore our rooms
               <ArrowUpRight
@@ -257,7 +257,7 @@ const WishlistPage = () => {
 
                     <Link
                       href={`/rooms/${room.id}`}
-                      className="group/btn flex h-11 shrink-0 items-center gap-3 rounded-full bg-[var(--primary)] px-5 text-[10px] font-medium uppercase tracking-wider text-[var(--on-primary)] transition-all duration-300 hover:brightness-110"
+                      className="group/btn flex h-11 shrink-0 items-center gap-3 rounded-full bg-[var(--primary)] px-5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--on-primary)] transition-all duration-300 hover:brightness-110"
                     >
                       View Room
                       <ArrowUpRight

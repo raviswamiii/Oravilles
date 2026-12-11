@@ -100,7 +100,7 @@ const FAQsPage = () => {
           {/* Section Header */}
           <div className="mb-9 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="mb-3 text-[9px] font-semibold uppercase tracking-[0.25em] text-[var(--primary)]">
+              <p className="mb-3 text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--primary)]">
                 {faqsPageContent.faqSection.eyebrow}
               </p>
 
@@ -183,7 +183,7 @@ const FAQsPage = () => {
                     <MessageCircle size={21} strokeWidth={1.5} />
                   </div>
 
-                  <p className="mb-3 text-[9px] font-semibold uppercase tracking-[0.25em] text-[var(--primary)]">
+                  <p className="mb-3 text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--primary)]">
                     {faqsPageContent.contactCard.eyebrow}
                   </p>
 
@@ -204,7 +204,7 @@ const FAQsPage = () => {
 
                   <Link
                     href="/contact-us"
-                    className="group flex w-full items-center justify-between rounded-full bg-[var(--primary)] px-5 py-4 text-xs font-medium text-[var(--on-primary)] transition-all duration-300 hover:brightness-90"
+                    className="group flex w-full items-center justify-between rounded-full bg-[var(--primary)] px-5 py-4 text-sm font-medium text-[var(--on-primary)] transition-all duration-300 hover:brightness-90"
                   >
                     Get in touch
                     <span className="flex h-8 w-8 items-center justify-center rounded-full">
@@ -407,12 +407,12 @@ const FAQsPage = () => {
 
           <div className="relative z-10 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <p className="mb-5 text-[9px] font-medium uppercase tracking-[0.3em] text-white/65">
+              <p className="mb-5 text-[10px] font-medium uppercase tracking-[0.3em] text-white/65">
                 {faqsPageContent.bottomCTA.eyebrow}
               </p>
 
               <h2
-                className={`${cormorant.className} text-5xl font-medium leading-[0.95] sm:text-6xl lg:text-[76px]`}
+                className={`${cormorant.className} text-5xl font-medium leading-[0.95] sm:text-6xl lg:text-7xl`}
               >
                 {faqsPageContent.bottomCTA.heading}
                 <span className="block italic text-white/75">
@@ -427,7 +427,7 @@ const FAQsPage = () => {
 
             <Link
               href="/contact-us"
-              className="group inline-flex w-fit shrink-0 items-center gap-8 rounded-full bg-white py-2 pl-6 pr-2 text-xs font-semibold text-[var(--primary)] hover:shadow-xl"
+              className="group inline-flex w-fit shrink-0 items-center gap-8 rounded-full bg-white py-2 pl-6 pr-2 text-sm font-medium text-[var(--primary)] hover:shadow-xl"
             >
               Contact our team
               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--primary)] text-[var(--on-primary)]">

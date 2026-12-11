@@ -184,7 +184,7 @@ const ContactPage = () => {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
           <div className="lg:col-span-8">
             <h1
-              className={`${cormorant.className} font-bold lg:font-semibold text-[15vw] sm:text-[13vw] xl:text-[6vw] leading-none`}
+              className={`${cormorant.className} font-bold lg:font-semibold text-[13vw] xl:text-[6vw] leading-none`}
             >
               {contactUsPageData.hero.title}
               <span className="italic text-[var(--primary)]">.</span>
@@ -213,12 +213,12 @@ const ContactPage = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-transparent" />
 
               <div className="absolute bottom-0 left-0 right-0 p-6 text-white sm:p-9">
-                <p className="mb-3 text-[9px] font-medium uppercase tracking-[0.25em] text-white/70">
+                <p className="mb-3 text-[10px] font-medium uppercase tracking-[0.3em] text-white/70">
                   The {BRAND_NAME} {contactUsPageData.contactInfo.image.eyebrow}
                 </p>
 
                 <h2
-                  className={`${cormorant.className} max-w-sm text-4xl leading-[1.02] sm:text-5xl lg:text-[52px]`}
+                  className={`${cormorant.className} max-w-md text-4xl font-medium leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl`}
                 >
                   {contactUsPageData.contactInfo.image.heading}
                 </h2>
@@ -602,12 +602,12 @@ const ContactPage = () => {
           </div>
 
           {/* Content */}
-          <p className="mb-5 text-[9px] font-semibold uppercase tracking-[0.3em] text-[var(--primary)]">
+          <p className="mb-5 text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--primary)]">
             Until we meet
           </p>
 
           <h2
-            className={`${cormorant.className} mx-auto max-w-3xl text-5xl font-medium leading-[0.95] tracking-tight text-white sm:text-6xl lg:text-[76px]`}
+            className={`${cormorant.className} mx-auto max-w-3xl text-5xl font-medium leading-[0.95] tracking-tight text-white sm:text-6xl lg:text-7xl`}
           >
             {contactUsPageData.closingSection.heading}
             <span className="block italic text-[var(--primary)]">
@@ -643,7 +643,7 @@ const ContactPage = () => {
             </div>
 
             <h2
-              className={`${cormorant.className} max-w-md text-5xl font-medium leading-[0.95] tracking-tight sm:text-6xl lg:text-[68px]`}
+              className={`${cormorant.className} max-w-md text-4xl font-medium leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl`}
             >
               {contactUsPageData.faqSection.heading}
               <span className="block italic text-[var(--primary)]">
