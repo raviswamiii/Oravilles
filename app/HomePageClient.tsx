@@ -15,8 +15,6 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
-  Pause,
-  Play,
 } from "lucide-react";
 import { BRAND_NAME } from "./components/brand";
 import { useEscapeKey } from "./utils/useEscapeKey";
@@ -93,7 +91,6 @@ const HomePage = () => {
   const [showMobileSearchPanel, setShowMobileSearchPanel] = useState(false);
 
   const [activeSlide, setActiveSlide] = useState(0);
-  const [isSlideshowPaused, setIsSlideshowPaused] = useState(false);
   // True while the pointer or keyboard focus is on the slideshow
   const [isSlideshowHeld, setIsSlideshowHeld] = useState(false);
 
@@ -370,10 +367,10 @@ const HomePage = () => {
     };
   }, []);
 
-  // Auto-advance the brand story unless the visitor paused it, is hovering or
-  // focusing it, or prefers reduced motion
+  // Auto-advance the brand story unless the visitor is hovering or focusing
+  // it, or prefers reduced motion
   useEffect(() => {
-    if (isSlideshowPaused || isSlideshowHeld) return;
+    if (isSlideshowHeld) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const interval = setInterval(() => {
@@ -381,11 +378,7 @@ const HomePage = () => {
     }, SLIDE_INTERVAL_MS);
 
     return () => clearInterval(interval);
-  }, [isSlideshowPaused, isSlideshowHeld]);
-
-  const showSlide = (step: number) => {
-    setActiveSlide((current) => (current + step + SLIDE_COUNT) % SLIDE_COUNT);
-  };
+  }, [isSlideshowHeld]);
 
   // On tablet/desktop the search popovers open upwards from the booking bar.
   // If one would end up under the sticky header, scroll just enough to show it.
@@ -498,7 +491,7 @@ const HomePage = () => {
                 </button>
 
                 {showDestinations && (
-                  <div ref={searchPopoverRef} className="fixed left-1/2 top-15 sm:top-17 z-[100] w-[calc(100%-2rem)] max-w-72 -translate-x-1/2 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 p-3 text-left shadow-xl backdrop-blur-xl md:absolute md:left-1/2 md:bottom-full md:top-auto md:mb-4 md:w-64 md:-translate-x-1/2">
+                  <div ref={searchPopoverRef} className="fixed left-1/2 top-15 sm:top-17 z-[100] w-[calc(100%-2rem)] max-w-72 -translate-x-1/2 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 text-left shadow-xl md:absolute md:left-1/2 md:bottom-full md:top-auto md:mb-4 md:w-64 md:-translate-x-1/2">
                     <p className="px-3 pb-2 pt-1 text-[11px] font-semibold tracking-widest text-[var(--foreground)]/55">
                       POPULAR DESTINATIONS
                     </p>
@@ -559,7 +552,7 @@ const HomePage = () => {
                 </button>
 
                 {showDates && (
-                  <div ref={searchPopoverRef} className="fixed left-1/2 top-15 sm:top-17 z-[100] w-[calc(100%-2rem)] max-w-[600px] -translate-x-1/2 rounded-3xl border border-[var(--border)] bg-[var(--surface)]/95 p-4 text-[var(--foreground)] shadow-2xl backdrop-blur-2xl md:absolute md:left-1/2 md:bottom-full md:top-auto md:mb-3 md:w-[600px] md:-translate-x-1/2 sm:p-5">
+                  <div ref={searchPopoverRef} className="fixed left-1/2 top-15 sm:top-17 z-[100] w-[calc(100%-2rem)] max-w-[600px] -translate-x-1/2 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4 text-[var(--foreground)] shadow-2xl md:absolute md:left-1/2 md:bottom-full md:top-auto md:mb-3 md:w-[600px] md:-translate-x-1/2 sm:p-5">
                     {/* Header */}
                     <div className="mb-4 flex items-center justify-between">
                       <div>
@@ -767,7 +760,7 @@ const HomePage = () => {
                 </button>
 
                 {showOccupancy && (
-                  <div ref={searchPopoverRef} className="fixed left-1/2 top-15 sm:top-17 z-[100] w-[calc(100%-2rem)] max-w-72 -translate-x-1/2 rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 p-4 text-[var(--foreground)] shadow-xl backdrop-blur-xl md:absolute md:left-auto md:right-0 md:bottom-full md:top-auto md:mb-4 md:w-72 md:translate-x-0">
+                  <div ref={searchPopoverRef} className="fixed left-1/2 top-15 sm:top-17 z-[100] w-[calc(100%-2rem)] max-w-72 -translate-x-1/2 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 text-[var(--foreground)] shadow-xl md:absolute md:left-auto md:right-0 md:bottom-full md:top-auto md:mb-4 md:w-72 md:translate-x-0">
                     <div className="mb-3">
                       <h3 className="text-lg font-semibold text-[var(--foreground)]">
                         Guests & Rooms
@@ -833,7 +826,7 @@ const HomePage = () => {
               {searchError && (
                 <div
                   ref={errorRef}
-                  className="hidden lg:block fixed left-1/2 top-15 sm:top-17 z-[110] w-[calc(100%-2rem)] max-w-72 -translate-x-1/2 rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 p-4 text-[var(--foreground)] shadow-xl backdrop-blur-xl md:absolute md:bottom-full md:left-auto md:right-0 md:top-auto md:mb-3 md:w-auto md:max-w-none md:translate-x-0"
+                  className="hidden lg:block fixed left-1/2 top-15 sm:top-17 z-[110] w-[calc(100%-2rem)] max-w-72 -translate-x-1/2 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 text-[var(--foreground)] shadow-xl md:absolute md:bottom-full md:left-auto md:right-0 md:top-auto md:mb-3 md:w-auto md:max-w-none md:translate-x-0"
                 >
                   <div className="flex items-start gap-3">
                     {/* Warning Icon */}
@@ -902,7 +895,7 @@ const HomePage = () => {
                   aria-modal="true"
                   aria-label="Search your stay"
                   onClick={(e) => e.stopPropagation()}
-                  className="w-full max-h-[90dvh] overflow-hidden rounded-t-[30px] border-t border-[rgb(var(--glass-border)/0.5)] bg-[rgb(var(--glass)/0.88)] text-[var(--glass-text)] backdrop-blur-2xl shadow-xl transition-colors duration-500 animate-[slideUp_0.3s_ease-out]"
+                  className="w-full max-h-[90dvh] overflow-hidden rounded-t-[30px] border-t border-[rgb(var(--glass-border)/0.5)] bg-[rgb(var(--glass))] text-[var(--glass-text)] shadow-xl transition-colors duration-500 animate-[slideUp_0.3s_ease-out]"
                 >
                   {/* Header */}
                   <div className="flex items-center justify-between px-6 pt-5 pb-4">
@@ -1130,7 +1123,7 @@ const HomePage = () => {
                   </div>
 
                   {/* Sticky Search Button */}
-                  <div className="border-t border-[var(--border)] bg-[var(--surface)]/95 px-5 py-4 pb-[max(16px,env(safe-area-inset-bottom))]">
+                  <div className="border-t border-[var(--border)] bg-[var(--surface)] px-5 py-4 pb-[max(16px,env(safe-area-inset-bottom))]">
                     <button
                       onClick={handleBookingSearch}
                       className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--primary)] py-4 text-sm font-semibold text-[var(--on-primary)] shadow-lg transition hover:brightness-90 active:scale-[0.98]"
@@ -1599,7 +1592,7 @@ const HomePage = () => {
             role="group"
             aria-roledescription="slide"
             aria-label={`${activeSlide + 1} of ${SLIDE_COUNT}`}
-            aria-live={isSlideshowPaused || isSlideshowHeld ? "polite" : "off"}
+            aria-live={isSlideshowHeld ? "polite" : "off"}
             className="editorial-slide-content order-2 flex flex-col w-fit items-start lg:order-1"
           >
             {/* Heading */}
@@ -1718,48 +1711,6 @@ const HomePage = () => {
                 })}
               </div>
 
-              {/* Slideshow Controls */}
-              <div className="relative z-20 mt-6 flex items-center justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => showSlide(-1)}
-                  aria-label="Previous story"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--primary)]/40 text-[var(--foreground)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
-                >
-                  <ChevronLeft size={18} strokeWidth={1.5} aria-hidden="true" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setIsSlideshowPaused((paused) => !paused)}
-                  aria-label={
-                    isSlideshowPaused ? "Play slideshow" : "Pause slideshow"
-                  }
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--primary)]/40 text-[var(--foreground)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
-                >
-                  {isSlideshowPaused ? (
-                    <Play size={16} strokeWidth={1.5} aria-hidden="true" />
-                  ) : (
-                    <Pause size={16} strokeWidth={1.5} aria-hidden="true" />
-                  )}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => showSlide(1)}
-                  aria-label="Next story"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--primary)]/40 text-[var(--foreground)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
-                >
-                  <ChevronRight size={18} strokeWidth={1.5} aria-hidden="true" />
-                </button>
-
-                <p
-                  className="ml-2 text-xs tabular-nums text-[var(--foreground)]/65"
-                  aria-hidden="true"
-                >
-                  {activeSlide + 1} / {SLIDE_COUNT}
-                </p>
-              </div>
             </div>
           </div>
         </div>

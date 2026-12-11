@@ -775,7 +775,7 @@ const RoomsPage = () => {
                     aria-modal="true"
                     aria-label="Room filters"
                     onClick={(e) => e.stopPropagation()}
-                    className="w-full max-h-[90dvh] overflow-hidden rounded-t-[30px] border-t border-[rgb(var(--glass-border)/0.5)] bg-[rgb(var(--glass)/0.88)] text-[var(--glass-text)] shadow-xl backdrop-blur-2xl animate-[slideUp_0.3s_ease-out]"
+                    className="w-full max-h-[90dvh] overflow-hidden rounded-t-[30px] border-t border-[rgb(var(--glass-border)/0.5)] bg-[rgb(var(--glass))] text-[var(--glass-text)] shadow-xl animate-[slideUp_0.3s_ease-out]"
                   >
                     {/* HEADER */}
                     <div className="flex items-center justify-between px-6 pt-5 pb-4">
@@ -1094,7 +1094,7 @@ const RoomsPage = () => {
                     </div>
 
                     {/* STICKY ACTION BUTTONS */}
-                    <div className="flex items-center gap-3 border-t border-[var(--border)] bg-[var(--surface)]/95 px-5 py-4 pb-[max(16px,env(safe-area-inset-bottom))]">
+                    <div className="flex items-center gap-3 border-t border-[var(--border)] bg-[var(--surface)] px-5 py-4 pb-[max(16px,env(safe-area-inset-bottom))]">
                       <button
                         type="button"
                         onClick={resetFilters}
