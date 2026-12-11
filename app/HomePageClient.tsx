@@ -944,7 +944,7 @@ const HomePage = () => {
                   aria-modal="true"
                   aria-label="Search your stay"
                   onClick={(e) => e.stopPropagation()}
-                  className="w-full max-h-[90dvh] overflow-hidden rounded-t-[30px] border-t border-[rgb(var(--glass-border)/0.5)] bg-[rgb(var(--glass))] text-[var(--glass-text)] shadow-xl transition-colors duration-500 animate-[slideUp_0.3s_ease-out]"
+                  className="flex w-full max-h-[90dvh] flex-col overflow-hidden rounded-t-[30px] border-t border-[rgb(var(--glass-border)/0.5)] bg-[rgb(var(--glass))] text-[var(--glass-text)] shadow-xl transition-colors duration-500 animate-[slideUp_0.3s_ease-out]"
                 >
                   {/* Header */}
                   <div className="flex items-center justify-between px-6 pt-5 pb-4">
@@ -968,7 +968,7 @@ const HomePage = () => {
                     </button>
                   </div>
 
-                  <div className="max-h-[calc(90dvh-155px)] overflow-y-auto px-5 pb-5">
+                  <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5">
                     {/* Destination */}
                     <div className="mb-3 rounded-2xl border border-[var(--border)] bg-[var(--background)]/60 p-4">
                       <label className="mb-3 block text-xs font-semibold tracking-widest text-[var(--foreground)]/60">

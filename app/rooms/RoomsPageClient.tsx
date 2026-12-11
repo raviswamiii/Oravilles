@@ -756,7 +756,7 @@ const RoomsPage = () => {
                     aria-modal="true"
                     aria-label="Room filters"
                     onClick={(e) => e.stopPropagation()}
-                    className="w-full max-h-[90dvh] overflow-hidden rounded-t-[30px] border-t border-[rgb(var(--glass-border)/0.5)] bg-[rgb(var(--glass))] text-[var(--glass-text)] shadow-xl animate-[slideUp_0.3s_ease-out]"
+                    className="flex w-full max-h-[90dvh] flex-col overflow-hidden rounded-t-[30px] border-t border-[rgb(var(--glass-border)/0.5)] bg-[rgb(var(--glass))] text-[var(--glass-text)] shadow-xl animate-[slideUp_0.3s_ease-out]"
                   >
                     {/* HEADER */}
                     <div className="flex items-center justify-between px-6 pt-5 pb-4">
@@ -783,7 +783,7 @@ const RoomsPage = () => {
                     </div>
 
                     {/* SCROLLABLE FILTER CONTENT */}
-                    <div className="max-h-[calc(90dvh-145px)] overflow-y-auto overscroll-contain px-5 pb-5">
+                    <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5">
                       {/* PRICE RANGE */}
                       <div className="mb-3 rounded-2xl border border-[var(--border)] bg-[var(--background)]/60 p-4">
                         <div className="mb-4 flex items-center justify-between">
