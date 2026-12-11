@@ -15,6 +15,7 @@ import {
 
 import { rooms } from "../data/roomsPageData";
 import { getWishlist, saveWishlist } from "@/app/utils/wishlist";
+import { useRoomRating } from "@/app/utils/roomReviews";
 import { wishlistPageContent } from "@/app/data/wishlistData";
 import { formatCurrency } from "../components/Currency";
 
@@ -28,6 +29,9 @@ const sectionHeadingClass = `${cormorant.className} text-4xl sm:text-5xl lg:text
 const WishlistPage = () => {
   const [wishlist, setWishlist] = useState<number[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
+
+  // Live room rating (built-in + visitor reviews), same as the room page
+  const getRoomRating = useRoomRating();
 
   useEffect(() => {
     const syncWishlist = () => {
@@ -187,7 +191,7 @@ const WishlistPage = () => {
                     />
 
                     <span className="text-[10px] font-medium">
-                      {room.rating.toFixed(1)} Guest Rating
+                      {getRoomRating(room.id).toFixed(1)} Guest Rating
                     </span>
                   </div>
                 </div>

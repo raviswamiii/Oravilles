@@ -28,6 +28,7 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import { getWishlist, saveWishlist } from "@/app/utils/wishlist";
+import { useRoomRating } from "@/app/utils/roomReviews";
 import { CURRENCY, formatCurrency } from "../components/Currency";
 
 const cormorant = Cormorant_Garamond({
@@ -100,6 +101,9 @@ const RoomsPage = () => {
 
   const [minRating, setMinRating] = useState(0);
 
+  // Live rating (built-in + visitor reviews), same as the room page
+  const getRoomRating = useRoomRating();
+
   const [minGuests, setMinGuests] = useState(1);
 
   const locationRef = useRef<HTMLDivElement | null>(null);
@@ -123,7 +127,7 @@ const RoomsPage = () => {
       (maxPrice === "" || room.price <= maxPrice);
 
     // Rating
-    const matchesRating = room.rating >= minRating;
+    const matchesRating = getRoomRating(room.id) >= minRating;
 
     // Manual guest filter
     const matchesGuests = room.guests >= minGuests;
@@ -1121,7 +1125,7 @@ const RoomsPage = () => {
                       className="text-[var(--primary)]"
                     />
                     <span className="text-xs font-medium">
-                      {room.rating.toFixed(1)}
+                      {getRoomRating(room.id).toFixed(1)}
                     </span>
                   </div>
                 </div>

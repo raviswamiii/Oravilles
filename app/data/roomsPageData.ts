@@ -1,3 +1,5 @@
+import { getBuiltInRating } from "./roomReviews";
+
 // ============================================================
 // ROOMS PAGE — HERO SECTION
 // ============================================================
@@ -55,7 +57,7 @@ export const rooms = [
     guests: 2,
     beds: "King Bed",
     tag: "Garden View",
-    rating: 4.8,
+    rating: getBuiltInRating(1),
   },
   {
     id: 2,
@@ -76,7 +78,7 @@ export const rooms = [
     guests: 4,
     beds: "King Bed",
     tag: "Heritage Charm",
-    rating: 4.9,
+    rating: getBuiltInRating(2),
   },
 
   // ================ PREMIUM ROOMS ================
@@ -99,7 +101,7 @@ export const rooms = [
     guests: 2,
     beds: "King Bed",
     tag: "Premium Choice",
-    rating: 4.9,
+    rating: getBuiltInRating(3),
   },
   {
     id: 4,
@@ -120,7 +122,7 @@ export const rooms = [
     guests: 4,
     beds: "King Bed",
     tag: "Elegant Comfort",
-    rating: 4.8,
+    rating: getBuiltInRating(4),
   },
 
   // ================ SUITES ================
@@ -143,7 +145,7 @@ export const rooms = [
     guests: 3,
     beds: "King Bed",
     tag: "Most Loved",
-    rating: 4.9,
+    rating: getBuiltInRating(5),
   },
   {
     id: 6,
@@ -164,7 +166,7 @@ export const rooms = [
     guests: 3,
     beds: "King Bed",
     tag: "Signature Stay",
-    rating: 5.0,
+    rating: getBuiltInRating(6),
   },
 
   // ================ LUXURY ROOMS ================
@@ -187,7 +189,7 @@ export const rooms = [
     guests: 5,
     beds: "King Bed",
     tag: "Exclusive",
-    rating: 5.0,
+    rating: getBuiltInRating(7),
   },
   {
     id: 8,
@@ -208,7 +210,7 @@ export const rooms = [
     guests: 3,
     beds: "King Bed",
     tag: "Royal Living",
-    rating: 5.0,
+    rating: getBuiltInRating(8),
   },
 ];
 

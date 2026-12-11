@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { BRAND_NAME } from "./components/brand";
 import { getWishlist, saveWishlist } from "./utils/wishlist";
+import { useRoomRating } from "./utils/roomReviews";
 import { useRouter } from "next/navigation";
 import {
   homeHeroData,
@@ -58,6 +59,8 @@ const isRoomAvailable = (roomId: number, checkIn: string, checkOut: string) => {
 };
 
 const HomePage = () => {
+  // Live room rating (built-in + visitor reviews), same as the room page
+  const getRoomRating = useRoomRating();
   const [destination, setDestination] = useState("");
   const [activeCategory, setActiveCategory] = useState("Dining");
   const [checkIn, setCheckIn] = useState("");
@@ -1471,7 +1474,7 @@ const HomePage = () => {
                             className="text-[var(--primary)]"
                           />
                           <span className="text-xs font-medium">
-                            {room.rating.toFixed(1)}
+                            {getRoomRating(room.id).toFixed(1)}
                           </span>
                         </div>
                       </div>

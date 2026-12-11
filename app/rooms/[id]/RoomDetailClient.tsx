@@ -29,6 +29,17 @@ import { getWishlist, saveWishlist } from "@/app/utils/wishlist";
 import { rooms } from "../../data/roomsPageData";
 import { detailedRoomPageContent } from "@/app/data/roomDetailContentData";
 import { formatCurrency } from "@/app/components/Currency";
+import {
+  calculateRating,
+  getBuiltInReviews,
+  isBuiltInReview,
+  type RoomReview,
+} from "@/app/data/roomReviews";
+import {
+  getUserReviews,
+  saveUserReviews,
+  useRoomRating,
+} from "@/app/utils/roomReviews";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -79,16 +90,17 @@ const RoomDetailContent = () => {
     return new Date(date.getFullYear(), date.getMonth(), 1);
   });
 
-  type Review = {
-    id: number;
-    name: string;
-    date: string;
-    rating: number;
-    comment: string;
-  };
+  // Reviews written by the visitor in this browser
+  const [userReviews, setUserReviews] = useState<RoomReview[]>([]);
 
-  const [reviews, setReviews] = useState<Review[]>([]);
-  const [reviewsLoaded, setReviewsLoaded] = useState(false);
+  // Visitor reviews first, then the room's built-in reviews
+  const reviews = useMemo(
+    () => [...userReviews, ...(room ? getBuiltInReviews(room.id) : [])],
+    [userReviews, room],
+  );
+
+  // Live rating for the similar-room cards
+  const getRoomRating = useRoomRating();
 
   const [reviewName, setReviewName] = useState("");
   const [reviewComment, setReviewComment] = useState("");
@@ -99,14 +111,10 @@ const RoomDetailContent = () => {
   const [showAllReviews, setShowAllReviews] = useState(false);
   const searchParams = useSearchParams();
 
-  const averageReviewRating = useMemo(() => {
-    if (!reviews.length) return 0;
-
-    return (
-      reviews.reduce((total, review) => total + review.rating, 0) /
-      reviews.length
-    );
-  }, [reviews]);
+  const averageReviewRating = useMemo(
+    () => calculateRating(reviews),
+    [reviews],
+  );
 
   const ratingDistribution = useMemo(
     () =>
@@ -143,14 +151,10 @@ const RoomDetailContent = () => {
       comment: reviewComment.trim(),
     };
 
-    const updatedReviews = [newReview, ...reviews];
+    const updatedReviews = [newReview, ...userReviews];
 
-    localStorage.setItem(
-      `room-reviews-${room.id}`,
-      JSON.stringify(updatedReviews),
-    );
-
-    setReviews(updatedReviews);
+    saveUserReviews(room.id, updatedReviews);
+    setUserReviews(updatedReviews);
     setReviewName("");
     setReviewComment("");
     setReviewRating(0);
@@ -160,17 +164,16 @@ const RoomDetailContent = () => {
     setShowAllReviews(true);
   };
 
-  const handleDeleteReview = (reviewId: number) => {
+  // Only the visitor's own reviews can be deleted
+  const handleDeleteReview = (reviewId: RoomReview["id"]) => {
     if (!room) return;
 
-    const updatedReviews = reviews.filter((review) => review.id !== reviewId);
-
-    localStorage.setItem(
-      `room-reviews-${room.id}`,
-      JSON.stringify(updatedReviews),
+    const updatedReviews = userReviews.filter(
+      (review) => review.id !== reviewId,
     );
 
-    setReviews(updatedReviews);
+    saveUserReviews(room.id, updatedReviews);
+    setUserReviews(updatedReviews);
   };
 
   const formatDate = (date: string) => {
@@ -403,19 +406,7 @@ const RoomDetailContent = () => {
   useEffect(() => {
     if (!room) return;
 
-    setReviewsLoaded(false);
-
-    try {
-      const savedReviews = localStorage.getItem(`room-reviews-${room.id}`);
-
-      const parsedReviews = savedReviews ? JSON.parse(savedReviews) : [];
-
-      setReviews(Array.isArray(parsedReviews) ? parsedReviews : []);
-    } catch {
-      setReviews([]);
-    } finally {
-      setReviewsLoaded(true);
-    }
+    setUserReviews(getUserReviews(room.id));
   }, [room?.id]);
 
   if (!room) {
@@ -471,7 +462,7 @@ const RoomDetailContent = () => {
                   fill="currentColor"
                   className="text-[var(--primary)]"
                 />
-                {reviewsLoaded && reviews.length > 0
+                {reviews.length > 0
                   ? `${averageReviewRating.toFixed(1)} Guest rating`
                   : "No ratings yet"}
               </span>
@@ -1466,7 +1457,7 @@ const RoomDetailContent = () => {
                         className="text-[var(--primary)]"
                       />
                       <span className="text-xs font-medium">
-                        {room.rating.toFixed(1)}
+                        {getRoomRating(room.id).toFixed(1)}
                       </span>
                     </div>
                   </div>
@@ -1733,11 +1724,7 @@ const RoomDetailContent = () => {
           </div>
 
           {/* INDIVIDUAL REVIEWS */}
-          {!reviewsLoaded ? (
-            <div className="border-t border-[var(--border)] py-12 text-center">
-              <p className="text-xs text-[var(--muted)]">Loading reviews...</p>
-            </div>
-          ) : reviews.length > 0 ? (
+          {reviews.length > 0 ? (
             <div className="grid grid-cols-1 gap-x-12 md:grid-cols-2">
               {reviews
                 .slice(0, showAllReviews ? reviews.length : 4)
@@ -1777,19 +1764,21 @@ const RoomDetailContent = () => {
                           </span>
                         </div>
 
-                        <button
-                          type="button"
-                          onClick={() => handleDeleteReview(review.id)}
-                          title="Delete review"
-                          aria-label={`Delete review by ${review.name}`}
-                          className="group flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)]"
-                        >
-                          <Trash2
-                            size={13}
-                            strokeWidth={1.6}
-                            className="transition-transform duration-300 group-hover:scale-110"
-                          />
-                        </button>
+                        {!isBuiltInReview(review) && (
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteReview(review.id)}
+                            title="Delete review"
+                            aria-label={`Delete review by ${review.name}`}
+                            className="group flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)]"
+                          >
+                            <Trash2
+                              size={13}
+                              strokeWidth={1.6}
+                              className="transition-transform duration-300 group-hover:scale-110"
+                            />
+                          </button>
+                        )}
                       </div>
                     </div>
 
