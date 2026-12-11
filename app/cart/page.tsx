@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { BRAND_NAME } from "../components/brand";
 import { SITE_URL } from "@/lib/site";
 import CartPageClient from "./CartPageClient";
+import RequireSignIn from "../components/RequireSignIn";
 
 const canonicalUrl = `${SITE_URL}/cart`;
 
@@ -37,5 +38,9 @@ export const metadata: Metadata = {
 };
 
 export default function CartPage() {
-  return <CartPageClient />;
+  return (
+    <RequireSignIn message="Please sign in to view your cart.">
+      <CartPageClient />
+    </RequireSignIn>
+  );
 }

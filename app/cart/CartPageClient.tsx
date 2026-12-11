@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 import { formatCurrency } from "../components/Currency";
 import { getRoomInventory, getRoomsLeft } from "@/app/utils/roomAvailability";
+import { getCurrentUser } from "@/app/utils/auth";
+import { readCart, saveCart } from "@/app/utils/cart";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -259,6 +261,7 @@ const CartPage = () => {
 
       const bookingRequest = {
         id: `BOOKING-${Date.now()}`,
+        userEmail: getCurrentUser()?.email ?? "",
         guest,
         items: cartItems,
         subtotal,
@@ -277,9 +280,8 @@ const CartPage = () => {
 
       setSubmittedStayCount(cartItems.length);
       setSubmittedEmail(guest.email);
-      localStorage.setItem("hotelCart", JSON.stringify([]));
+      saveCart([]);
       setCartItems([]);
-      window.dispatchEvent(new Event("cartUpdated"));
 
       setBookingError("");
       setBookingSubmitted(true);
@@ -293,8 +295,7 @@ const CartPage = () => {
   useEffect(() => {
     const loadCart = () => {
       try {
-        const savedCart = localStorage.getItem("hotelCart");
-        const parsedCart = savedCart ? JSON.parse(savedCart) : [];
+        const parsedCart = readCart<CartItem>();
 
         // Stays saved before multi-room booking have no room count: that was 1
         setCartItems(
@@ -315,6 +316,16 @@ const CartPage = () => {
 
     loadCart();
 
+    // Start the contact form with the account's name and email
+    const user = getCurrentUser();
+    if (user) {
+      setGuestDetails((current) => ({
+        ...current,
+        name: current.name || user.name,
+        email: current.email || user.email,
+      }));
+    }
+
     window.addEventListener("cartUpdated", loadCart);
 
     return () => {
@@ -324,8 +335,7 @@ const CartPage = () => {
 
   const updateCart = (updatedCart: CartItem[]) => {
     setCartItems(updatedCart);
-    localStorage.setItem("hotelCart", JSON.stringify(updatedCart));
-    window.dispatchEvent(new Event("cartUpdated"));
+    saveCart(updatedCart);
   };
 
   const removeItem = (id: string) => {
@@ -383,13 +393,22 @@ const CartPage = () => {
             <span className="text-[var(--foreground)]">{submittedEmail}</span>.
           </p>
 
-          <Link
-            href="/rooms"
-            className="mt-9 inline-flex items-center gap-3 rounded-full bg-[var(--foreground)] px-7 py-4 text-[9px] uppercase tracking-[0.17em] text-[var(--background)] transition-opacity hover:opacity-80"
-          >
-            Explore more rooms
-            <ArrowUpRight size={15} />
-          </Link>
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/bookings"
+              className="inline-flex items-center gap-3 rounded-full bg-[var(--foreground)] px-7 py-4 text-[9px] uppercase tracking-[0.17em] text-[var(--background)] transition-opacity hover:opacity-80"
+            >
+              View my bookings
+              <ArrowUpRight size={15} />
+            </Link>
+
+            <Link
+              href="/rooms"
+              className="inline-flex items-center gap-3 rounded-full border border-[var(--foreground)] px-7 py-4 text-[9px] uppercase tracking-[0.17em] transition-opacity hover:opacity-80"
+            >
+              Explore more rooms
+            </Link>
+          </div>
         </section>
       </main>
     );

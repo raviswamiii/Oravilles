@@ -1,12 +1,21 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Eye, EyeOff } from "lucide-react";
 import { Cormorant_Garamond } from "next/font/google";
 import { BRAND_NAME } from "@/app/components/brand";
 import { useRouter } from "next/navigation";
-import { setAuthFlash, signIn, signUp } from "@/app/utils/auth";
+import {
+  getCurrentUser,
+  getSafeNextPath,
+  getSignInHref,
+  setAuthFlash,
+  setSignInReason,
+  signIn,
+  signUp,
+  takeSignInReason,
+} from "@/app/utils/auth";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -36,6 +45,27 @@ const SignIn = ({ mode }: AuthLayoutProps) => {
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const router = useRouter();
+
+  // Page to return to after signing in (from ?next=), "/" by default
+  const [nextPath, setNextPath] = useState("/");
+  // Why we sent the visitor here (e.g. "Please sign in to view your cart.")
+  const [notice, setNotice] = useState("");
+
+  useEffect(() => {
+    const next = getSafeNextPath(
+      new URLSearchParams(window.location.search).get("next"),
+    );
+    setNextPath(next);
+
+    // Already signed in: nothing to do here
+    if (getCurrentUser()) {
+      router.replace(next);
+      return;
+    }
+
+    const reason = takeSignInReason();
+    if (reason) setNotice(reason);
+  }, [router]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -86,7 +116,7 @@ const SignIn = ({ mode }: AuthLayoutProps) => {
           : `Welcome back, ${firstName}. You are signed in.`,
       );
 
-      router.push("/");
+      router.push(nextPath);
     } catch {
       setError("Something went wrong. Please try again.");
     } finally {
@@ -166,6 +196,15 @@ const SignIn = ({ mode }: AuthLayoutProps) => {
                   : "Welcome back. Sign in to continue your journey with us."}
               </p>
             </div>
+
+            {notice && (
+              <p
+                role="status"
+                className="mb-5 rounded-xl border border-[var(--primary)]/20 bg-[var(--surface)] px-4 py-3 text-xs leading-5 text-[var(--foreground)]/75"
+              >
+                {notice}
+              </p>
+            )}
 
             <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
               {/* Full Name */}
@@ -389,7 +428,16 @@ const SignIn = ({ mode }: AuthLayoutProps) => {
                   : "Don't have an account?"}
 
                 <Link
-                  href={isSignUp ? "/sign-in" : "/sign-up"}
+                  href={
+                    nextPath === "/"
+                      ? isSignUp
+                        ? "/sign-in"
+                        : "/sign-up"
+                      : getSignInHref(nextPath, isSignUp ? "signin" : "signup")
+                  }
+                  onClick={() => {
+                    if (notice) setSignInReason(notice);
+                  }}
                   className="ml-1.5 font-semibold text-[var(--primary)] transition hover:underline"
                 >
                   {isSignUp ? "Sign In" : "Create Account"}

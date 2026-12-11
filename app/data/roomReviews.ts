@@ -12,6 +12,8 @@ export type RoomReview = {
   date: string;
   rating: number;
   comment: string;
+  // Account that wrote it; only that account can delete it
+  authorEmail?: string;
 };
 
 export const roomReviews: Record<number, RoomReview[]> = {

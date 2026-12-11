@@ -28,6 +28,7 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import { getWishlist, saveWishlist } from "@/app/utils/wishlist";
+import { useSignInGate } from "@/app/utils/auth";
 import { useRoomRating } from "@/app/utils/roomReviews";
 import { useEscapeKey } from "@/app/utils/useEscapeKey";
 import { getRoomsLeft } from "@/app/utils/roomAvailability";
@@ -212,7 +213,14 @@ const RoomsPage = () => {
     setMinGuests(1);
   };
 
+  // Saving to the wishlist needs an account
+  const requireSignIn = useSignInGate();
+
   const toggleFavorite = (id: number) => {
+    if (!requireSignIn("Please sign in to save rooms to your wishlist.")) {
+      return;
+    }
+
     const updated = favorites.includes(id)
       ? favorites.filter((item) => item !== id)
       : [...favorites, id];

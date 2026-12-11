@@ -8,7 +8,7 @@ export type RoomStay = {
   rooms?: number;
 };
 
-const BOOKING_REQUESTS_KEY = "hotelBookingRequests";
+export const BOOKING_REQUESTS_KEY = "hotelBookingRequests";
 
 const toLocalDate = (date: Date) =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(
@@ -40,8 +40,11 @@ const readBookedStays = (): RoomStay[] => {
     );
     if (!Array.isArray(saved)) return [];
 
+    // Cancelled bookings no longer hold their rooms
     return saved.flatMap((request) =>
-      Array.isArray(request?.items) ? (request.items as RoomStay[]) : [],
+      Array.isArray(request?.items) && request?.status !== "Cancelled"
+        ? (request.items as RoomStay[])
+        : [],
     );
   } catch {
     return [];

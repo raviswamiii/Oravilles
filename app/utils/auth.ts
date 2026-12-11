@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 // ------------------------------------------------------------
 // Browser-only accounts.
@@ -60,6 +61,51 @@ const readAccounts = (): StoredAccount[] => {
   }
 };
 
+// Cart and wishlist are kept per account under "<key>:<email>"
+export const GUEST_CART_KEY = "hotelCart";
+export const GUEST_WISHLIST_KEY = "hotel-wishlist";
+
+export const getUserStorageKey = (baseKey: string, email: string) =>
+  `${baseKey}:${email}`;
+
+const readList = (key: string): unknown[] => {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(key) || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+};
+
+// A cart or wishlist saved before sign-in was required moves into the
+// account that signs in first, instead of being lost
+const claimGuestData = (email: string) => {
+  const guestWishlist = readList(GUEST_WISHLIST_KEY);
+  if (guestWishlist.length > 0) {
+    const key = getUserStorageKey(GUEST_WISHLIST_KEY, email);
+    localStorage.setItem(
+      key,
+      JSON.stringify([...new Set([...readList(key), ...guestWishlist])]),
+    );
+  }
+
+  const guestCart = readList(GUEST_CART_KEY);
+  if (guestCart.length > 0) {
+    const key = getUserStorageKey(GUEST_CART_KEY, email);
+    localStorage.setItem(key, JSON.stringify([...readList(key), ...guestCart]));
+  }
+
+  localStorage.removeItem(GUEST_WISHLIST_KEY);
+  localStorage.removeItem(GUEST_CART_KEY);
+};
+
+// Everything that shows a cart or wishlist reloads when the account changes
+const announceAccountChange = () => {
+  window.dispatchEvent(new Event(AUTH_UPDATED_EVENT));
+  window.dispatchEvent(new Event("cartUpdated"));
+  window.dispatchEvent(new Event("wishlistUpdated"));
+};
+
 const startSession = (user: CurrentUser, remember: boolean) => {
   // "Remember me" keeps the session after the browser closes;
   // otherwise it lasts only for this browser tab session.
@@ -69,7 +115,8 @@ const startSession = (user: CurrentUser, remember: boolean) => {
     SESSION_KEY,
     JSON.stringify(user),
   );
-  window.dispatchEvent(new Event(AUTH_UPDATED_EVENT));
+  claimGuestData(user.email);
+  announceAccountChange();
 };
 
 export const getCurrentUser = (): CurrentUser | null => {
@@ -154,7 +201,52 @@ export const signIn = async (
 export const signOut = () => {
   localStorage.removeItem(SESSION_KEY);
   sessionStorage.removeItem(SESSION_KEY);
-  window.dispatchEvent(new Event(AUTH_UPDATED_EVENT));
+  announceAccountChange();
+};
+
+// Where to go after signing in. Only paths on this site are allowed, so a
+// crafted ?next= link can't send someone to another website.
+export const getSafeNextPath = (value: string | null | undefined) =>
+  value &&
+  value.startsWith("/") &&
+  !value.startsWith("//") &&
+  !value.startsWith("/\\")
+    ? value
+    : "/";
+
+export const getSignInHref = (next: string, mode: "signin" | "signup" = "signin") =>
+  `/${mode === "signin" ? "sign-in" : "sign-up"}?next=${encodeURIComponent(next)}`;
+
+const getCurrentPath = () =>
+  `${window.location.pathname}${window.location.search}`;
+
+// Returns a check for actions that need an account (cart, wishlist, reviews).
+// Signed out, it explains why and sends the visitor to sign in, then back
+// to `returnTo` (default: this page).
+export const useSignInGate = () => {
+  const router = useRouter();
+
+  return (message: string, returnTo?: string) => {
+    if (getCurrentUser()) return true;
+
+    setSignInReason(message);
+    router.push(getSignInHref(returnTo ?? getCurrentPath()));
+    return false;
+  };
+};
+
+// Why the visitor was sent to sign in. Kept apart from the flash so the
+// banner on the page being left does not pick it up; the sign-in page shows it.
+const SIGN_IN_REASON_KEY = "hotel-sign-in-reason";
+
+export const setSignInReason = (message: string) => {
+  sessionStorage.setItem(SIGN_IN_REASON_KEY, message);
+};
+
+export const takeSignInReason = () => {
+  const message = sessionStorage.getItem(SIGN_IN_REASON_KEY);
+  if (message) sessionStorage.removeItem(SIGN_IN_REASON_KEY);
+  return message;
 };
 
 // One-time message shown on the next page (e.g. "Welcome back")
@@ -169,12 +261,16 @@ export const takeAuthFlash = () => {
   return message;
 };
 
-// Current signed-in user; null on the server and until the browser loads
-export const useCurrentUser = () => {
-  const [user, setUser] = useState<CurrentUser | null>(null);
+// Signed-in user plus whether the browser has been checked yet
+// (`ready` is false on the server and during the first render)
+export const useAuthState = () => {
+  const [state, setState] = useState<{
+    user: CurrentUser | null;
+    ready: boolean;
+  }>({ user: null, ready: false });
 
   useEffect(() => {
-    const refresh = () => setUser(getCurrentUser());
+    const refresh = () => setState({ user: getCurrentUser(), ready: true });
 
     refresh();
     window.addEventListener(AUTH_UPDATED_EVENT, refresh);
@@ -186,5 +282,8 @@ export const useCurrentUser = () => {
     };
   }, []);
 
-  return user;
+  return state;
 };
+
+// Current signed-in user; null on the server and until the browser loads
+export const useCurrentUser = () => useAuthState().user;

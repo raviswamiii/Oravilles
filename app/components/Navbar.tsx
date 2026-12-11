@@ -85,8 +85,11 @@ const Navbar = () => {
     { name: "Blogs", href: "/blogs", mainPage: true },
     { name: "Wishlist", href: "/wishlist" },
     { name: "Cart", href: "/cart" },
-    // Signed-in users get an account block with Sign out instead
-    ...(currentUser ? [] : [{ name: "Login", href: "/sign-in" }]),
+    // Signed-in users see their bookings and get an account block with
+    // Sign out instead of Login
+    ...(currentUser
+      ? [{ name: "My Bookings", href: "/bookings" }]
+      : [{ name: "Login", href: "/sign-in" }]),
   ];
 
   // On desktop the main pages live in the header, so the drawer only shows

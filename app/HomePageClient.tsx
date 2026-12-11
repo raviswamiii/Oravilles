@@ -20,6 +20,7 @@ import { BRAND_NAME } from "./components/brand";
 import { useEscapeKey } from "./utils/useEscapeKey";
 import { getLargestPartySize, getRoomsLeft } from "./utils/roomAvailability";
 import { getWishlist, saveWishlist } from "./utils/wishlist";
+import { useSignInGate } from "@/app/utils/auth";
 import { useRoomRating } from "./utils/roomReviews";
 import { useRouter } from "next/navigation";
 import {
@@ -146,7 +147,14 @@ const HomePage = () => {
     setSearchError("");
   };
 
+  // Saving to the wishlist needs an account
+  const requireSignIn = useSignInGate();
+
   const toggleFavorite = (id: number) => {
+    if (!requireSignIn("Please sign in to save rooms to your wishlist.")) {
+      return;
+    }
+
     const updated = favorites.includes(id)
       ? favorites.filter((item) => item !== id)
       : [...favorites, id];
@@ -410,8 +418,14 @@ const HomePage = () => {
   });
   useEscapeKey(showMobileSearchPanel, () => setShowMobileSearchPanel(false));
 
+  // Load the wishlist, and reload it when it or the signed-in account changes
   useEffect(() => {
-    setFavorites(getWishlist());
+    const syncFavorites = () => setFavorites(getWishlist());
+
+    syncFavorites();
+    window.addEventListener("wishlistUpdated", syncFavorites);
+
+    return () => window.removeEventListener("wishlistUpdated", syncFavorites);
   }, []);
   return (
     <main>

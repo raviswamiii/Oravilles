@@ -26,6 +26,8 @@ import {
   Trash2,
 } from "lucide-react";
 import { getWishlist, saveWishlist } from "@/app/utils/wishlist";
+import { useCurrentUser, useSignInGate } from "@/app/utils/auth";
+import { readCart, saveCart } from "@/app/utils/cart";
 import { rooms } from "../../data/roomsPageData";
 import { detailedRoomPageContent } from "@/app/data/roomDetailContentData";
 import { formatCurrency } from "@/app/components/Currency";
@@ -86,6 +88,9 @@ const RoomDetailContent = () => {
   const [showAllPhotos, setShowAllPhotos] = useState(false);
   const [activePhoto, setActivePhoto] = useState(0);
   const [cartMessage, setCartMessage] = useState("");
+  const currentUser = useCurrentUser();
+  // Cart, wishlist and reviews need an account
+  const requireSignIn = useSignInGate();
   // "same": this exact stay is in the cart; "overlap": a different stay of
   // this room overlaps these dates and Add would replace it
   const [cartMatch, setCartMatch] = useState<"none" | "same" | "overlap">(
@@ -184,6 +189,10 @@ const RoomDetailContent = () => {
   const handleReviewSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!room) return;
+    if (!currentUser) {
+      requireSignIn("Please sign in to write a review.");
+      return;
+    }
     if (!reviewName.trim() || !reviewComment.trim() || reviewRating === 0) {
       setReviewError(
         "Please enter your name, select a rating, and write a review.",
@@ -200,6 +209,7 @@ const RoomDetailContent = () => {
       }),
       rating: reviewRating,
       comment: reviewComment.trim(),
+      authorEmail: currentUser.email,
     };
 
     const updatedReviews = [newReview, ...userReviews];
@@ -289,13 +299,25 @@ const RoomDetailContent = () => {
 
     if (roomsLeft !== null && roomCount > roomsLeft) return;
 
-    try {
-      const savedCart = localStorage.getItem("hotelCart");
-      const existingCart = savedCart ? JSON.parse(savedCart) : [];
+    // Bring the visitor back to this room with the same stay after sign-in
+    const thisStayPath = `/rooms/${room.id}?${new URLSearchParams({
+      checkIn,
+      checkOut,
+      adults: String(adults),
+      children: String(children),
+      rooms: String(roomCount),
+    }).toString()}`;
 
-      if (!Array.isArray(existingCart)) {
-        throw new Error("Invalid cart data");
-      }
+    if (!requireSignIn("Please sign in to add rooms to your cart.", thisStayPath)) {
+      return;
+    }
+
+    try {
+      const existingCart = readCart<{
+        roomId: number | string;
+        checkIn: string;
+        checkOut: string;
+      }>();
 
       // A stay of this room on overlapping dates is replaced rather than
       // added twice, so the cart can never double-book it
@@ -326,12 +348,9 @@ const RoomDetailContent = () => {
         totalPrice,
       };
 
-      localStorage.setItem(
-        "hotelCart",
-        JSON.stringify([...otherItems, cartItem]),
-      );
-
-      window.dispatchEvent(new Event("cartUpdated"));
+      if (!saveCart([...otherItems, cartItem])) {
+        throw new Error("Not signed in");
+      }
 
       setCartMessage(
         isUpdate
@@ -356,16 +375,19 @@ const RoomDetailContent = () => {
 
     const checkCart = () => {
       try {
-        const savedCart = localStorage.getItem("hotelCart");
-        const parsedCart = savedCart ? JSON.parse(savedCart) : [];
-        const overlapping = Array.isArray(parsedCart)
-          ? parsedCart.filter(
-              (item) =>
-                String(item.roomId) === String(room.id) &&
-                checkIn < item.checkOut &&
-                checkOut > item.checkIn,
-            )
-          : [];
+        const overlapping = readCart<{
+          roomId: number | string;
+          checkIn: string;
+          checkOut: string;
+          rooms?: number;
+          adults: number;
+          children: number;
+        }>().filter(
+          (item) =>
+            String(item.roomId) === String(room.id) &&
+            checkIn < item.checkOut &&
+            checkOut > item.checkIn,
+        );
 
         if (overlapping.length === 0) {
           setCartMatch("none");
@@ -436,6 +458,10 @@ const RoomDetailContent = () => {
   };
 
   const toggleFavorite = (id: number) => {
+    if (!requireSignIn("Please sign in to save rooms to your wishlist.")) {
+      return;
+    }
+
     const updated = favorites.includes(id)
       ? favorites.filter((item) => item !== id)
       : [...favorites, id];
@@ -1713,7 +1739,18 @@ const RoomDetailContent = () => {
 
             <button
               type="button"
-              onClick={() => setShowReviewForm((prev) => !prev)}
+              onClick={() => {
+                if (showReviewForm) {
+                  setShowReviewForm(false);
+                  return;
+                }
+
+                if (!requireSignIn("Please sign in to write a review.")) return;
+
+                // Start with the account name; the guest can still edit it
+                if (!reviewName && currentUser) setReviewName(currentUser.name);
+                setShowReviewForm(true);
+              }}
               className="inline-flex h-12 items-center justify-center gap-3 self-start border border-[var(--foreground)] px-6 text-[10px] font-semibold uppercase tracking-[0.14em] transition-all hover:bg-[var(--foreground)] hover:text-[var(--background)] sm:self-auto"
             >
               {showReviewForm ? "Close form" : "Write a review"}
@@ -1994,6 +2031,8 @@ const RoomDetailContent = () => {
                         </div>
 
                         {!isBuiltInReview(review) &&
+                          currentUser !== null &&
+                          review.authorEmail === currentUser.email &&
                           reviewPendingDelete === review.id && (
                             <div
                               role="group"
@@ -2022,6 +2061,8 @@ const RoomDetailContent = () => {
                           )}
 
                         {!isBuiltInReview(review) &&
+                          currentUser !== null &&
+                          review.authorEmail === currentUser.email &&
                           reviewPendingDelete !== review.id && (
                           <button
                             type="button"
