@@ -22,7 +22,7 @@ const cormorant = Cormorant_Garamond({
   weight: ["400", "500", "600"],
 });
 
-const sectionHeadingClass = `${cormorant.className} text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.05] tracking-tight text-[var(--foreground)]`;
+const sectionHeadingClass = `${cormorant.className} text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.05] tracking-tight text-[var(--foreground)] max-sm:text-center`;
 
 type ContactFormData = {
   name: string;
@@ -620,7 +620,7 @@ const ContactPage = () => {
           {/* LEFT HEADING */}
           <div className="lg:col-span-5">
             <h2
-              className={`${cormorant.className} max-w-md text-4xl font-medium leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl`}
+              className={`${cormorant.className} max-w-md text-4xl font-medium leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl max-sm:mx-auto max-sm:text-center`}
             >
               {contactUsPageData.faqSection.heading}
               <span className="block italic text-[var(--primary)]">

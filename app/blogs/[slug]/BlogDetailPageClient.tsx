@@ -19,7 +19,7 @@ type BlogDetailPageClientProps = {
   slug: string;
 };
 
-const sectionHeadingClass = `${cormorant.className} text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.05] tracking-tight text-[var(--foreground)]`;
+const sectionHeadingClass = `${cormorant.className} text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.05] tracking-tight text-[var(--foreground)] max-sm:text-center`;
 
 export default function BlogDetailPageClient({
   slug,
@@ -168,7 +168,7 @@ export default function BlogDetailPageClient({
             <div className="mb-10 lg:mb-16 flex flex-col justify-between gap-8 lg:mb-20 lg:flex-row lg:items-end">
               <div>
                 <h2
-                  className={`${cormorant.className} text-5xl font-medium leading-[0.88] tracking-[-0.045em] sm:text-6xl lg:text-7xl`}
+                  className={`${cormorant.className} text-5xl font-medium leading-[0.88] tracking-[-0.045em] sm:text-6xl lg:text-7xl max-sm:text-center`}
                 >
                   {detailedBlogPageData.relatedStories.eyebrow}
                   <span className="italic text-[var(--primary)]">.</span>

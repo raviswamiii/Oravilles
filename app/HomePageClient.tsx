@@ -42,7 +42,9 @@ const cormorant = Cormorant_Garamond({
   weight: ["400", "500", "600"],
 });
 
-const sectionHeadingClass = `${cormorant.className} text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.05] tracking-tight text-[var(--foreground)]`;
+const sectionHeadingBaseClass = `${cormorant.className} text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.05] tracking-tight text-[var(--foreground)]`;
+// Section headings center on phones; the editorial slideshow keeps the base (left) style
+const sectionHeadingClass = `${sectionHeadingBaseClass} max-sm:text-center`;
 
 const HomePage = () => {
   // Live room rating (built-in + visitor reviews), same as the room page
@@ -1756,7 +1758,7 @@ const HomePage = () => {
             className="editorial-slide-content order-2 flex flex-col w-fit items-start lg:order-1"
           >
             {/* Heading */}
-            <h2 className={`${sectionHeadingClass} max-w-[550px]`}>
+            <h2 className={`${sectionHeadingBaseClass} max-w-[550px]`}>
               {currentSlide.title}
               <span className="block italic text-[var(--primary)]">
                 {currentSlide.highlight}
@@ -1878,18 +1880,21 @@ const HomePage = () => {
 
       {/* Newsletter Section */}
       <section className="relative flex w-full justify-center overflow-hidden bg-[var(--background)] px-5 py-12 text-[var(--foreground)] transition-colors duration-500 sm:py-24 lg:pb-18 lg:pt-28">
-        <div className="w-full max-w-[750px]">
+        <div className="@container w-full max-w-[750px]">
           {/* Main Heading */}
-          <h2 className={`${sectionHeadingClass} max-w-[700px]`}>
-            {/* One flowing sentence on phones; two set lines from sm */}
-            {homeNewsletterData.title}{" "}
-            <span className="sm:block">
+          {/* Two set lines everywhere; on phones the size tracks the
+              container width so the longer first line always fits */}
+          <h2
+            className={`${sectionHeadingClass} max-w-[700px] max-sm:text-[min(2.25rem,calc(100cqw/9.9))]`}
+          >
+            <span className="block">{homeNewsletterData.title}</span>
+            <span className="block">
               {homeNewsletterData.highlightedTitle}
             </span>
           </h2>
 
           {/* Newsletter Form / Success Message */}
-          <div className="mt-12 sm:mt-16">
+          <div className="mt-8 sm:mt-16">
             {!isSubscribed ? (
               <form
                 noValidate
@@ -1934,7 +1939,7 @@ const HomePage = () => {
                     setNewsletterError("");
                   }}
                   placeholder="Enter Email Address"
-                  className={`min-w-0 flex-1 border bg-[var(--surface)] px-4 py-2 text-sm text-[var(--foreground)] outline-none transition-all duration-300 placeholder:text-[var(--foreground)]/40 sm:h-[58px] ${
+                  className={`h-12 w-full min-w-0 border bg-[var(--surface)] px-4 text-sm text-[var(--foreground)] outline-none transition-all duration-300 placeholder:text-[var(--foreground)]/40 sm:h-[58px] sm:w-auto sm:flex-1 ${
                     newsletterError
                       ? "border-red-500 focus:border-red-500"
                       : "border-[var(--border)] focus:border-[var(--primary)]"
@@ -1944,7 +1949,7 @@ const HomePage = () => {
                 {/* Subscribe Button */}
                 <button
                   type="submit"
-                  className="group flex shrink-0 items-center justify-center gap-3 border border-[var(--primary)] bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--on-primary)] transition-all duration-300 hover:brightness-110 sm:h-[58px]"
+                  className="group flex h-12 shrink-0 items-center justify-center gap-3 border border-[var(--primary)] bg-[var(--primary)] px-6 text-sm font-medium text-[var(--on-primary)] transition-all duration-300 hover:brightness-110 sm:h-[58px]"
                 >
                   Subscribe
                   <ArrowUpRight
@@ -1959,7 +1964,7 @@ const HomePage = () => {
               <p
                 id="newsletter-error"
                 role="alert"
-                className="mt-2 text-xs text-red-500"
+                className="mt-2 text-xs text-red-500 max-sm:text-center"
               >
                 {newsletterError}
               </p>
@@ -1990,7 +1995,7 @@ const HomePage = () => {
 
           {/* Privacy Note */}
           {!isSubscribed && (
-            <p className="mt-1 text-[10px] leading-5 tracking-wide text-[var(--foreground)]/45 sm:text-xs">
+            <p className="mt-3 text-center text-xs leading-5 tracking-wide text-[var(--foreground)]/45 sm:mt-1 sm:text-left">
               {homeNewsletterData.description}
             </p>
           )}
