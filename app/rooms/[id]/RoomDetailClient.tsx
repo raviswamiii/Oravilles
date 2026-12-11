@@ -369,8 +369,23 @@ const RoomDetailContent = () => {
     const queryAdults = searchParams.get("adults");
     const queryChildren = searchParams.get("children");
 
-    if (queryCheckIn) setCheckIn(queryCheckIn);
-    if (queryCheckOut) setCheckOut(queryCheckOut);
+    // Use the searched dates only when both are real dates, check-in is not
+    // in the past and check-out is after check-in. Otherwise keep the
+    // default today / tomorrow.
+    const isRealDate = (value: string | null): value is string =>
+      !!value &&
+      /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+      getLocalDate(new Date(`${value}T12:00:00`)) === value;
+
+    if (
+      isRealDate(queryCheckIn) &&
+      isRealDate(queryCheckOut) &&
+      queryCheckIn >= today &&
+      queryCheckOut > queryCheckIn
+    ) {
+      setCheckIn(queryCheckIn);
+      setCheckOut(queryCheckOut);
+    }
 
     const capacity = room?.guests ?? 2;
 
@@ -385,7 +400,7 @@ const RoomDetailContent = () => {
 
     setAdults(validAdults);
     setChildren(validChildren);
-  }, [searchParams, room?.guests]);
+  }, [searchParams, room?.guests, today]);
 
   useEffect(() => {
     // Load the saved wishlist

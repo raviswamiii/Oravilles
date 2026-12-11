@@ -76,6 +76,22 @@ const RoomsPage = () => {
   const searchGuests = Number(searchParams.get("guests")) || 0;
   const searchRoomCount = Number(searchParams.get("rooms")) || 1;
 
+  // Carry the searched dates and guests to the room page so its booking
+  // card starts with them. Plain browsing (no search) keeps a clean link.
+  const roomLinkQuery = (() => {
+    if (!searchCheckIn || !searchCheckOut) return "";
+
+    const params = new URLSearchParams({
+      checkIn: searchCheckIn,
+      checkOut: searchCheckOut,
+    });
+
+    if (searchAdults) params.set("adults", String(searchAdults));
+    if (searchChildren) params.set("children", String(searchChildren));
+
+    return `?${params.toString()}`;
+  })();
+
   const hasGuestSearch = searchParams.has("guests");
   const hasDateSearch = Boolean(searchCheckIn && searchCheckOut);
 
@@ -1133,7 +1149,7 @@ const RoomsPage = () => {
 
               {/* Full Card Navigation */}
               <Link
-                href={`/rooms/${room.id}`}
+                href={`/rooms/${room.id}${roomLinkQuery}`}
                 aria-label={`View and book ${room.name}`}
                 className="absolute inset-0 z-10 rounded-[24px] lg:rounded-[30px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--primary)]"
               />
