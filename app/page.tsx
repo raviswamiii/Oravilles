@@ -52,6 +52,8 @@ const getUniqueKeywords = () => {
 const getHomepageDescription = () =>
   [homeHeroData.tagline, hotelCollectionData.collectionDescription]
     .filter(Boolean)
+    // The tagline has no full stop of its own
+    .map((text) => (/[.!?]$/.test(text.trim()) ? text.trim() : `${text.trim()}.`))
     .join(" ");
 
 const homepageStructuredData = {

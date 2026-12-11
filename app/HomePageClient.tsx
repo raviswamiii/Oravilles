@@ -1035,7 +1035,7 @@ const HomePage = () => {
                                   setCheckOut("");
                                 }
                               }}
-                              className="w-full min-w-0 bg-transparent text-xs text-[var(--foreground)] outline-none"
+                              className="w-full min-w-0 bg-transparent text-xs text-[var(--foreground)] outline-none [&::-webkit-calendar-picker-indicator]:hidden"
                             />
                           </div>
                         </div>
@@ -1064,7 +1064,7 @@ const HomePage = () => {
                                 setCheckOut(e.target.value);
                                 setSearchError("");
                               }}
-                              className="w-full min-w-0 bg-transparent text-xs text-[var(--foreground)] outline-none"
+                              className="w-full min-w-0 bg-transparent text-xs text-[var(--foreground)] outline-none [&::-webkit-calendar-picker-indicator]:hidden"
                             />
                           </div>
                         </div>
@@ -1155,7 +1155,7 @@ const HomePage = () => {
           </h2>
 
           {/* Category Tabs */}
-          <div className="mx-auto mt-8 flex w-fit max-w-full flex-nowrap overflow-x-auto hide-scrollbar items-center justify-center gap-1 sm:gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)]/70 p-1.5 shadow-lg backdrop-blur-md transition-colors duration-500">
+          <div className="mx-auto mt-8 flex w-fit max-w-full flex-nowrap overflow-x-auto hide-scrollbar items-center gap-1 sm:gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)]/70 p-1.5 shadow-lg backdrop-blur-md transition-colors duration-500">
             {featuredExperiencesData.categories.map((category) => (
               <button
                 key={category}

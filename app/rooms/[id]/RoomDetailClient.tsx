@@ -93,6 +93,10 @@ const RoomDetailContent = () => {
 
   // Reviews written by the visitor in this browser
   const [userReviews, setUserReviews] = useState<RoomReview[]>([]);
+  // Review waiting for the visitor to confirm its deletion
+  const [reviewPendingDelete, setReviewPendingDelete] = useState<
+    RoomReview["id"] | null
+  >(null);
 
   // Visitor reviews first, then the room's built-in reviews
   const reviews = useMemo(
@@ -211,6 +215,7 @@ const RoomDetailContent = () => {
 
     saveUserReviews(room.id, updatedReviews);
     setUserReviews(updatedReviews);
+    setReviewPendingDelete(null);
   };
 
   const formatDate = (date: string) => {
@@ -1843,10 +1848,39 @@ const RoomDetailContent = () => {
                           </span>
                         </div>
 
-                        {!isBuiltInReview(review) && (
+                        {!isBuiltInReview(review) &&
+                          reviewPendingDelete === review.id && (
+                            <div
+                              role="group"
+                              aria-label="Confirm review deletion"
+                              className="flex items-center gap-2 text-[11px]"
+                            >
+                              <span className="text-[var(--muted)]">
+                                Delete?
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteReview(review.id)}
+                                className="rounded-full bg-[var(--primary)] px-3 py-1.5 font-semibold text-[var(--on-primary)]"
+                              >
+                                Delete
+                              </button>
+                              <button
+                                type="button"
+                                autoFocus
+                                onClick={() => setReviewPendingDelete(null)}
+                                className="rounded-full border border-[var(--border)] px-3 py-1.5 font-semibold"
+                              >
+                                Keep
+                              </button>
+                            </div>
+                          )}
+
+                        {!isBuiltInReview(review) &&
+                          reviewPendingDelete !== review.id && (
                           <button
                             type="button"
-                            onClick={() => handleDeleteReview(review.id)}
+                            onClick={() => setReviewPendingDelete(review.id)}
                             title="Delete review"
                             aria-label={`Delete review by ${review.name}`}
                             className="group flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)]"

@@ -27,13 +27,16 @@ const Page = () => {
   const [searchQuery, setSearchQuery] = useState("");
 
   const filteredPosts = useMemo(() => {
+    // Phone keyboards often leave a trailing space after autocomplete
+    const query = searchQuery.trim().toLowerCase();
+
     return blogPosts.filter((post) => {
       const matchesCategory =
         activeCategory === "All Stories" || post.category === activeCategory;
 
       const matchesSearch =
-        post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        post.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
+        post.title.toLowerCase().includes(query) ||
+        post.excerpt.toLowerCase().includes(query);
 
       return matchesCategory && matchesSearch;
     });

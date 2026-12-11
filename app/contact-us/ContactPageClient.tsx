@@ -291,6 +291,8 @@ const ContactPage = () => {
 
                 <a
                   href={contactUsPageData.contactInfo.social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="group inline-flex items-center gap-2 text-sm font-medium transition-colors hover:text-[var(--primary)]"
                 >
                   {contactUsPageData.contactInfo.social.platform}

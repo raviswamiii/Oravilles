@@ -132,6 +132,18 @@ const RoomsPage = () => {
   useEscapeKey(isLocationOpen, () => setIsLocationOpen(false));
   useEscapeKey(isFilterOpen, () => setIsFilterOpen(false));
 
+  // This page only renders in the browser (it reads search params), so on a
+  // fresh load of /rooms#room-collection the browser's own jump finds nothing.
+  useEffect(() => {
+    const targetId = decodeURIComponent(window.location.hash.slice(1));
+    if (!targetId) return;
+
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(targetId)?.scrollIntoView();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   // A minimum above the maximum can never match, so flag it instead of filtering
   const priceRangeError =
     (minPrice !== "" && minPrice < 0) || (maxPrice !== "" && maxPrice < 0)
