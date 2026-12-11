@@ -74,12 +74,13 @@ export default function ChangeTheme() {
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full z-50 mt-3 w-64 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-xl">
-          <p className="mb-3 px-2 text-sm font-semibold text-[var(--foreground)]">
+        // Compact on phones, roomier from sm
+        <div className="absolute right-0 top-full z-50 mt-2 w-56 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-2 shadow-xl sm:mt-3 sm:w-64 sm:p-3">
+          <p className="mb-1.5 px-2.5 pt-1 text-xs font-semibold text-[var(--foreground)] sm:mb-3 sm:px-2 sm:pt-0 sm:text-sm">
             Choose your theme
           </p>
 
-          <div className="space-y-1">
+          <div className="space-y-0.5 sm:space-y-1">
             {themes.map((theme) => (
               <button
                 key={theme.id}
@@ -89,17 +90,19 @@ export default function ChangeTheme() {
                   changeTheme(theme.id);
                   setOpen(false);
                 }}
-                className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-sm text-[var(--foreground)] transition hover:bg-[var(--background)]"
+                className="flex w-full items-center justify-between rounded-xl px-2.5 py-2.5 text-xs text-[var(--foreground)] transition hover:bg-[var(--background)] sm:px-3 sm:py-3 sm:text-sm"
               >
-                <span className="flex items-center gap-3">
+                <span className="flex items-center gap-2.5 sm:gap-3">
                   <span
-                    className="h-5 w-5 rounded-full border"
+                    className="h-4 w-4 rounded-full border sm:h-5 sm:w-5"
                     style={{ backgroundColor: theme.color }}
                   />
                   {theme.name}
                 </span>
 
-                {selected === theme.id && <Check size={17} />}
+                {selected === theme.id && (
+                  <Check className="h-4 w-4 sm:h-[17px] sm:w-[17px]" />
+                )}
               </button>
             ))}
           </div>
