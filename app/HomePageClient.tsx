@@ -1760,8 +1760,11 @@ const HomePage = () => {
         <div className="w-full max-w-[750px]">
           {/* Main Heading */}
           <h2 className={`${sectionHeadingClass} max-w-[700px]`}>
-            {homeNewsletterData.title}
-            <span className="block">{homeNewsletterData.highlightedTitle}</span>
+            {/* One flowing sentence on phones; two set lines from sm */}
+            {homeNewsletterData.title}{" "}
+            <span className="sm:block">
+              {homeNewsletterData.highlightedTitle}
+            </span>
           </h2>
 
           {/* Newsletter Form / Success Message */}
