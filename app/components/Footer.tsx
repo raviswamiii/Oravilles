@@ -139,7 +139,7 @@ export default function Footer() {
           <div className="text-[9px] text-[#aaa69c] sm:text-[10px]">
             <Link
               href={footerLegalLink.href}
-              className="rounded-full bg-[#191a16]/90 px-3 py-1 transition-colors hover:text-[#d7bd91]"
+              className="transition-colors hover:text-[#d7bd91]"
             >
               {footerLegalLink.name}
             </Link>
