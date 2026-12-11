@@ -52,8 +52,8 @@ const HomePage = () => {
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
 
-  const mobileCheckInRef = useRef<HTMLInputElement>(null);
-  const mobileCheckOutRef = useRef<HTMLInputElement>(null);
+  // Inline calendar inside the phone search sheet
+  const [showMobileCalendar, setShowMobileCalendar] = useState(false);
 
   const [today, setToday] = useState("");
   const [showDates, setShowDates] = useState(false);
@@ -142,6 +142,20 @@ const HomePage = () => {
       setDraftCheckOut("");
     } else {
       setDraftCheckOut(date);
+    }
+
+    setSearchError("");
+  };
+
+  // Phone sheet: same range rules, but writes straight to the search dates
+  // and folds the calendar away once the stay is complete
+  const selectMobileDate = (date: string) => {
+    if (!checkIn || checkOut || date <= checkIn) {
+      setCheckIn(date);
+      setCheckOut("");
+    } else {
+      setCheckOut(date);
+      setShowMobileCalendar(false);
     }
 
     setSearchError("");
@@ -1028,75 +1042,182 @@ const HomePage = () => {
                       </div>
                     </div>
 
-                    {/* Dates */}
+                    {/* Dates - custom calendar (same look and rules as the
+                        desktop picker) instead of the browser's date input */}
                     <div className="mb-3 rounded-2xl border border-[var(--border)] bg-[var(--background)]/60 p-4">
-                      <label className="mb-3 block text-xs font-semibold tracking-widest text-[var(--foreground)]/60">
+                      <p className="mb-3 text-xs font-semibold tracking-widest text-[var(--foreground)]/60">
                         YOUR STAY
-                      </label>
+                      </p>
 
                       <div className="grid grid-cols-2 gap-3">
-                        <div className="min-w-0">
-                          <label className="mb-2 block text-xs text-[var(--foreground)]/60">
-                            Check-in
-                          </label>
-
-                          <div
-                            onClick={() =>
-                              mobileCheckInRef.current?.showPicker()
-                            }
-                            className="flex items-center gap-2"
+                        {[
+                          { label: "Check-in", value: checkIn },
+                          { label: "Check-out", value: checkOut },
+                        ].map((field) => (
+                          <button
+                            key={field.label}
+                            type="button"
+                            aria-expanded={showMobileCalendar}
+                            aria-controls="mobile-stay-calendar"
+                            onClick={() => {
+                              // Reopen on the chosen check-in month
+                              if (!showMobileCalendar && checkIn) {
+                                const [year, month] = checkIn.split("-").map(Number);
+                                setCalendarMonth(new Date(year, month - 1, 1));
+                              }
+                              setShowMobileCalendar(!showMobileCalendar);
+                            }}
+                            className={`min-w-0 rounded-xl border px-3 py-2.5 text-left transition-colors ${
+                              showMobileCalendar
+                                ? "border-[var(--primary)]/40 bg-[var(--primary)]/5"
+                                : "border-[var(--border)] hover:border-[var(--primary)]/40"
+                            }`}
                           >
-                            <CalendarDays
-                              size={17}
-                              className="shrink-0 text-[var(--primary)]"
-                            />
-                            <input
-                              ref={mobileCheckInRef}
-                              type="date"
-                              value={checkIn}
-                              min={today || undefined}
-                              onChange={(e) => {
-                                setCheckIn(e.target.value);
-                                setSearchError("");
-
-                                if (checkOut && e.target.value >= checkOut) {
-                                  setCheckOut("");
-                                }
-                              }}
-                              className="w-full min-w-0 bg-transparent text-xs text-[var(--foreground)] outline-none [&::-webkit-calendar-picker-indicator]:hidden"
-                            />
-                          </div>
-                        </div>
-
-                        <div className="min-w-0">
-                          <label className="mb-2 block text-xs text-[var(--foreground)]/60">
-                            Check-out
-                          </label>
-
-                          <div
-                            onClick={() =>
-                              mobileCheckOutRef.current?.showPicker()
-                            }
-                            className="flex items-center gap-2"
-                          >
-                            <CalendarDays
-                              size={17}
-                              className="shrink-0 text-[var(--primary)]"
-                            />
-                            <input
-                              ref={mobileCheckOutRef}
-                              type="date"
-                              value={checkOut}
-                              min={checkIn || today || undefined}
-                              onChange={(e) => {
-                                setCheckOut(e.target.value);
-                                setSearchError("");
-                              }}
-                              className="w-full min-w-0 bg-transparent text-xs text-[var(--foreground)] outline-none [&::-webkit-calendar-picker-indicator]:hidden"
-                            />
-                          </div>
-                        </div>
+                            <span className="block text-xs text-[var(--foreground)]/60">
+                              {field.label}
+                            </span>
+                            <span className="mt-1 flex items-center gap-2">
+                              <CalendarDays
+                                size={15}
+                                className="shrink-0 text-[var(--primary)]"
+                              />
+                              <span
+                                className={`truncate text-xs ${
+                                  field.value
+                                    ? "font-semibold text-[var(--foreground)]"
+                                    : "text-[var(--foreground)]/45"
+                                }`}
+                              >
+                                {field.value
+                                  ? formatDisplayDate(field.value)
+                                  : "Add date"}
+                              </span>
+                            </span>
+                          </button>
+                        ))}
                       </div>
+
+                      {showMobileCalendar && calendarMonth && (
+                        <div id="mobile-stay-calendar" className="mt-4">
+                          {/* Month navigation */}
+                          <div className="mb-2 flex items-center justify-between">
+                            <button
+                              type="button"
+                              onClick={() => changeMonth(-1)}
+                              aria-label="Previous month"
+                              disabled={
+                                !today ||
+                                `${calendarMonth.getFullYear()}-${String(
+                                  calendarMonth.getMonth() + 1,
+                                ).padStart(2, "0")}` <= today.slice(0, 7)
+                              }
+                              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] transition hover:border-[var(--primary)] hover:text-[var(--primary)] disabled:opacity-30"
+                            >
+                              <ChevronLeft size={16} />
+                            </button>
+
+                            <p className="text-sm font-semibold">
+                              {calendarMonth.toLocaleDateString("en-US", {
+                                month: "long",
+                                year: "numeric",
+                              })}
+                            </p>
+
+                            <button
+                              type="button"
+                              onClick={() => changeMonth(1)}
+                              aria-label="Next month"
+                              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] transition hover:border-[var(--primary)] hover:text-[var(--primary)]"
+                            >
+                              <ChevronRight size={16} />
+                            </button>
+                          </div>
+
+                          {/* Weekdays */}
+                          <div className="mb-1 grid grid-cols-7">
+                            {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map(
+                              (day) => (
+                                <span
+                                  key={day}
+                                  className="py-1 text-center text-[10px] font-semibold text-[var(--foreground)]/40"
+                                >
+                                  {day}
+                                </span>
+                              ),
+                            )}
+                          </div>
+
+                          {/* Days */}
+                          <div className="grid grid-cols-7 gap-y-1">
+                            {getCalendarDays(calendarMonth).map((day, index) => {
+                              if (!day) {
+                                return <div key={`empty-${index}`} />;
+                              }
+
+                              const date = formatDate(
+                                new Date(
+                                  calendarMonth.getFullYear(),
+                                  calendarMonth.getMonth(),
+                                  day,
+                                ),
+                              );
+
+                              const isPast = date < today;
+                              const isSelected =
+                                date === checkIn || date === checkOut;
+                              const isBetween =
+                                !!checkIn &&
+                                !!checkOut &&
+                                date > checkIn &&
+                                date < checkOut;
+
+                              return (
+                                <button
+                                  key={date}
+                                  type="button"
+                                  disabled={isPast || !today}
+                                  aria-pressed={isSelected}
+                                  aria-label={formatDisplayDate(date)}
+                                  onClick={() => selectMobileDate(date)}
+                                  className={`mx-auto flex h-10 w-full max-w-10 items-center justify-center rounded-full text-xs transition-colors duration-200 ${
+                                    isSelected
+                                      ? "bg-[var(--primary)] font-semibold text-[var(--on-primary)] shadow-md"
+                                      : isBetween
+                                        ? "rounded-none bg-[var(--primary)]/15 text-[var(--primary)]"
+                                        : isPast
+                                          ? "cursor-not-allowed text-[var(--foreground)]/20"
+                                          : "text-[var(--foreground)] hover:bg-[var(--primary)]/10 hover:text-[var(--primary)]"
+                                  }`}
+                                >
+                                  {day}
+                                </button>
+                              );
+                            })}
+                          </div>
+
+                          {/* Footer */}
+                          <div className="mt-3 flex items-center justify-between border-t border-[var(--border)] pt-3">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setCheckIn("");
+                                setCheckOut("");
+                              }}
+                              className="text-xs font-medium text-[var(--foreground)]/55 transition hover:text-[var(--primary)]"
+                            >
+                              Clear dates
+                            </button>
+
+                            <p className="text-[11px] text-[var(--foreground)]/50">
+                              {!checkIn
+                                ? "Pick your check-in date"
+                                : !checkOut
+                                  ? "Now pick your check-out date"
+                                  : ""}
+                            </p>
+                          </div>
+                        </div>
+                      )}
                     </div>
 
                     {/* Occupancy */}
