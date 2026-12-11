@@ -1398,18 +1398,17 @@ const HomePage = () => {
             {/* Trending Hotels Worldwide */}
             <div className="my-12 lg:mt-16 sm:mt-20">
               {/* Section Header */}
-              <div className="mb-7">
-                <h3
-                  className={`${cormorant.className} lg:mt-12 text-3xl font-medium text-[var(--foreground)] sm:text-4xl lg:text-5xl`}
-                >
-                  {hotelCollectionData.trendingHeading}
-                </h3>
-              </div>
+              <h3
+                className={`${cormorant.className} mb-7 text-3xl font-medium text-[var(--foreground)] sm:text-4xl lg:mt-12 lg:text-5xl`}
+              >
+                {hotelCollectionData.trendingHeading}
+              </h3>
 
-              {/* Destination Tabs */}
-              <div className="mb-6 flex flex-col gap-4 border-b border-[var(--border)]/70 sm:flex-row sm:items-center sm:justify-between">
+              {/* Destination Tabs - on phones the View all link moves below
+                  the cards so the tabs get the full row */}
+              <div className="mb-6 flex items-end border-b border-[var(--border)]/70">
                 {/* Hotel Tabs */}
-                <div className="flex min-w-0 items-center gap-6 overflow-x-auto hide-scrollbar sm:gap-7">
+                <div className="flex min-w-0 flex-1 items-center gap-6 overflow-x-auto hide-scrollbar sm:gap-7">
                   {hotelTabs.map((tab) => (
                     <button
                       key={tab}
@@ -1432,7 +1431,7 @@ const HomePage = () => {
                 {/* View All */}
                 <Link
                   href="/rooms#room-collection"
-                  className="group mb-3 flex w-fit shrink-0 items-center gap-2 text-xs font-medium tracking-wide text-[var(--foreground)] transition-colors hover:text-[var(--primary)] sm:ml-5"
+                  className="group hidden shrink-0 items-center gap-2 whitespace-nowrap pb-3 pl-5 text-xs font-medium tracking-wide text-[var(--foreground)] transition-colors hover:text-[var(--primary)] sm:flex"
                 >
                   View all stays
                   <ArrowUpRight
@@ -1583,6 +1582,18 @@ const HomePage = () => {
                   </p>
                 </div>
               )}
+
+              {/* View All - phones only; larger screens show it beside the tabs */}
+              <Link
+                href="/rooms#room-collection"
+                className="group mt-10 flex h-12 w-full items-center justify-center gap-2 rounded-full border border-[var(--foreground)] text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--foreground)] transition-colors hover:bg-[var(--foreground)] hover:text-[var(--background)] sm:hidden"
+              >
+                View all stays
+                <ArrowUpRight
+                  size={14}
+                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
+              </Link>
             </div>
           </>
         )}
