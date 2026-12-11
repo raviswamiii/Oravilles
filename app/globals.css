@@ -9,6 +9,19 @@
   --hero-media-h: clamp(340px, min(52vw, 72svh), 600px);
   /* image-only heroes */
   --hero-media-h-plain: clamp(240px, min(52vw, 72svh), 600px);
+
+  /* Heroes whose heading sits above the image: the image gets only the
+     screen height left after the 65px navbar, the top padding and the
+     heading (plus breathing room), so heading + image end on the first
+     screen even on short laptops. Offsets are measured at desktop sizes. */
+  /* home: tagline + title above, search bar hangs 37px below the image */
+  --hero-media-h-home: clamp(240px, min(52vw, 100svh - 340px), 600px);
+  /* rooms: one-line title above */
+  --hero-media-h-rooms: clamp(340px, min(52vw, 100svh - 260px), 600px);
+  /* privacy: full-bleed card that starts 125px down */
+  --hero-privacy-h: clamp(480px, 100svh - 150px, 650px);
+  /* journal: two-line title above the featured story */
+  --hero-featured-h: clamp(300px, 100svh - 360px, 560px);
 }
 
 :root {

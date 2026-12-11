@@ -16,7 +16,7 @@ export default function FeaturedStory({ post }: { post: BlogPost }) {
       {/* Image */}
       <Link
         href={href}
-        className="group relative min-h-[300px] overflow-hidden sm:min-h-[430px] lg:col-span-7 lg:min-h-[560px]"
+        className="group relative min-h-[300px] overflow-hidden sm:min-h-[430px] lg:col-span-7 lg:min-h-[var(--hero-featured-h)]"
       >
         <Image
           src={post.image}
@@ -36,16 +36,16 @@ export default function FeaturedStory({ post }: { post: BlogPost }) {
       </Link>
 
       {/* Content */}
-      <div className="flex flex-col justify-between bg-[var(--surface)] p-6 sm:p-10 lg:col-span-5 lg:p-12">
+      <div className="flex flex-col justify-between bg-[var(--surface)] p-6 sm:p-10 lg:col-span-5 lg:p-12 xl:p-10">
         <div>
-          <SectionHeading>{post.title}</SectionHeading>
+          <SectionHeading className="xl:text-[2.5rem]">{post.title}</SectionHeading>
 
           <p className="mt-6 max-w-md text-sm leading-7 text-[var(--foreground)]/60">
             {post.excerpt}
           </p>
         </div>
 
-        <div className="mt-12">
+        <div className="mt-12 xl:mt-8">
           <div className="mb-6 flex items-center gap-5 border-t border-[var(--border)] pt-5 text-[10px] text-[var(--foreground)]/50">
             <span className="flex items-center gap-2">
               <CalendarDays size={13} />

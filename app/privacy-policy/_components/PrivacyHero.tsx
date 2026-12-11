@@ -10,7 +10,7 @@ import { privacyHero, privacyPolicyBusiness } from "@/app/data/privacyPolicyData
 export default function PrivacyHero() {
   return (
     <section className="py-10 lg:py-15">
-      <div className="relative mx-auto min-h-[480px] max-w-[1600px] overflow-hidden rounded-3xl bg-[var(--editorial-background)] sm:min-h-[560px] sm:rounded-4xl lg:min-h-[650px]">
+      <div className="relative mx-auto min-h-[480px] max-w-[1600px] overflow-hidden rounded-3xl bg-[var(--editorial-background)] sm:min-h-[560px] sm:rounded-4xl lg:min-h-[var(--hero-privacy-h)]">
         <Image
           src={privacyHero.image.src}
           alt={privacyHero.image.alt}
@@ -23,7 +23,7 @@ export default function PrivacyHero() {
 
         <div className="absolute inset-0 bg-black/45" />
 
-        <div className="relative z-10 flex min-h-[480px] flex-col justify-between p-6 text-white sm:min-h-[560px] sm:p-10 lg:min-h-[650px] lg:p-16">
+        <div className="relative z-10 flex min-h-[480px] flex-col justify-between p-6 text-white sm:min-h-[560px] sm:p-10 lg:min-h-[var(--hero-privacy-h)] lg:p-12">
           <div className="flex items-center justify-between gap-5">
             <div className="flex items-center gap-3">
               <ShieldCheck size={17} strokeWidth={1.4} />
@@ -33,7 +33,7 @@ export default function PrivacyHero() {
             </div>
           </div>
 
-          <div className="max-w-[850px] py-10 sm:py-12 lg:py-16">
+          <div className="max-w-[850px] py-10 sm:py-12 lg:py-6">
             <h1
               className={`${cormorant.className} text-[clamp(3rem,6vw,5.4rem)] font-bold leading-[0.95] lg:font-semibold`}
             >

@@ -22,7 +22,7 @@ const fadeIn = (gradient: string) => ({
  */
 export default function HeroSection() {
   return (
-    <section className="flex flex-col items-center pt-10 lg:pt-15 pb-[calc(var(--hero-media-h-plain)+2rem)]">
+    <section className="flex flex-col items-center pt-10 lg:pt-15 pb-[calc(var(--hero-media-h-home)+2rem)]">
       <p
         className={`${cormorant.className} text-xl sm:text-2xl lg:text-3xl font-bold tracking-wide italic`}
       >
@@ -39,7 +39,7 @@ export default function HeroSection() {
         </div>
 
         <div className="absolute top-[95%] z-10 w-full">
-          <div className="relative h-[var(--hero-media-h-plain)] w-full overflow-hidden rounded-4xl lg:rounded-[50px] border border-[var(--border)]/70 transition-colors duration-500">
+          <div className="relative h-[var(--hero-media-h-home)] w-full overflow-hidden rounded-4xl lg:rounded-[50px] border border-[var(--border)]/70 transition-colors duration-500">
             <Image
               src={homeHeroData.image}
               alt={homeHeroData.imageAlt}

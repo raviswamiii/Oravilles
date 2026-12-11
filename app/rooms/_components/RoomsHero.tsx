@@ -22,7 +22,7 @@ export default function RoomsHero() {
         </h1>
       </div>
 
-      <div className="group relative mt-5 h-[var(--hero-media-h)] overflow-hidden rounded-[25px] sm:mt-5 sm:rounded-[35px] lg:rounded-[45px]">
+      <div className="group relative mt-5 h-[var(--hero-media-h-rooms)] overflow-hidden rounded-[25px] sm:mt-5 sm:rounded-[35px] lg:rounded-[45px]">
         <Image
           src={roomsHero.image}
           alt={roomsHero.imageAlt}
