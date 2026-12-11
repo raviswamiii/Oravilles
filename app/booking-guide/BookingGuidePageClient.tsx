@@ -332,11 +332,12 @@ const BookingGuidePageClient = () => {
 
           <div className="relative mx-auto max-w-[680px]">
             <h2
-              className={`${cormorant.className} text-5xl font-medium leading-[0.95] tracking-[-0.035em] sm:text-6xl lg:text-7xl`}
+              className={`${cormorant.className} text-[clamp(2.5rem,10vw,4.5rem)] font-medium leading-[0.95] tracking-[-0.035em]`}
             >
-              {bookingGuidePageData.finalCta.title}
-              <br />
-              <span className="italic">
+              <span className="block">
+                {bookingGuidePageData.finalCta.title}
+              </span>
+              <span className="block italic">
                 {bookingGuidePageData.finalCta.highlightedTitle}
               </span>
             </h2>
