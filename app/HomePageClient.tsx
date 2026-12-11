@@ -80,6 +80,14 @@ const HomePage = () => {
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
   const [roomCount, setRoomCount] = useState(1);
+
+  // The desktop date and guest popups edit these drafts. Apply copies them
+  // into the real search values; closing any other way throws them away.
+  const [draftCheckIn, setDraftCheckIn] = useState("");
+  const [draftCheckOut, setDraftCheckOut] = useState("");
+  const [draftAdults, setDraftAdults] = useState(2);
+  const [draftChildren, setDraftChildren] = useState(0);
+  const [draftRoomCount, setDraftRoomCount] = useState(1);
   const [favorites, setFavorites] = useState<number[]>([]);
 
   const [showDestinations, setShowDestinations] = useState(false);
@@ -145,14 +153,14 @@ const HomePage = () => {
   };
 
   const selectCalendarDate = (date: string) => {
-    if (!checkIn || (checkIn && checkOut)) {
-      setCheckIn(date);
-      setCheckOut("");
-    } else if (date <= checkIn) {
-      setCheckIn(date);
-      setCheckOut("");
+    if (!draftCheckIn || (draftCheckIn && draftCheckOut)) {
+      setDraftCheckIn(date);
+      setDraftCheckOut("");
+    } else if (date <= draftCheckIn) {
+      setDraftCheckIn(date);
+      setDraftCheckOut("");
     } else {
-      setCheckOut(date);
+      setDraftCheckOut(date);
     }
 
     setSearchError("");
@@ -181,32 +189,54 @@ const HomePage = () => {
   });
 
   // Each room needs at least one adult, so rooms can never exceed adults
-  const occupancyFields = [
+  const getOccupancyFields = (
+    guests: { adults: number; children: number; rooms: number },
+    setters: {
+      setAdults: (value: number) => void;
+      setChildren: (value: number) => void;
+      setRooms: (value: number) => void;
+    },
+  ) => [
     {
       label: "Adults",
       description: "Age 18 or above",
-      value: adults,
-      setValue: setAdults,
-      min: Math.max(1, roomCount),
+      value: guests.adults,
+      setValue: setters.setAdults,
+      min: Math.max(1, guests.rooms),
       max: Infinity,
     },
     {
       label: "Children",
       description: "Age 0–17",
-      value: children,
-      setValue: setChildren,
+      value: guests.children,
+      setValue: setters.setChildren,
       min: 0,
       max: Infinity,
     },
     {
       label: "Rooms",
       description: "At least one adult per room",
-      value: roomCount,
-      setValue: setRoomCount,
+      value: guests.rooms,
+      setValue: setters.setRooms,
       min: 1,
-      max: adults,
+      max: guests.adults,
     },
   ];
+
+  // The phone search sheet edits the real values (it has its own Search button)
+  const occupancyFields = getOccupancyFields(
+    { adults, children, rooms: roomCount },
+    { setAdults, setChildren, setRooms: setRoomCount },
+  );
+
+  const draftOccupancyFields = getOccupancyFields(
+    { adults: draftAdults, children: draftChildren, rooms: draftRoomCount },
+    {
+      setAdults: setDraftAdults,
+      setChildren: setDraftChildren,
+      setRooms: setDraftRoomCount,
+    },
+  );
 
   const handleBookingSearch = () => {
     setSearchError("");
@@ -532,6 +562,10 @@ const HomePage = () => {
               <div className="relative z-40 w-full border-r border-[var(--border)]/60">
                 <button
                   onClick={() => {
+                    if (!showDates) {
+                      setDraftCheckIn(checkIn);
+                      setDraftCheckOut(checkOut);
+                    }
                     setShowDates(!showDates);
                     setShowDestinations(false);
                     setShowOccupancy(false);
@@ -578,7 +612,7 @@ const HomePage = () => {
                           Check-in
                         </p>
                         <p className="mt-0.5 text-[13px] font-semibold">
-                          {checkIn ? formatDisplayDate(checkIn) : "Select date"}
+                          {draftCheckIn ? formatDisplayDate(draftCheckIn) : "Select date"}
                         </p>
                       </div>
 
@@ -587,7 +621,7 @@ const HomePage = () => {
                           Check-out
                         </p>
                         <p className="mt-0.5 text-[13px] font-semibold">
-                          {checkOut ? formatDisplayDate(checkOut) : "Select date"}
+                          {draftCheckOut ? formatDisplayDate(draftCheckOut) : "Select date"}
                         </p>
                       </div>
                     </div>
@@ -671,14 +705,14 @@ const HomePage = () => {
                                   );
 
                                   const isPast = date < today;
-                                  const isStart = date === checkIn;
-                                  const isEnd = date === checkOut;
+                                  const isStart = date === draftCheckIn;
+                                  const isEnd = date === draftCheckOut;
 
                                   const isBetween =
-                                    !!checkIn &&
-                                    !!checkOut &&
-                                    date > checkIn &&
-                                    date < checkOut;
+                                    !!draftCheckIn &&
+                                    !!draftCheckOut &&
+                                    date > draftCheckIn &&
+                                    date < draftCheckOut;
 
                                   const isSelected = isStart || isEnd;
 
@@ -718,8 +752,8 @@ const HomePage = () => {
                       <button
                         type="button"
                         onClick={() => {
-                          setCheckIn("");
-                          setCheckOut("");
+                          setDraftCheckIn("");
+                          setDraftCheckOut("");
                         }}
                         className="text-xs font-medium text-[var(--foreground)]/55 transition hover:text-[var(--primary)]"
                       >
@@ -728,8 +762,14 @@ const HomePage = () => {
 
                       <button
                         type="button"
-                        onClick={() => setShowDates(false)}
-                        disabled={!checkIn || !checkOut}
+                        onClick={() => {
+                          setCheckIn(draftCheckIn);
+                          setCheckOut(draftCheckOut);
+                          setSearchError("");
+                          setShowDates(false);
+                        }}
+                        // Needs both dates, or none to clear them
+                        disabled={Boolean(draftCheckIn) !== Boolean(draftCheckOut)}
                         className="rounded-xl bg-[var(--primary)] px-4 py-2 text-xs font-semibold text-[var(--on-primary)] shadow-md transition hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         Apply Dates
@@ -743,6 +783,11 @@ const HomePage = () => {
               <div className="relative z-50 w-full">
                 <button
                   onClick={() => {
+                    if (!showOccupancy) {
+                      setDraftAdults(adults);
+                      setDraftChildren(children);
+                      setDraftRoomCount(roomCount);
+                    }
                     setShowOccupancy(!showOccupancy);
                     setShowDestinations(false);
                     setShowDates(false);
@@ -770,7 +815,7 @@ const HomePage = () => {
                       </p>
                     </div>
 
-                    {occupancyFields.map((item) => (
+                    {draftOccupancyFields.map((item) => (
                       <div
                         key={item.label}
                         className="flex items-center justify-between border-b border-[var(--border)] py-3 last:border-0"
@@ -813,7 +858,14 @@ const HomePage = () => {
                     ))}
 
                     <button
-                      onClick={() => setShowOccupancy(false)}
+                      type="button"
+                      onClick={() => {
+                        setAdults(draftAdults);
+                        setChildren(draftChildren);
+                        setRoomCount(draftRoomCount);
+                        setSearchError("");
+                        setShowOccupancy(false);
+                      }}
                       className="mt-4 w-full rounded-xl bg-[var(--primary)] py-3 text-sm font-semibold text-[var(--on-primary)] shadow-md transition hover:brightness-90 active:scale-[0.98]"
                     >
                       Apply
