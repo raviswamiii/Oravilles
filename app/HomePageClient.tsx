@@ -491,7 +491,7 @@ const HomePage = () => {
                 </button>
 
                 {showDestinations && (
-                  <div ref={searchPopoverRef} className="fixed left-1/2 top-15 sm:top-17 z-[100] w-[calc(100%-2rem)] max-w-72 -translate-x-1/2 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 text-left shadow-xl md:absolute md:left-1/2 md:bottom-full md:top-auto md:mb-4 md:w-64 md:-translate-x-1/2">
+                  <div ref={searchPopoverRef} className="fixed left-1/2 top-15 sm:top-17 z-[100] w-[calc(100%-2rem)] max-w-72 -translate-x-1/2 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 text-left shadow-xl md:absolute md:left-1/2 md:bottom-full md:top-auto md:mb-6 md:w-64 md:-translate-x-1/2">
                     <p className="px-3 pb-2 pt-1 text-[11px] font-semibold tracking-widest text-[var(--foreground)]/55">
                       POPULAR DESTINATIONS
                     </p>
@@ -552,48 +552,48 @@ const HomePage = () => {
                 </button>
 
                 {showDates && (
-                  <div ref={searchPopoverRef} className="fixed left-1/2 top-15 sm:top-17 z-[100] w-[calc(100%-2rem)] max-w-[600px] -translate-x-1/2 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4 text-[var(--foreground)] shadow-2xl md:absolute md:left-1/2 md:bottom-full md:top-auto md:mb-3 md:w-[600px] md:-translate-x-1/2 sm:p-5">
+                  <div ref={searchPopoverRef} className="fixed left-1/2 top-15 sm:top-17 z-[100] w-[calc(100%-2rem)] max-w-[480px] -translate-x-1/2 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4 text-[var(--foreground)] shadow-2xl md:absolute md:left-1/2 md:bottom-full md:top-auto md:mb-6 md:w-[480px] md:-translate-x-1/2">
                     {/* Header */}
-                    <div className="mb-4 flex items-center justify-between">
+                    <div className="mb-3 flex items-center justify-between">
                       <div>
                         <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--primary)]">
                           Plan your escape
                         </p>
                         <h3
-                          className={`${cormorant.className} mt-1 text-2xl font-semibold`}
+                          className={`${cormorant.className} mt-0.5 text-xl font-semibold`}
                         >
                           Choose Your Stay
                         </h3>
                       </div>
 
-                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--primary)]/10 text-[var(--primary)]">
-                        <CalendarDays size={18} />
+                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--primary)]/10 text-[var(--primary)]">
+                        <CalendarDays size={16} />
                       </div>
                     </div>
 
                     {/* Selected dates */}
-                    <div className="mb-4 grid grid-cols-2 gap-3">
-                      <div className="rounded-2xl border border-[var(--primary)]/30 bg-[var(--primary)]/5 p-2.5">
+                    <div className="mb-3 grid grid-cols-2 gap-2.5">
+                      <div className="rounded-xl border border-[var(--primary)]/30 bg-[var(--primary)]/5 px-3 py-2">
                         <p className="text-[10px] uppercase tracking-widest text-[var(--foreground)]/50">
                           Check-in
                         </p>
-                        <p className="mt-1 text-sm font-semibold">
+                        <p className="mt-0.5 text-[13px] font-semibold">
                           {checkIn ? formatDisplayDate(checkIn) : "Select date"}
                         </p>
                       </div>
 
-                      <div className="rounded-2xl border border-[var(--primary)]/30 bg-[var(--primary)]/5 p-2.5">
+                      <div className="rounded-xl border border-[var(--primary)]/30 bg-[var(--primary)]/5 px-3 py-2">
                         <p className="text-[10px] uppercase tracking-widest text-[var(--foreground)]/50">
                           Check-out
                         </p>
-                        <p className="mt-1 text-sm font-semibold">
+                        <p className="mt-0.5 text-[13px] font-semibold">
                           {checkOut ? formatDisplayDate(checkOut) : "Select date"}
                         </p>
                       </div>
                     </div>
 
                     {/* Calendar navigation */}
-                    <div className="mb-3 flex items-center justify-between">
+                    <div className="mb-2 flex items-center justify-between">
                       <button
                         type="button"
                         onClick={() => changeMonth(-1)}
@@ -604,26 +604,26 @@ const HomePage = () => {
                             calendarMonth.getMonth() + 1,
                           ).padStart(2, "0")}` <= today.slice(0, 7)
                         }
-                        className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] transition hover:border-[var(--primary)] hover:text-[var(--primary)] disabled:opacity-30"
+                        className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] transition hover:border-[var(--primary)] hover:text-[var(--primary)] disabled:opacity-30"
                       >
-                        <ChevronLeft size={18} />
+                        <ChevronLeft size={16} />
                       </button>
 
-                      <p className="text-sm font-semibold tracking-wide">
+                      <p className="text-xs font-semibold tracking-wide">
                         Select your dates
                       </p>
 
                       <button
                         type="button"
                         onClick={() => changeMonth(1)}
-                        className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] transition hover:border-[var(--primary)] hover:text-[var(--primary)]"
+                        className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] transition hover:border-[var(--primary)] hover:text-[var(--primary)]"
                       >
-                        <ChevronRight size={18} />
+                        <ChevronRight size={16} />
                       </button>
                     </div>
 
                     {/* Two month calendars */}
-                    <div className="grid grid-cols-2 gap-3 sm:gap-6">
+                    <div className="grid grid-cols-2 gap-3 sm:gap-5">
                       {calendarMonth &&
                         [0, 1].map((offset) => {
                           const month = new Date(
@@ -636,19 +636,19 @@ const HomePage = () => {
 
                           return (
                             <div key={offset} className="min-w-0">
-                              <h4 className="mb-2 text-center text-xs font-semibold">
+                              <h4 className="mb-1 text-center text-xs font-semibold">
                                 {month.toLocaleDateString("en-US", {
                                   month: "long",
                                   year: "numeric",
                                 })}
                               </h4>
 
-                              <div className="mb-2 grid grid-cols-7">
+                              <div className="mb-1 grid grid-cols-7">
                                 {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map(
                                   (day) => (
                                     <span
                                       key={day}
-                                      className="py-1.5 text-center text-[9px] font-semibold text-[var(--foreground)]/40"
+                                      className="py-1 text-center text-[9px] font-semibold text-[var(--foreground)]/40"
                                     >
                                       {day}
                                     </span>
@@ -656,7 +656,7 @@ const HomePage = () => {
                                 )}
                               </div>
 
-                              <div className="grid grid-cols-7 gap-y-1">
+                              <div className="grid grid-cols-7 gap-y-0.5">
                                 {days.map((day, index) => {
                                   if (!day) {
                                     return <div key={`empty-${index}`} />;
@@ -689,7 +689,7 @@ const HomePage = () => {
                                       disabled={isPast || !today}
                                       onClick={() => selectCalendarDate(date)}
                                       className={`
-                        relative mx-auto flex aspect-square w-full max-w-9
+                        relative mx-auto flex aspect-square w-full max-w-7
                         items-center justify-center rounded-full text-[11px]
                         transition-all duration-200
                         ${
@@ -714,7 +714,7 @@ const HomePage = () => {
                     </div>
 
                     {/* Footer */}
-                    <div className="mt-4 flex items-center justify-between gap-3 border-t border-[var(--border)] pt-3">
+                    <div className="mt-3 flex items-center justify-between gap-3 border-t border-[var(--border)] pt-3">
                       <button
                         type="button"
                         onClick={() => {
@@ -730,7 +730,7 @@ const HomePage = () => {
                         type="button"
                         onClick={() => setShowDates(false)}
                         disabled={!checkIn || !checkOut}
-                        className="rounded-xl bg-[var(--primary)] px-5 py-2.5 text-xs font-semibold text-[var(--on-primary)] shadow-md transition hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-40"
+                        className="rounded-xl bg-[var(--primary)] px-4 py-2 text-xs font-semibold text-[var(--on-primary)] shadow-md transition hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         Apply Dates
                       </button>
@@ -760,7 +760,7 @@ const HomePage = () => {
                 </button>
 
                 {showOccupancy && (
-                  <div ref={searchPopoverRef} className="fixed left-1/2 top-15 sm:top-17 z-[100] w-[calc(100%-2rem)] max-w-72 -translate-x-1/2 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 text-[var(--foreground)] shadow-xl md:absolute md:left-auto md:right-0 md:bottom-full md:top-auto md:mb-4 md:w-72 md:translate-x-0">
+                  <div ref={searchPopoverRef} className="fixed left-1/2 top-15 sm:top-17 z-[100] w-[calc(100%-2rem)] max-w-72 -translate-x-1/2 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 text-[var(--foreground)] shadow-xl md:absolute md:left-auto md:right-0 md:bottom-full md:top-auto md:mb-6 md:w-72 md:translate-x-0">
                     <div className="mb-3">
                       <h3 className="text-lg font-semibold text-[var(--foreground)]">
                         Guests & Rooms
