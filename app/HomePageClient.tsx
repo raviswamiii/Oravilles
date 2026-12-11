@@ -1201,7 +1201,7 @@ const HomePage = () => {
         {editorialHotelsData.length > 0 && (
           <div className="grid grid-cols-1 gap-5 xl:grid-cols-12 lg:gap-6">
             {/* Main Featured Image */}
-            <div className="group relative min-h-[390px] sm:min-h-[350px] lg:min-h-[420px] overflow-hidden rounded-3xl lg:rounded-4xl lg:col-span-8 lg:rounded-[36px]">
+            <div className="group relative min-h-[390px] sm:min-h-[350px] lg:min-h-[420px] overflow-hidden rounded-3xl lg:rounded-4xl xl:col-span-8 lg:rounded-[36px]">
               <img
                 src={editorialHotelsData[0].image}
                 alt={editorialHotelsData[0].name}
@@ -1252,7 +1252,7 @@ const HomePage = () => {
             </div>
 
             {/* Editorial Side Panel */}
-            <div className="w-fit flex flex-col justify-between rounded-3xl lg:rounded-4xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-8 lg:col-span-4 lg:rounded-[36px] lg:p-9">
+            <div className="flex w-full flex-col justify-between rounded-3xl lg:rounded-4xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-8 xl:col-span-4 lg:rounded-[36px] lg:p-9">
               <div>
                 <span className="text-[10px] font-medium uppercase tracking-[0.25em] text-[var(--primary)]">
                   The {BRAND_NAME} Collection
