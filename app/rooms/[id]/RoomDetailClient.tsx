@@ -618,31 +618,41 @@ const RoomDetailContent = () => {
               {room.name}
             </h1>
 
-            <div className="mt-3 lg:mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-[var(--muted)]">
-              <span className="inline-flex items-center gap-2">
-                <MapPin size={14} />
+            {/* Short labels on phones keep all three facts on one line */}
+            <div className="mt-3 lg:mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[var(--muted)] sm:gap-x-6">
+              <span className="inline-flex items-center gap-1.5 sm:gap-2">
+                <MapPin size={14} className="shrink-0" />
                 {room.location}
               </span>
 
-              <span className="inline-flex items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 sm:gap-2">
                 <Star
                   size={13}
                   fill="currentColor"
-                  className="text-[var(--primary)]"
+                  className="shrink-0 text-[var(--primary)]"
                 />
-                {reviews.length > 0
-                  ? `${averageReviewRating.toFixed(1)} Guest rating`
-                  : "No ratings yet"}
+                {reviews.length > 0 ? (
+                  <span>
+                    {averageReviewRating.toFixed(1)}{" "}
+                    <span className="hidden sm:inline">Guest </span>rating
+                  </span>
+                ) : (
+                  "No ratings yet"
+                )}
               </span>
 
-              <span className="inline-flex items-center gap-2">
-                <Users size={14} />
-                Up to {room.guests} guests per room
+              <span className="inline-flex items-center gap-1.5 sm:gap-2">
+                <Users size={14} className="shrink-0" />
+                <span>
+                  Up to {room.guests} guests
+                  <span className="hidden sm:inline"> per room</span>
+                </span>
               </span>
             </div>
           </div>
 
-          <div className="lg:text-right">
+          {/* Divider sets the price apart on phones; inline on desktop */}
+          <div className="border-t border-[var(--border)] pt-4 lg:border-0 lg:pt-0 lg:text-right">
             <p className={`${cormorant.className} text-4xl`}>
               {formatCurrency(room.price)}
               <span className="ml-2 font-sans text-xs text-[var(--muted)]">
