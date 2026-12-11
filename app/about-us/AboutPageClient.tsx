@@ -118,7 +118,8 @@ const AboutPage = () => {
                 />
               </div>
 
-              <div className="absolute -bottom-5 left-4 bg-[var(--surface)] px-5 py-4 sm:-left-7 sm:px-7">
+              {/* Centered under the full-width image; from lg it hangs off the left edge */}
+              <div className="absolute -bottom-5 left-1/2 w-max max-w-[calc(100%-2rem)] -translate-x-1/2 bg-[var(--surface)] px-5 py-4 text-center sm:px-7 lg:-left-7 lg:max-w-none lg:translate-x-0 lg:text-left">
                 <p
                   className={`${cormorant.className} text-2xl italic sm:text-3xl`}
                 >
