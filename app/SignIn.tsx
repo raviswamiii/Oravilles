@@ -307,7 +307,27 @@ const SignIn = ({ mode }: AuthLayoutProps) => {
                     onChange={(e) => setAcceptedTerms(e.target.checked)}
                     className="mt-1 h-4 w-4 shrink-0 accent-[var(--primary)]"
                   />
-                  <span>I agree to the terms and privacy policy.</span>
+                  <span>
+                    I agree to the{" "}
+                    <Link
+                      href="/terms-and-conditions"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-[var(--primary)] underline underline-offset-2"
+                    >
+                      terms
+                    </Link>{" "}
+                    and{" "}
+                    <Link
+                      href="/privacy-policy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-[var(--primary)] underline underline-offset-2"
+                    >
+                      privacy policy
+                    </Link>
+                    .
+                  </span>
                 </label>
               ) : (
                 <div className="flex items-center justify-between gap-3">
@@ -320,6 +340,14 @@ const SignIn = ({ mode }: AuthLayoutProps) => {
                     />
                     Remember me
                   </label>
+
+                  {/* No email service yet, so our team resets passwords on request */}
+                  <Link
+                    href="/contact-us"
+                    className="text-xs font-medium text-[var(--primary)] underline-offset-2 hover:underline"
+                  >
+                    Forgot password?
+                  </Link>
                 </div>
               )}
 

@@ -235,9 +235,12 @@ const ContactPage = () => {
                   </p>
                 </div>
 
-                <p className="text-sm font-medium">
+                <a
+                  href={`mailto:${contactUsPageData.contactInfo.email.address}`}
+                  className="text-sm font-medium underline-offset-4 transition-colors hover:text-[var(--primary)] hover:underline"
+                >
                   {contactUsPageData.contactInfo.email.address}
-                </p>
+                </a>
                 <p className="mt-1 text-[11px] text-[var(--foreground)]/45">
                   {contactUsPageData.contactInfo.email.description}
                 </p>
@@ -251,9 +254,12 @@ const ContactPage = () => {
                   </p>
                 </div>
 
-                <p className="text-sm font-medium">
+                <a
+                  href={`tel:${contactUsPageData.contactInfo.phone.number.replace(/[^\d+]/g, "")}`}
+                  className="text-sm font-medium underline-offset-4 transition-colors hover:text-[var(--primary)] hover:underline"
+                >
                   {contactUsPageData.contactInfo.phone.number}
-                </p>
+                </a>
                 <p className="mt-1 text-[11px] text-[var(--foreground)]/45">
                   {contactUsPageData.contactInfo.phone.description}
                 </p>

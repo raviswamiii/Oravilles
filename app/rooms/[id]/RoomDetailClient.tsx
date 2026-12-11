@@ -114,6 +114,37 @@ const RoomDetailContent = () => {
 
   // Esc closes the top-most open popup
   useEscapeKey(showAllPhotos, () => setShowAllPhotos(false));
+
+  // While the gallery is open: arrow keys change the photo and the page
+  // behind it doesn't scroll
+  const galleryPhotoCount = room
+    ? room.images?.length > 0
+      ? room.images.length
+      : 1
+    : 0;
+
+  useEffect(() => {
+    if (!showAllPhotos || galleryPhotoCount === 0) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "ArrowRight") {
+        setActivePhoto((current) => (current + 1) % galleryPhotoCount);
+      } else if (event.key === "ArrowLeft") {
+        setActivePhoto(
+          (current) => (current - 1 + galleryPhotoCount) % galleryPhotoCount,
+        );
+      }
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [showAllPhotos, galleryPhotoCount]);
   useEscapeKey(activeDatePicker !== null, () => setActiveDatePicker(null));
   useEscapeKey(showGuests, () => setShowGuests(false));
 
@@ -833,7 +864,17 @@ const RoomDetailContent = () => {
 
         {/* BOOKING CARD */}
         <aside className="lg:sticky lg:top-10 lg:self-start">
-          <div className="overflow-visible rounded-[28px] border border-[var(--border)] bg-[var(--surface)] shadow-[0_20px_60px_rgba(0,0,0,0.045)]">
+          <div className="relative overflow-visible rounded-[28px] border border-[var(--border)] bg-[var(--surface)] shadow-[0_20px_60px_rgba(0,0,0,0.045)]">
+            {/* While the guest panel is open, frost the rest of the card so
+                nothing peeks out half-covered below the panel */}
+            {showGuests && (
+              <div
+                aria-hidden="true"
+                onClick={() => setShowGuests(false)}
+                className="absolute inset-0 z-20 rounded-[28px] bg-[var(--surface)]/80 backdrop-blur-[2px]"
+              />
+            )}
+
             {/* BOOKING HEADER */}
             <div className="border-b border-[var(--border)] p-7 sm:p-8">
               <div className="mb-5 flex items-center justify-between">
@@ -1090,8 +1131,8 @@ const RoomDetailContent = () => {
                 )}
               </div>
 
-              {/* CUSTOM GUEST SELECTOR */}
-              <div className="relative">
+              {/* CUSTOM GUEST SELECTOR (raised above the frosted card) */}
+              <div className={`relative ${showGuests ? "z-30" : ""}`}>
                 <p className="mb-3 text-[9px] uppercase tracking-[0.18em] text-[var(--muted)]">
                   Who is coming?
                 </p>
@@ -1755,7 +1796,7 @@ const RoomDetailContent = () => {
             </h3>
 
             <span className="text-[10px] text-[var(--muted)]">
-              {reviews.length} reviews
+              {reviews.length} {reviews.length === 1 ? "review" : "reviews"}
             </span>
           </div>
 

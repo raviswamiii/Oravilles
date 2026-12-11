@@ -15,7 +15,7 @@ export const contactUsPageData = {
     image: {
       src: "/ContactUsPageImages/ContactExperience.jpg",
       alt: "Welcoming luxury hotel entrance and hospitality space",
-      eyebrow: "The Experience",
+      eyebrow: "Experience",
       heading: "A little help goes a long way.",
     },
 

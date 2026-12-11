@@ -88,8 +88,22 @@ const Navbar = () => {
     // Signed-in users get an account block with Sign out instead
     ...(currentUser ? [] : [{ name: "Login", href: "/sign-in" }]),
   ];
+
+  // On desktop the main pages live in the header, so the drawer only shows
+  // the remaining links; number those separately so they read 01, 02, 03...
+  const desktopDrawerLinks = navigationLinks.filter((item) => !item.mainPage);
+
+  const formatNumber = (position: number) =>
+    String(position + 1).padStart(2, "0");
+
+  // A section stays highlighted on its detail pages, e.g. /rooms/2
+  const isActiveLink = (href: string) =>
+    href === "/"
+      ? pathname === "/"
+      : pathname === href || pathname.startsWith(`${href}/`);
+
   return (
-    <div className="sticky top-0 z-40">
+    <div data-site-header className="sticky top-0 z-40">
       {/* Main Navbar */}
       <div className="w-full border-b-[0.5px] border-[var(--primary)]/20 bg-[var(--background)]/85 text-sm backdrop-blur-xl">
         <div className="flex items-center justify-between px-[3vw] py-3 sm:px-[4vw] md:px-[6vw] lg:px-[8vw] xl:px-[10vw]">
@@ -106,15 +120,22 @@ const Navbar = () => {
               <Link
                 key={item.name}
                 href={item.href}
+                aria-current={
+                  pathname === item.href
+                    ? "page"
+                    : isActiveLink(item.href)
+                      ? "true"
+                      : undefined
+                }
                 className={`flex flex-col items-center gap-1 transition-colors duration-300 hover:text-[var(--primary)] ${
-                  pathname === item.href ? "text-[var(--primary)]" : ""
+                  isActiveLink(item.href) ? "text-[var(--primary)]" : ""
                 }`}
               >
                 {item.name}
 
                 <span
                   className={`h-[2px] w-1/2 rounded-md bg-[var(--primary)] transition-all duration-300 ${
-                    pathname === item.href ? "opacity-100" : "opacity-0"
+                    isActiveLink(item.href) ? "opacity-100" : "opacity-0"
                   }`}
                 />
               </Link>
@@ -205,18 +226,30 @@ const Navbar = () => {
                   href={item.href}
                   tabIndex={isMenuOpen ? 0 : -1}
                   onClick={() => setIsMenuOpen(false)}
-                  aria-current={pathname === item.href ? "page" : undefined}
+                  aria-current={
+                    pathname === item.href
+                      ? "page"
+                      : isActiveLink(item.href)
+                        ? "true"
+                        : undefined
+                  }
                   className={`group ${
                     item.mainPage ? "lg:hidden" : ""
                   } flex items-center justify-between border-b border-[var(--primary)]/15 py-6 transition-all duration-300 ${
-                    pathname === item.href
+                    isActiveLink(item.href)
                       ? "text-[var(--primary)]"
                       : "text-[var(--foreground)] hover:text-[var(--primary)]"
                   }`}
                 >
                   <span className="flex items-center gap-5">
                     <span className="text-[10px] tracking-widest text-[var(--primary)]/60">
-                      {String(index + 1).padStart(2, "0")}
+                      {/* Mobile shows every link; desktop hides the main pages */}
+                      <span className="lg:hidden">{formatNumber(index)}</span>
+                      {!item.mainPage && (
+                        <span className="hidden lg:inline">
+                          {formatNumber(desktopDrawerLinks.indexOf(item))}
+                        </span>
+                      )}
                     </span>
 
                     <span className="text-sm font-medium tracking-wide">

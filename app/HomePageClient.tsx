@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Cormorant_Garamond } from "next/font/google";
 import { rooms, roomLocations } from "./data/roomsPageData";
 import Link from "next/link";
@@ -32,6 +32,7 @@ import {
   editorialHotelsData,
 } from "./data/homePageData";
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const SLIDE_COUNT = editorialShowcaseData.slides.length;
 const SLIDE_INTERVAL_MS = 6000;
 import { formatCurrency } from "./components/Currency";
@@ -85,6 +86,7 @@ const HomePage = () => {
 
   const [showDestinations, setShowDestinations] = useState(false);
   const [showOccupancy, setShowOccupancy] = useState(false);
+  const searchPopoverRef = useRef<HTMLDivElement | null>(null);
 
   const [searchError, setSearchError] = useState("");
 
@@ -99,6 +101,7 @@ const HomePage = () => {
 
   const [email, setEmail] = useState("");
   const [isSubscribed, setIsSubscribed] = useState(false);
+  const [newsletterError, setNewsletterError] = useState("");
 
   const errorRef = useRef<HTMLDivElement>(null);
   const bookingRef = useRef<HTMLDivElement>(null);
@@ -114,6 +117,14 @@ const HomePage = () => {
 
     return `${year}-${month}-${day}`;
   };
+
+  // "2026-12-10" -> "10 Dec 2026", matching the rest of the site
+  const formatDisplayDate = (date: string) =>
+    new Date(`${date}T12:00:00`).toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
 
   const getCalendarDays = (month: Date): (number | null)[] => {
     const year = month.getFullYear();
@@ -171,6 +182,34 @@ const HomePage = () => {
       activeHotelTab === "All Locations" || room.location === activeHotelTab
     );
   });
+
+  // Each room needs at least one adult, so rooms can never exceed adults
+  const occupancyFields = [
+    {
+      label: "Adults",
+      description: "Age 18 or above",
+      value: adults,
+      setValue: setAdults,
+      min: Math.max(1, roomCount),
+      max: Infinity,
+    },
+    {
+      label: "Children",
+      description: "Age 0–17",
+      value: children,
+      setValue: setChildren,
+      min: 0,
+      max: Infinity,
+    },
+    {
+      label: "Rooms",
+      description: "At least one adult per room",
+      value: roomCount,
+      setValue: setRoomCount,
+      min: 1,
+      max: adults,
+    },
+  ];
 
   const handleBookingSearch = () => {
     setSearchError("");
@@ -348,6 +387,26 @@ const HomePage = () => {
     setActiveSlide((current) => (current + step + SLIDE_COUNT) % SLIDE_COUNT);
   };
 
+  // On tablet/desktop the search popovers open upwards from the booking bar.
+  // If one would end up under the sticky header, scroll just enough to show it.
+  useLayoutEffect(() => {
+    const popover = searchPopoverRef.current;
+    if (!popover || window.innerWidth < 768) return;
+
+    const headerBottom =
+      document.querySelector("[data-site-header]")?.getBoundingClientRect()
+        .bottom ?? 0;
+    const hiddenBy = headerBottom + 12 - popover.getBoundingClientRect().top;
+
+    if (hiddenBy <= 0) return;
+
+    // Wait a frame: a smooth scroll started during the click gets cancelled
+    const frame = requestAnimationFrame(() => {
+      window.scrollBy({ top: -hiddenBy, behavior: "smooth" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [showDates, showDestinations, showOccupancy]);
+
   // Esc closes whichever search popup is open
   useEscapeKey(showDestinations || showDates || showOccupancy, () => {
     setShowDestinations(false);
@@ -439,7 +498,7 @@ const HomePage = () => {
                 </button>
 
                 {showDestinations && (
-                  <div className="fixed left-1/2 top-15 sm:top-17 z-[100] w-[calc(100%-2rem)] max-w-72 -translate-x-1/2 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 p-3 text-left shadow-xl backdrop-blur-xl md:absolute md:left-1/2 md:bottom-full md:top-auto md:mb-4 md:w-64 md:-translate-x-1/2">
+                  <div ref={searchPopoverRef} className="fixed left-1/2 top-15 sm:top-17 z-[100] w-[calc(100%-2rem)] max-w-72 -translate-x-1/2 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 p-3 text-left shadow-xl backdrop-blur-xl md:absolute md:left-1/2 md:bottom-full md:top-auto md:mb-4 md:w-64 md:-translate-x-1/2">
                     <p className="px-3 pb-2 pt-1 text-[11px] font-semibold tracking-widest text-[var(--foreground)]/55">
                       POPULAR DESTINATIONS
                     </p>
@@ -494,13 +553,13 @@ const HomePage = () => {
 
                   <span className="text-sm xl:text-base font-semibold">
                     {checkIn && checkOut
-                      ? `${checkIn} - ${checkOut}`
+                      ? `${formatDisplayDate(checkIn)} – ${formatDisplayDate(checkOut)}`
                       : "Check-in / Check-out"}
                   </span>
                 </button>
 
                 {showDates && (
-                  <div className="fixed left-1/2 top-15 sm:top-17 z-[100] w-[calc(100%-2rem)] max-w-[600px] -translate-x-1/2 rounded-3xl border border-[var(--border)] bg-[var(--surface)]/95 p-4 text-[var(--foreground)] shadow-2xl backdrop-blur-2xl md:absolute md:left-1/2 md:bottom-full md:top-auto md:mb-3 md:w-[600px] md:-translate-x-1/2 sm:p-5">
+                  <div ref={searchPopoverRef} className="fixed left-1/2 top-15 sm:top-17 z-[100] w-[calc(100%-2rem)] max-w-[600px] -translate-x-1/2 rounded-3xl border border-[var(--border)] bg-[var(--surface)]/95 p-4 text-[var(--foreground)] shadow-2xl backdrop-blur-2xl md:absolute md:left-1/2 md:bottom-full md:top-auto md:mb-3 md:w-[600px] md:-translate-x-1/2 sm:p-5">
                     {/* Header */}
                     <div className="mb-4 flex items-center justify-between">
                       <div>
@@ -526,7 +585,7 @@ const HomePage = () => {
                           Check-in
                         </p>
                         <p className="mt-1 text-sm font-semibold">
-                          {checkIn || "Select date"}
+                          {checkIn ? formatDisplayDate(checkIn) : "Select date"}
                         </p>
                       </div>
 
@@ -535,7 +594,7 @@ const HomePage = () => {
                           Check-out
                         </p>
                         <p className="mt-1 text-sm font-semibold">
-                          {checkOut || "Select date"}
+                          {checkOut ? formatDisplayDate(checkOut) : "Select date"}
                         </p>
                       </div>
                     </div>
@@ -708,7 +767,7 @@ const HomePage = () => {
                 </button>
 
                 {showOccupancy && (
-                  <div className="fixed left-1/2 top-15 sm:top-17 z-[100] w-[calc(100%-2rem)] max-w-72 -translate-x-1/2 rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 p-4 text-[var(--foreground)] shadow-xl backdrop-blur-xl md:absolute md:left-auto md:right-0 md:bottom-full md:top-auto md:mb-4 md:w-72 md:translate-x-0">
+                  <div ref={searchPopoverRef} className="fixed left-1/2 top-15 sm:top-17 z-[100] w-[calc(100%-2rem)] max-w-72 -translate-x-1/2 rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 p-4 text-[var(--foreground)] shadow-xl backdrop-blur-xl md:absolute md:left-auto md:right-0 md:bottom-full md:top-auto md:mb-4 md:w-72 md:translate-x-0">
                     <div className="mb-3">
                       <h3 className="text-lg font-semibold text-[var(--foreground)]">
                         Guests & Rooms
@@ -718,29 +777,7 @@ const HomePage = () => {
                       </p>
                     </div>
 
-                    {[
-                      {
-                        label: "Adults",
-                        description: "Age 18 or above",
-                        value: adults,
-                        setValue: setAdults,
-                        min: 1,
-                      },
-                      {
-                        label: "Children",
-                        description: "Age 0–17",
-                        value: children,
-                        setValue: setChildren,
-                        min: 0,
-                      },
-                      {
-                        label: "Rooms",
-                        description: "Number of rooms",
-                        value: roomCount,
-                        setValue: setRoomCount,
-                        min: 1,
-                      },
-                    ].map((item) => (
+                    {occupancyFields.map((item) => (
                       <div
                         key={item.label}
                         className="flex items-center justify-between border-b border-[var(--border)] py-3 last:border-0"
@@ -770,8 +807,11 @@ const HomePage = () => {
                           </span>
 
                           <button
-                            onClick={() => item.setValue(item.value + 1)}
-                            className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--primary)] text-[var(--on-primary)] transition hover:brightness-90"
+                            onClick={() =>
+                              item.setValue(Math.min(item.max, item.value + 1))
+                            }
+                            disabled={item.value >= item.max}
+                            className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--primary)] text-[var(--on-primary)] transition hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-30"
                           >
                             +
                           </button>
@@ -1037,29 +1077,7 @@ const HomePage = () => {
                         GUESTS & ROOMS
                       </label>
 
-                      {[
-                        {
-                          label: "Adults",
-                          description: "Age 18 or above",
-                          value: adults,
-                          setValue: setAdults,
-                          min: 1,
-                        },
-                        {
-                          label: "Children",
-                          description: "Age 0–17",
-                          value: children,
-                          setValue: setChildren,
-                          min: 0,
-                        },
-                        {
-                          label: "Rooms",
-                          description: "Number of rooms",
-                          value: roomCount,
-                          setValue: setRoomCount,
-                          min: 1,
-                        },
-                      ].map((item) => (
+                      {occupancyFields.map((item) => (
                         <div
                           key={item.label}
                           className="flex items-center justify-between border-b border-[var(--border)] py-3 last:border-0"
@@ -1091,8 +1109,11 @@ const HomePage = () => {
                             </span>
 
                             <button
-                              onClick={() => item.setValue(item.value + 1)}
-                              className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--primary)] text-[var(--on-primary)] transition hover:brightness-90"
+                              onClick={() =>
+                              item.setValue(Math.min(item.max, item.value + 1))
+                            }
+                            disabled={item.value >= item.max}
+                              className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--primary)] text-[var(--on-primary)] transition hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-30"
                             >
                               +
                             </button>
@@ -1757,12 +1778,26 @@ const HomePage = () => {
           <div className="mt-12 sm:mt-16">
             {!isSubscribed ? (
               <form
+                noValidate
                 onSubmit={(e) => {
                   e.preventDefault();
 
-                  if (!email.trim()) return;
+                  const trimmedEmail = email.trim();
+
+                  if (!trimmedEmail) {
+                    setNewsletterError("Please enter your email address.");
+                    return;
+                  }
+
+                  if (!EMAIL_PATTERN.test(trimmedEmail)) {
+                    setNewsletterError(
+                      "Please enter a valid email address, e.g. name@example.com.",
+                    );
+                    return;
+                  }
 
                   // Connect newsletter API here before confirming subscription.
+                  setNewsletterError("");
                   setIsSubscribed(true);
                   setEmail("");
                 }}
@@ -1773,10 +1808,23 @@ const HomePage = () => {
                   type="email"
                   name="email"
                   required
+                  autoComplete="email"
+                  aria-label="Email address"
+                  aria-invalid={Boolean(newsletterError)}
+                  aria-describedby={
+                    newsletterError ? "newsletter-error" : undefined
+                  }
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    setNewsletterError("");
+                  }}
                   placeholder="Enter Email Address"
-                  className="min-w-0 flex-1 border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm text-[var(--foreground)] outline-none transition-all duration-300 placeholder:text-[var(--foreground)]/40 focus:border-[var(--primary)] sm:h-[58px]"
+                  className={`min-w-0 flex-1 border bg-[var(--surface)] px-4 py-2 text-sm text-[var(--foreground)] outline-none transition-all duration-300 placeholder:text-[var(--foreground)]/40 sm:h-[58px] ${
+                    newsletterError
+                      ? "border-red-500 focus:border-red-500"
+                      : "border-[var(--border)] focus:border-[var(--primary)]"
+                  }`}
                 />
 
                 {/* Subscribe Button */}
@@ -1791,7 +1839,19 @@ const HomePage = () => {
                   />
                 </button>
               </form>
-            ) : (
+            ) : null}
+
+            {!isSubscribed && newsletterError && (
+              <p
+                id="newsletter-error"
+                role="alert"
+                className="mt-2 text-xs text-red-500"
+              >
+                {newsletterError}
+              </p>
+            )}
+
+            {isSubscribed && (
               /* Success Message */
               <div
                 role="status"

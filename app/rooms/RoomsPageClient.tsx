@@ -134,9 +134,11 @@ const RoomsPage = () => {
 
   // A minimum above the maximum can never match, so flag it instead of filtering
   const priceRangeError =
-    minPrice !== "" && maxPrice !== "" && minPrice > maxPrice
-      ? "Minimum price can't be higher than maximum price."
-      : "";
+    (minPrice !== "" && minPrice < 0) || (maxPrice !== "" && maxPrice < 0)
+      ? "Prices can't be negative."
+      : minPrice !== "" && maxPrice !== "" && minPrice > maxPrice
+        ? "Minimum price can't be higher than maximum price."
+        : "";
 
   const priceBoxStateClass = priceRangeError
     ? "border-red-500 focus-within:border-red-500"
@@ -576,7 +578,7 @@ const RoomsPage = () => {
                             <input
                               id="max-room-price"
                               type="number"
-                              min={undefined}
+                              min={0}
                               max={undefined}
                               step={100}
                               value={maxPrice}

@@ -130,7 +130,7 @@ export const termsSections = [
 // Legal document and business contact information.
 // Replace the placeholder values with the hotel's actual details.
 export const termsDocumentInfo = {
-  effectiveDate: "[Insert effective date]", // Date these terms become effective.
+  effectiveDate: "25 November 2026", // Date these terms become effective (matches the Privacy Policy).
   version: "1.0", // Current version of the legal document.
   businessName: "[Legal Business Name]", // Official registered business name.
   email: "[Business Email Address]", // Business contact email for legal queries.

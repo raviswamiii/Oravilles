@@ -39,7 +39,7 @@ const Footer = () => {
         <div className="pointer-events-none absolute right-0 bottom-0 z-0 h-[300px] w-[225px] sm:h-[370px] sm:w-[278px] lg:h-[400px] lg:w-[300px]">
           <Image
             src={DecorativeLeaf}
-            alt="Decorative olive green leaves"
+            alt=""
             fill
             priority
             sizes="(max-width: 640px) 225px, (max-width: 1024px) 278px, 300px"
@@ -112,7 +112,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Facebook"
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-[#c9c0af]/50 text-[#eee8dc] transition-all duration-300 hover:border-[#d7bd91] hover:bg-[#d7bd91] hover:text-[#191a16]"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-[#c9c0af]/50 bg-[#191a16] text-[#eee8dc] transition-all duration-300 hover:border-[#d7bd91] hover:bg-[#d7bd91] hover:text-[#191a16]"
                 >
                   <FaFacebookF className="h-4 w-4" />
                 </a>
@@ -123,7 +123,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Instagram"
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-[#c9c0af]/50 text-[#eee8dc] transition-all duration-300 hover:border-[#d7bd91] hover:bg-[#d7bd91] hover:text-[#191a16]"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-[#c9c0af]/50 bg-[#191a16] text-[#eee8dc] transition-all duration-300 hover:border-[#d7bd91] hover:bg-[#d7bd91] hover:text-[#191a16]"
                 >
                   <FaInstagram className="h-4 w-4" />
                 </a>
@@ -134,7 +134,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="X"
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-[#c9c0af]/50 text-[#eee8dc] transition-all duration-300 hover:border-[#d7bd91] hover:bg-[#d7bd91] hover:text-[#191a16]"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-[#c9c0af]/50 bg-[#191a16] text-[#eee8dc] transition-all duration-300 hover:border-[#d7bd91] hover:bg-[#d7bd91] hover:text-[#191a16]"
                 >
                   <SiX className="h-3.5 w-3.5" />
                 </a>
@@ -155,7 +155,7 @@ const Footer = () => {
           <div className="text-[9px] text-[#aaa69c] sm:text-[10px]">
             <Link
               href="/privacy-policy"
-              className="transition-colors hover:text-[#d7bd91]"
+              className="rounded-full bg-[#191a16]/90 px-3 py-1 transition-colors hover:text-[#d7bd91]"
             >
               Privacy Policy
             </Link>
