@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 
 // ------------------------------------------------------------
 // Browser-only accounts.
@@ -220,17 +219,28 @@ export const getSignInHref = (next: string, mode: "signin" | "signup" = "signin"
 const getCurrentPath = () =>
   `${window.location.pathname}${window.location.search}`;
 
-// Returns a check for actions that need an account (cart, wishlist, reviews).
-// Signed out, it explains why and sends the visitor to sign in, then back
-// to `returnTo` (default: this page).
-export const useSignInGate = () => {
-  const router = useRouter();
+// Asks the site-wide SignInPrompt popup to open
+export const SIGN_IN_PROMPT_EVENT = "signInPrompt";
 
+export type SignInPromptDetail = {
+  message: string;
+  // Page to come back to after signing in
+  returnTo: string;
+};
+
+// Returns a check for actions that need an account (cart, wishlist, reviews).
+// Signed out, it shows a small popup explaining why, with links to sign in
+// or create an account (then back to `returnTo`, default: this page).
+// The visitor stays where they are unless they choose a link.
+export const useSignInGate = () => {
   return (message: string, returnTo?: string) => {
     if (getCurrentUser()) return true;
 
-    setSignInReason(message);
-    router.push(getSignInHref(returnTo ?? getCurrentPath()));
+    window.dispatchEvent(
+      new CustomEvent<SignInPromptDetail>(SIGN_IN_PROMPT_EVENT, {
+        detail: { message, returnTo: returnTo ?? getCurrentPath() },
+      }),
+    );
     return false;
   };
 };
