@@ -31,11 +31,52 @@ type ContactFormData = {
   message: string;
 };
 
+type ContactFormErrors = Partial<Record<"name" | "email" | "message", string>>;
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const MIN_MESSAGE_LENGTH = 10;
+
+const validateContactForm = (data: ContactFormData): ContactFormErrors => {
+  const errors: ContactFormErrors = {};
+  const name = data.name.trim();
+  const email = data.email.trim();
+  const message = data.message.trim();
+
+  if (!name) {
+    errors.name = "Please enter your name.";
+  } else if (name.length < 2) {
+    errors.name = "Name must be at least 2 characters.";
+  }
+
+  if (!email) {
+    errors.email = "Please enter your email address.";
+  } else if (!EMAIL_PATTERN.test(email)) {
+    errors.email = "Please enter a valid email address, e.g. name@example.com.";
+  }
+
+  if (!message) {
+    errors.message = "Please enter your message.";
+  } else if (message.length < MIN_MESSAGE_LENGTH) {
+    errors.message = `Message must be at least ${MIN_MESSAGE_LENGTH} characters.`;
+  }
+
+  return errors;
+};
+
+const inputBaseClass =
+  "w-full rounded-xl border bg-[var(--background)]/50 px-4 text-sm text-[var(--foreground)] outline-none transition-all placeholder:text-[var(--foreground)]/35 focus:bg-[var(--surface)]";
+
+const getInputStateClass = (hasError: boolean) =>
+  hasError
+    ? "border-red-500 focus:border-red-500"
+    : "border-[var(--border)] hover:border-[var(--foreground)]/25 focus:border-[var(--primary)]";
+
 const ContactPage = () => {
   const [isSubjectOpen, setIsSubjectOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState("");
   const [submitStatus, setSubmitStatus] = useState("");
+  const [formErrors, setFormErrors] = useState<ContactFormErrors>({});
 
   const [formData, setFormData] = useState<ContactFormData>({
     name: "",
@@ -49,9 +90,22 @@ const ContactPage = () => {
 
     if (isSubmitting) return;
 
-    setIsSubmitting(true);
     setSubmitMessage("");
     setSubmitStatus("");
+
+    const errors = validateContactForm(formData);
+    setFormErrors(errors);
+
+    const firstInvalidField = (["name", "email", "message"] as const).find(
+      (field) => errors[field],
+    );
+
+    if (firstInvalidField) {
+      document.getElementById(firstInvalidField)?.focus();
+      return;
+    }
+
+    setIsSubmitting(true);
 
     try {
       // Simulate a short submission process
@@ -59,7 +113,10 @@ const ContactPage = () => {
 
       // Store the enquiry locally in the browser
       const enquiry = {
-        ...formData,
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        subject: formData.subject,
+        message: formData.message.trim(),
         submittedAt: new Date().toISOString(),
       };
 
@@ -104,11 +161,16 @@ const ContactPage = () => {
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
     >,
   ) => {
+    const { name, value } = e.target;
+
     setSubmitMessage("");
     setSubmitStatus("");
+    setFormErrors((prev) =>
+      name in prev ? { ...prev, [name]: undefined } : prev,
+    );
     setFormData((prev) => ({
       ...prev,
-      [e.target.name]: e.target.value,
+      [name]: value,
     }));
   };
 
@@ -259,7 +321,11 @@ const ContactPage = () => {
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="flex flex-1 flex-col">
+            <form
+              onSubmit={handleSubmit}
+              noValidate
+              className="flex flex-1 flex-col"
+            >
               <div className="grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2">
                 {/* Name */}
                 <div>
@@ -274,11 +340,19 @@ const ContactPage = () => {
                     name="name"
                     type="text"
                     required
+                    autoComplete="name"
                     value={formData.name}
                     onChange={handleChange}
                     placeholder="Enter your name"
-                    className="h-14 w-full rounded-xl border border-[var(--border)] bg-[var(--background)]/50 px-4 text-sm text-[var(--foreground)] outline-none transition-all placeholder:text-[var(--foreground)]/35 hover:border-[var(--foreground)]/25 focus:border-[var(--primary)] focus:bg-[var(--surface)]"
+                    aria-invalid={Boolean(formErrors.name)}
+                    aria-describedby={formErrors.name ? "name-error" : undefined}
+                    className={`h-14 ${inputBaseClass} ${getInputStateClass(Boolean(formErrors.name))}`}
                   />
+                  {formErrors.name && (
+                    <p id="name-error" className="mt-2 text-xs text-red-500">
+                      {formErrors.name}
+                    </p>
+                  )}
                 </div>
 
                 {/* Email */}
@@ -295,11 +369,21 @@ const ContactPage = () => {
                     name="email"
                     type="email"
                     required
+                    autoComplete="email"
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="Enter your email"
-                    className="h-14 w-full rounded-xl border border-[var(--border)] bg-[var(--background)]/50 px-4 text-sm text-[var(--foreground)] outline-none transition-all placeholder:text-[var(--foreground)]/35 hover:border-[var(--foreground)]/25 focus:border-[var(--primary)] focus:bg-[var(--surface)]"
+                    aria-invalid={Boolean(formErrors.email)}
+                    aria-describedby={
+                      formErrors.email ? "email-error" : undefined
+                    }
+                    className={`h-14 ${inputBaseClass} ${getInputStateClass(Boolean(formErrors.email))}`}
                   />
+                  {formErrors.email && (
+                    <p id="email-error" className="mt-2 text-xs text-red-500">
+                      {formErrors.email}
+                    </p>
+                  )}
                 </div>
 
                 {/* SUBJECT / CUSTOM DROPDOWN */}
@@ -438,8 +522,17 @@ const ContactPage = () => {
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Tell us what you have in mind..."
-                    className="w-full resize-none rounded-xl border border-[var(--border)] bg-[var(--background)]/50 px-4 py-4 text-sm leading-7 text-[var(--foreground)] outline-none transition-all placeholder:text-[var(--foreground)]/35 hover:border-[var(--foreground)]/25 focus:border-[var(--primary)] focus:bg-[var(--surface)]"
+                    aria-invalid={Boolean(formErrors.message)}
+                    aria-describedby={
+                      formErrors.message ? "message-error" : undefined
+                    }
+                    className={`resize-none py-4 leading-7 ${inputBaseClass} ${getInputStateClass(Boolean(formErrors.message))}`}
                   />
+                  {formErrors.message && (
+                    <p id="message-error" className="mt-2 text-xs text-red-500">
+                      {formErrors.message}
+                    </p>
+                  )}
                 </div>
               </div>
 
