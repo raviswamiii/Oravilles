@@ -3,7 +3,6 @@ export const bookingGuidePageData = {
     image: "/BookingGuidePageImages/BookingGuideHero.jpg",
     imageAlt: "Beautiful secluded holiday cabin surrounded by nature",
     eyebrow: "Everything you need to know",
-    badge: "A simpler way to stay",
     tagline: "Discover · Plan · Experience",
     ctaText: "Explore the guide",
     title: "The art of",

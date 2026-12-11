@@ -26,8 +26,8 @@ export default function OurStory() {
         </div>
 
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
-          {/* Left Text */}
-          <div className="relative z-10 lg:col-span-3">
+          {/* Left Text (shows below the main image until lg) */}
+          <div className="relative z-10 order-2 lg:order-none lg:col-span-3">
             <h3
               className={`${cormorant.className} text-3xl leading-[1.08] sm:text-4xl`}
             >
@@ -42,7 +42,7 @@ export default function OurStory() {
           </div>
 
           {/* Main Image */}
-          <div className="relative lg:col-span-6">
+          <div className="relative order-1 lg:order-none lg:col-span-6">
             <div className="group relative h-[390px] overflow-hidden sm:h-[430px] lg:h-[620px] rounded-[24px]">
               <Image
                 src={mainImage.src}
@@ -62,7 +62,7 @@ export default function OurStory() {
           </div>
 
           {/* Right Image + Text */}
-          <div className="flex flex-col gap-7 lg:col-span-3 lg:pl-3">
+          <div className="order-3 flex flex-col gap-7 lg:order-none lg:col-span-3 lg:pl-3">
             <div className="relative h-[220px] overflow-hidden sm:h-[280px] lg:h-[250px] rounded-[24px]">
               <Image
                 src={approach.image.src}

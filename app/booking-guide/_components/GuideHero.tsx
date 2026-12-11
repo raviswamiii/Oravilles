@@ -27,11 +27,7 @@ export default function GuideHero() {
           <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-black/10" />
 
           <div className="relative flex h-full flex-col justify-between p-5 text-white sm:p-10 lg:p-16">
-            <div className="flex items-center justify-between gap-3">
-              <span className="border border-white/40 px-3 py-2 text-[9px] uppercase tracking-[0.18em] sm:px-4 sm:text-[9px] sm:tracking-[0.22em]">
-                {hero.badge}
-              </span>
-
+            <div className="flex items-center justify-end">
               <span className="hidden text-[9px] uppercase tracking-[0.2em] text-white/65 sm:block">
                 {hero.tagline}
               </span>
