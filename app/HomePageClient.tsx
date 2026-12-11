@@ -32,7 +32,7 @@ import {
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const SLIDE_COUNT = editorialShowcaseData.slides.length;
-const SLIDE_INTERVAL_MS = 6000;
+const SLIDE_INTERVAL_MS = 3000;
 import { formatCurrency } from "./components/Currency";
 
 const cormorant = Cormorant_Garamond({
