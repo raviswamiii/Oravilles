@@ -1,10 +1,24 @@
 import { cormorant } from "@/app/lib/fonts";
-import { privacyPrinciples } from "@/app/data/privacyPolicyData";
+import {
+  privacyPrinciples,
+  privacyPrinciplesHeading,
+} from "@/app/data/privacyPolicyData";
 
-/** Full-bleed band with the three privacy principles. Static. */
+/**
+ * Full-bleed band with the three privacy principles. Static.
+ * The visually hidden h2 keeps the heading outline in order
+ * (h1 › h2 › h3) for screen-reader users.
+ */
 export default function PrivacyPrinciples() {
   return (
-    <section className="relative left-1/2 flex w-screen -translate-x-1/2 bg-[var(--surface)] px-[3vw] sm:px-[4vw] md:px-[6vw] lg:px-[8vw] xl:px-[10vw] py-10 lg:py-20 xl:py-24 2xl:py-28">
+    <section
+      aria-labelledby="privacy-principles-heading"
+      className="relative left-1/2 flex w-screen -translate-x-1/2 bg-[var(--surface)] px-[3vw] sm:px-[4vw] md:px-[6vw] lg:px-[8vw] xl:px-[10vw] py-10 lg:py-20 xl:py-24 2xl:py-28"
+    >
+      <h2 id="privacy-principles-heading" className="sr-only">
+        {privacyPrinciplesHeading}
+      </h2>
+
       <div className="mx-auto grid w-full max-w-[1350px] gap-9 sm:grid-cols-2 sm:gap-10 lg:grid-cols-3 lg:gap-[6vw]">
         {privacyPrinciples.map(({ icon: Icon, title, text }) => (
           <div key={title} className="flex flex-col items-center">

@@ -43,7 +43,7 @@ function FooterLinkColumn({
 }) {
   return (
     <div className="flex flex-col items-start">
-      <h3 className={columnHeadingClass}>{heading}</h3>
+      <h2 className={columnHeadingClass}>{heading}</h2>
 
       <ul className="flex flex-col gap-3">
         {links.map((link) => (
@@ -101,9 +101,9 @@ export default function Footer() {
 
             {/* Social Links */}
             <div className="relative z-20 flex flex-col items-start">
-              <h3 className={columnHeadingClass}>
+              <h2 className={columnHeadingClass}>
                 {footerContent.socialHeading}
-              </h3>
+              </h2>
 
               <div className="flex items-center gap-2">
                 {footerSocialLinks.map((link) => {

@@ -9,9 +9,7 @@ export const THEMES = [
   { id: "dark", name: "Midnight Dark", color: "#d19b65" },
 ] as const;
 
-export type ThemeId = (typeof THEMES)[number]["id"];
-
-export const DEFAULT_THEME: ThemeId = "earth";
+export const DEFAULT_THEME = "earth";
 
 // localStorage key that remembers the visitor's choice
 export const THEME_STORAGE_KEY = "website-theme";

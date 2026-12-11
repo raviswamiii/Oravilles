@@ -20,6 +20,9 @@ export const privacyHero = {
 };
 
 // PRIVACY PRINCIPLES
+// Section title for screen readers only (the band shows just the three cards)
+export const privacyPrinciplesHeading = "Our privacy principles";
+
 export const privacyPrinciples = [
   {
     icon: Eye,
