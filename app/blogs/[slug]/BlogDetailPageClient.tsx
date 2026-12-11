@@ -72,12 +72,8 @@ export default function BlogDetailPageClient({
             <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
 
             <div className="absolute bottom-7 left-7 sm:bottom-12 sm:left-12">
-              <p className="text-[9px] uppercase tracking-[0.3em] text-white/75">
-                A story by {post.author}
-              </p>
-
               <p
-                className={`${cormorant.className} mt-3 text-4xl italic text-white sm:text-6xl`}
+                className={`${cormorant.className} text-4xl italic text-white sm:text-6xl`}
               >
                 {detailedBlogPageData.heroTagline}
               </p>
@@ -312,10 +308,6 @@ export default function BlogDetailPageClient({
         <div className="mx-auto max-w-[1450px]">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-9">
-              <p className="mb-8 text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--primary)]">
-                {detailedBlogPageData.closingSection.eyebrow}
-              </p>
-
               <h2
                 className={`${cormorant.className} text-[15vw] font-medium leading-[0.85] tracking-[-0.055em] sm:text-[11vw] lg:text-[90px]`}
               >

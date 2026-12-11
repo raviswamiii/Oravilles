@@ -375,10 +375,6 @@ const CartPage = () => {
             />
           </div>
 
-          <p className="mb-4 text-[9px] uppercase tracking-[0.25em] text-[var(--primary)]">
-            Booking request submitted
-          </p>
-
           <h1
             className={`${cormorant.className} text-5xl leading-tight sm:text-6xl`}
           >
@@ -418,10 +414,6 @@ const CartPage = () => {
     <main className="min-h-screen">
       {/* PAGE INTRO */}
       <section className="pt-12 pb-10 lg:pt-16 lg:pb-14">
-        <p className="mb-4 text-[9px] uppercase tracking-[0.25em] text-[var(--primary)]">
-          Your selected stays
-        </p>
-
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
             <h1
@@ -453,10 +445,6 @@ const CartPage = () => {
               className="text-[var(--primary)]"
             />
           </div>
-
-          <p className="mb-3 text-[9px] uppercase tracking-[0.25em] text-[var(--primary)]">
-            Nothing selected yet
-          </p>
 
           <h2 className={`${cormorant.className} text-4xl sm:text-5xl`}>
             Your next escape awaits.
@@ -516,10 +504,6 @@ const CartPage = () => {
                     <div>
                       <div className="flex items-start justify-between gap-4">
                         <div className="min-w-0">
-                          <p className="mb-2 text-[9px] uppercase tracking-[0.18em] text-[var(--primary)]">
-                            Selected accommodation
-                          </p>
-
                           <Link
                             href={getEditStayHref(item)}
                             className={`${cormorant.className} block text-3xl leading-tight transition-colors hover:text-[var(--primary)] sm:text-4xl`}
@@ -667,10 +651,6 @@ const CartPage = () => {
           {/* ORDER SUMMARY */}
           <aside className="lg:sticky lg:top-10 lg:self-start">
             <div className="rounded-[26px] border border-[var(--border)] bg-[var(--surface)] p-7 sm:p-8">
-              <p className="mb-3 text-[9px] uppercase tracking-[0.2em] text-[var(--primary)]">
-                Your selection
-              </p>
-
               <h2 className={`${cormorant.className} text-4xl`}>
                 Cart summary
               </h2>

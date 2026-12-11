@@ -121,10 +121,6 @@ const WishlistPage = () => {
               />
             </div>
 
-            <p className="mb-3 text-[9px] font-medium uppercase tracking-[0.25em] text-[var(--primary)]">
-              NOTHING SAVED JUST YET
-            </p>
-
             <h3
               className={`${cormorant.className} text-4xl font-medium sm:text-5xl`}
             >
@@ -276,11 +272,7 @@ const WishlistPage = () => {
         {savedRooms.length > 0 && (
           <div className="mt-20 flex flex-col items-center justify-between gap-6 border-t border-[var(--border)] pt-10 sm:flex-row">
             <div>
-              <p className="text-[9px] font-medium uppercase tracking-[0.2em] text-[var(--primary)]">
-                STILL EXPLORING?
-              </p>
-
-              <p className={`${cormorant.className} mt-2 text-3xl font-medium`}>
+              <p className={`${cormorant.className} text-3xl font-medium`}>
                 {wishlistPageContent.bottomCta.heading}
               </p>
             </div>

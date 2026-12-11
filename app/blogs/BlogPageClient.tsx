@@ -86,12 +86,6 @@ const Page = () => {
             {/* Content */}
             <div className="flex flex-col justify-between bg-[var(--surface)] p-6 sm:p-10 lg:col-span-5 lg:p-12">
               <div>
-                <div className="flex items-center gap-3 text-[9px] font-medium uppercase tracking-[0.2em] text-[var(--primary)]">
-                  <span>{featuredPost.category}</span>
-                  <span className="h-1 w-1 rounded-full bg-[var(--primary)]" />
-                  <span>Editor's Pick</span>
-                </div>
-
                 <h2 className={`${sectionHeadingClass}`}>
                   {featuredPost.title}
                 </h2>

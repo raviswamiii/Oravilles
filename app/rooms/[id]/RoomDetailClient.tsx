@@ -553,10 +553,6 @@ const RoomDetailContent = () => {
   if (!room) {
     return (
       <main className="flex min-h-[70vh] flex-col items-center justify-center px-5 text-center">
-        <p className="mb-3 text-[10px] uppercase tracking-[0.25em] text-[var(--primary)]">
-          Room not found
-        </p>
-
         <h1 className={`${cormorant.className} text-5xl`}>
           This room is unavailable.
         </h1>
@@ -683,10 +679,6 @@ const RoomDetailContent = () => {
               <span className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10" />
 
               <span className="absolute bottom-10 left-10 block text-white">
-                <span className="mb-3 block text-[9px] uppercase tracking-[0.25em] text-white/75">
-                  {detailedRoomPageContent.roomExperience.galleryEyebrow}
-                </span>
-
                 <span
                   className={`${cormorant.className} block max-w-[450px] text-6xl leading-[1.05]`}
                 >
@@ -759,10 +751,6 @@ const RoomDetailContent = () => {
           {/* HEADER */}
           <div className="flex shrink-0 items-center justify-between border-b border-white/15 px-5 py-4 sm:px-10">
             <div>
-              <p className="text-[9px] uppercase tracking-[0.2em] text-white/50">
-                Room collection
-              </p>
-
               <p className={`${cormorant.className} text-2xl`}>{room.name}</p>
             </div>
 
@@ -853,10 +841,6 @@ const RoomDetailContent = () => {
         <div>
           {/* SECTION INTRO */}
           <div className="mb-10">
-            <p className="mb-4 text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--primary)]">
-              {detailedRoomPageContent.roomExperience.eyebrow}
-            </p>
-
             <h2 className={`${sectionHeadingClass}`}>
               {detailedRoomPageContent.roomExperience.heading}
               <span className="italic text-[var(--primary)]">
@@ -977,10 +961,6 @@ const RoomDetailContent = () => {
             {/* BOOKING HEADER */}
             <div className="border-b border-[var(--border)] p-7 sm:p-8">
               <div className="mb-5 flex items-center justify-between">
-                <p className="text-[9px] uppercase tracking-[0.22em] text-[var(--muted)]">
-                  Your private escape
-                </p>
-
                 <span className="flex items-center gap-1.5 rounded-full border border-[var(--border)] px-3 py-1.5 text-[9px] uppercase tracking-wider">
                   <span className="h-1.5 w-1.5 rounded-full bg-[var(--primary)]" />
                   Reservation
@@ -1562,10 +1542,6 @@ const RoomDetailContent = () => {
         <div className="mx-auto max-w-[1500px]">
           <div className="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div>
-              <p className="mb-4 text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--primary)]">
-                {detailedRoomPageContent.exploreRooms.eyebrow}
-              </p>
-
               <h2 className={`${sectionHeadingClass}`}>
                 {detailedRoomPageContent.exploreRooms.heading}
                 <span className="italic">
@@ -1721,10 +1697,6 @@ const RoomDetailContent = () => {
           {/* SECTION HEADER */}
           <div className="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div>
-              <p className="mb-4 text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--primary)]">
-                Guest experiences
-              </p>
-
               <h2
                 className={`${cormorant.className} text-4xl font-medium leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl`}
               >
@@ -1848,10 +1820,6 @@ const RoomDetailContent = () => {
           {showReviewForm && (
             <div className="mb-14 border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-10">
               <div className="mb-8">
-                <p className="mb-3 text-[9px] uppercase tracking-[0.2em] text-[var(--primary)]">
-                  Share your experience
-                </p>
-
                 <h3 className={`${cormorant.className} text-4xl`}>
                   How was your stay?
                 </h3>

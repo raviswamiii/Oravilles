@@ -63,16 +63,8 @@ const TermsAndConditionsPageClient = () => {
             {/* Right document card */}
             <div className="relative mx-auto w-full max-w-[440px] lg:ml-auto">
               <div className="relative overflow-hidden border border-[var(--border)] bg-[var(--surface)] p-7 text-[var(--foreground)] shadow-[0_20px_60px_rgba(0,0,0,0.06)] sm:p-10">
-                {/* Card header */}
-                <div className="flex items-center justify-between border-b border-[var(--border)] pb-5">
-                  <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[var(--primary)]">
-                    Legal document
-                  </span>
-                  <FileText size={17} className="text-[var(--primary)]" />
-                </div>
-
                 {/* Document title */}
-                <div className="relative z-10 mt-9">
+                <div className="relative z-10">
                   <h2 className={`${sectionHeadingClass}`}>
                     Terms &
                     <br />
@@ -129,12 +121,8 @@ const TermsAndConditionsPageClient = () => {
         <div className="mx-auto max-w-[1250px]">
           <div className="mb-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div>
-              <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--primary)]">
-                The complete document
-              </span>
-
               <h2
-                className={`${cormorant.className} mt-3 text-4xl tracking-[-0.025em] sm:text-5xl`}
+                className={`${cormorant.className} text-4xl tracking-[-0.025em] sm:text-5xl`}
               >
                 Terms & Conditions
               </h2>
@@ -245,9 +233,6 @@ const TermsAndConditionsPageClient = () => {
                 <div className="flex items-center gap-3 text-[var(--primary)]">
                   <Headphones size={19} />
 
-                  <span className="text-[9px] font-semibold uppercase tracking-[0.22em]">
-                    We're here to help
-                  </span>
                 </div>
 
                 <h3
@@ -312,10 +297,6 @@ const TermsAndConditionsPageClient = () => {
         <div className="mx-auto max-w-[1250px]">
           <div className="flex flex-col justify-between gap-5 border-b border-[var(--border)] pb-7 sm:flex-row sm:items-end">
             <div>
-              <span className="text-[9px] font-semibold uppercase tracking-[0.22em] text-[var(--primary)]">
-                Explore further
-              </span>
-
               <h2 className={`${sectionHeadingClass}`}>
                 Other important details.
               </h2>
@@ -332,11 +313,7 @@ const TermsAndConditionsPageClient = () => {
               className="group flex min-h-[150px] items-center justify-between border border-[var(--border)] p-7 transition-colors hover:border-[var(--primary)] hover:bg-[var(--surface)]"
             >
               <div>
-                <span className="text-[9px] uppercase tracking-[0.18em] text-[var(--primary)]">
-                  Your data & privacy
-                </span>
-
-                <h3 className={`${cormorant.className} mt-2 text-3xl`}>
+                <h3 className={`${cormorant.className} text-3xl`}>
                   Privacy Policy
                 </h3>
 
@@ -357,11 +334,7 @@ const TermsAndConditionsPageClient = () => {
               className="group flex min-h-[150px] items-center justify-between border border-[var(--border)] p-7 transition-colors hover:border-[var(--primary)] hover:bg-[var(--surface)]"
             >
               <div>
-                <span className="text-[9px] uppercase tracking-[0.18em] text-[var(--primary)]">
-                  Platform guidelines
-                </span>
-
-                <h3 className={`${cormorant.className} mt-2 text-3xl`}>
+                <h3 className={`${cormorant.className} text-3xl`}>
                   Booking Guide
                 </h3>
 

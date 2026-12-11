@@ -100,10 +100,6 @@ const FAQsPage = () => {
           {/* Section Header */}
           <div className="mb-9 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="mb-3 text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--primary)]">
-                {faqsPageContent.faqSection.eyebrow}
-              </p>
-
               <h2
                 className={`${sectionHeadingClass} text-4xl sm:text-5xl lg:text-6xl`}
               >
@@ -182,10 +178,6 @@ const FAQsPage = () => {
                   <div className="mb-7 flex h-12 w-12 items-center justify-center rounded-full border border-[var(--primary)]/25 bg-[var(--primary)]/10 text-[var(--primary)]">
                     <MessageCircle size={21} strokeWidth={1.5} />
                   </div>
-
-                  <p className="mb-3 text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--primary)]">
-                    {faqsPageContent.contactCard.eyebrow}
-                  </p>
 
                   <h3
                     className={`${cormorant.className} text-4xl font-medium leading-[1.05] sm:text-5xl`}
@@ -407,10 +399,6 @@ const FAQsPage = () => {
 
           <div className="relative z-10 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <p className="mb-5 text-[10px] font-medium uppercase tracking-[0.3em] text-white/65">
-                {faqsPageContent.bottomCTA.eyebrow}
-              </p>
-
               <h2
                 className={`${cormorant.className} text-5xl font-medium leading-[0.95] sm:text-6xl lg:text-7xl`}
               >

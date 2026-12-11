@@ -138,12 +138,8 @@ const PrivacyPolicyPageClient = () => {
               >
                 <div className="flex items-start justify-between gap-5">
                   <div className="min-w-0">
-                    <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[var(--primary)]">
-                      Section {String(index + 1).padStart(2, "0")}
-                    </span>
-
                     <h3
-                      className={`${cormorant.className} mt-3 text-3xl font-medium leading-[1.05] sm:text-4xl`}
+                      className={`${cormorant.className} text-3xl font-medium leading-[1.05] sm:text-4xl`}
                     >
                       {section.title}
                     </h3>
@@ -230,12 +226,8 @@ const PrivacyPolicyPageClient = () => {
               className="group flex items-center justify-between gap-5 border-b border-[var(--border)] py-7 transition-colors hover:text-[var(--primary)] md:border-b-0 md:border-r md:py-8 md:pr-10"
             >
               <div className="min-w-0">
-                <span className="text-[9px] uppercase tracking-[0.18em] text-[var(--primary)]">
-                  01 / Platform
-                </span>
-
                 <h3
-                  className={`${cormorant.className} mt-2 text-2xl sm:text-3xl`}
+                  className={`${cormorant.className} text-2xl sm:text-3xl`}
                 >
                   Terms & Conditions
                 </h3>
@@ -256,12 +248,8 @@ const PrivacyPolicyPageClient = () => {
               className="group flex items-center justify-between gap-5 py-7 transition-colors hover:text-[var(--primary)] md:py-8 md:pl-10"
             >
               <div className="min-w-0">
-                <span className="text-[9px] uppercase tracking-[0.18em] text-[var(--primary)]">
-                  02 / Reservations
-                </span>
-
                 <h3
-                  className={`${cormorant.className} mt-2 text-2xl sm:text-3xl`}
+                  className={`${cormorant.className} text-2xl sm:text-3xl`}
                 >
                   Booking Guide
                 </h3>

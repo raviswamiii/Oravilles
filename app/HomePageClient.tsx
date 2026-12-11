@@ -576,11 +576,8 @@ const HomePage = () => {
                     {/* Header */}
                     <div className="mb-3 flex items-center justify-between">
                       <div>
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--primary)]">
-                          Plan your escape
-                        </p>
                         <h3
-                          className={`${cormorant.className} mt-0.5 text-xl font-semibold`}
+                          className={`${cormorant.className} text-xl font-semibold`}
                         >
                           Choose Your Stay
                         </h3>
@@ -1340,11 +1337,8 @@ const HomePage = () => {
             {/* Editorial Side Panel */}
             <div className="flex w-full flex-col justify-between rounded-3xl lg:rounded-4xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-8 xl:col-span-4 lg:rounded-[36px] lg:p-9">
               <div>
-                <span className="text-[10px] font-medium uppercase tracking-[0.25em] text-[var(--primary)]">
-                  The {BRAND_NAME} Collection
-                </span>
                 <h3
-                  className={`${cormorant.className} mt-2 lg:mt-5 text-4xl font-medium leading-none lg:leading-tight sm:text-5xl`}
+                  className={`${cormorant.className} text-4xl font-medium leading-none lg:leading-tight sm:text-5xl`}
                 >
                   A little more{" "}
                   <br className="hidden lg:block" />
@@ -1598,10 +1592,6 @@ const HomePage = () => {
       <section className="editorial-showcase relative left-1/2 flex w-screen -translate-x-1/2 flex-col items-center overflow-hidden px-5 pt-8 lg:pt-10 text-[var(--foreground)]">
         {/* Brand Title - Always Visible */}
         <div className="relative z-20 mx-auto mb-8 w-full max-w-[1400px] px-5 text-center sm:mb-10 lg:mb-8">
-          <p className="mb-5 text-[10px] font-medium tracking-[0.3em] text-[var(--primary)]">
-            {editorialShowcaseData.eyebrow}
-          </p>
-
           <h2
             className={`${cormorant.className} whitespace-nowrap text-[13vw] font-medium leading-[0.9] tracking-tight sm:text-[11vw] lg:text-[100px] xl:text-[115px]`}
           >

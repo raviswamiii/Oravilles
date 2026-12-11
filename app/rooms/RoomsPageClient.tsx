@@ -18,7 +18,6 @@ import {
   BedDouble,
   Heart,
   MapPin,
-  Sparkles,
   Star,
   Users,
   ChevronDown,
@@ -316,10 +315,6 @@ const RoomsPage = () => {
 
           <div className="absolute bottom-0 left-0 right-0 flex flex-col gap-5 p-6 text-white sm:flex-row sm:items-end sm:justify-between sm:p-10 lg:p-14">
             <div>
-              <p className="mb-3 text-[10px] font-medium uppercase tracking-[0.3em] text-white/70">
-                {roomsHero.eyebrow}
-              </p>
-
               <h2
                 className={`${cormorant.className} text-5xl font-medium leading-none sm:text-6xl lg:text-7xl`}
               >
@@ -1252,11 +1247,6 @@ const RoomsPage = () => {
           {/* Section Heading */}
           <div className="mb-12 flex flex-col justify-between gap-6 sm:mb-16 lg:flex-row lg:items-end">
             <div>
-              <p className="mb-5 flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--primary)]">
-                <Sparkles size={14} />
-                {guestExperienceContent.eyebrow}
-              </p>
-
               <h2 className={`${sectionHeadingClass}`}>
                 {guestExperienceContent.heading}
                 <span className="block italic text-[var(--primary)]">

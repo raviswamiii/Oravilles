@@ -14,7 +14,6 @@ import {
   Check,
 } from "lucide-react";
 import { FaInstagram } from "react-icons/fa";
-import { BRAND_NAME } from "../components/brand";
 import { contactUsPageData, subjectOptions } from "@/app/data/contactUsData";
 import { useEscapeKey } from "@/app/utils/useEscapeKey";
 
@@ -213,10 +212,6 @@ const ContactPage = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-transparent" />
 
               <div className="absolute bottom-0 left-0 right-0 p-6 text-white sm:p-9">
-                <p className="mb-3 text-[10px] font-medium uppercase tracking-[0.3em] text-white/70">
-                  The {BRAND_NAME} {contactUsPageData.contactInfo.image.eyebrow}
-                </p>
-
                 <h2
                   className={`${cormorant.className} max-w-md text-4xl font-medium leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl`}
                 >
@@ -313,13 +308,6 @@ const ContactPage = () => {
           <div className="relative flex flex-col overflow-hidden rounded-[30px] border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-9 lg:col-span-7 lg:rounded-[36px] lg:p-12">
             {/* Heading */}
             <div className="mb-10 lg:mb-12">
-              <div className="mb-5 flex items-center gap-3">
-                <span className="h-px w-8 bg-[var(--primary)]" />
-                <p className="text-[9px] font-semibold uppercase tracking-[0.25em] text-[var(--primary)]">
-                  Your enquiry
-                </p>
-              </div>
-
               <h2 className={`${sectionHeadingClass}`}>
                 {contactUsPageData.enquirySection.heading}
                 <span className="block italic text-[var(--primary)]">
@@ -602,10 +590,6 @@ const ContactPage = () => {
           </div>
 
           {/* Content */}
-          <p className="mb-5 text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--primary)]">
-            Until we meet
-          </p>
-
           <h2
             className={`${cormorant.className} mx-auto max-w-3xl text-5xl font-medium leading-[0.95] tracking-tight text-white sm:text-6xl lg:text-7xl`}
           >
@@ -635,13 +619,6 @@ const ContactPage = () => {
         <div className="grid grid-cols-1 gap-12 xl:grid-cols-12 xl:gap-16">
           {/* LEFT HEADING */}
           <div className="lg:col-span-5">
-            <div className="mb-5 flex items-center gap-3">
-              <span className="h-px w-8 bg-[var(--primary)]" />
-              <p className="text-[9px] font-semibold uppercase tracking-[0.25em] text-[var(--primary)]">
-                A little clarity
-              </p>
-            </div>
-
             <h2
               className={`${cormorant.className} max-w-md text-4xl font-medium leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl`}
             >

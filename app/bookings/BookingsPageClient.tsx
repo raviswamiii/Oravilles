@@ -125,10 +125,6 @@ const BookingsPageClient = () => {
     <main className="min-h-screen">
       {/* PAGE INTRO */}
       <section className="pt-12 pb-10 lg:pt-16 lg:pb-14">
-        <p className="mb-4 text-[9px] uppercase tracking-[0.25em] text-[var(--primary)]">
-          Your reservations
-        </p>
-
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <h1
             className={`${cormorant.className} text-6xl font-medium leading-none sm:text-7xl lg:text-8xl`}
@@ -149,10 +145,6 @@ const BookingsPageClient = () => {
 
       {bookings.length === 0 ? (
         <section className="flex min-h-[380px] flex-col items-center justify-center border-y border-[var(--border)] px-5 text-center">
-          <p className="mb-3 text-[9px] uppercase tracking-[0.25em] text-[var(--primary)]">
-            No bookings yet
-          </p>
-
           <h2 className={`${cormorant.className} text-4xl sm:text-5xl`}>
             Your next stay starts here.
           </h2>

@@ -92,10 +92,6 @@ const AboutPage = () => {
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
             {/* Left Text */}
             <div className="relative z-10 lg:col-span-3">
-              <span className="mb-5 block text-[10px] tracking-[0.2em] text-[var(--primary)]">
-                01 — OUR BELIEF
-              </span>
-
               <h3
                 className={`${cormorant.className} text-3xl leading-[1.08] sm:text-4xl`}
               >
@@ -144,10 +140,6 @@ const AboutPage = () => {
               </div>
 
               <div>
-                <span className="mb-3 block text-[10px] tracking-[0.2em] text-[var(--primary)]">
-                  02 — OUR APPROACH
-                </span>
-
                 <h3
                   className={`${cormorant.className} text-3xl leading-tight sm:text-4xl`}
                 >
@@ -180,10 +172,6 @@ const AboutPage = () => {
           {/* Section Introduction */}
           <div className="mb-4 grid gap-8 lg:mb-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
             <div>
-              <p className="mb-5 text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--primary)]">
-                WHAT WE BELIEVE IN
-              </p>
-
               <h2 className={`${sectionHeadingClass} max-w-3xl`}>
                 {aboutUsValues.heading}
                 <span className="italic text-[var(--primary)]">
@@ -243,10 +231,6 @@ const AboutPage = () => {
           {/* Section Heading */}
           <div className="mb-10 grid gap-8 lg:mb-24 lg:grid-cols-[1fr_0.65fr] lg:items-end">
             <div>
-              <p className="mb-5 text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--primary)]">
-                THE EXPERIENCE
-              </p>
-
               <h2 className={`${sectionHeadingClass} w-full`}>
                 {aboutUsExperiences.heading}
                 <span className="block italic text-[var(--primary)]">
@@ -343,10 +327,6 @@ const AboutPage = () => {
         </div>
 
         <div className="relative z-10 mx-auto flex min-h-[420px] max-w-4xl flex-col items-center justify-center px-6 py-20 text-center text-white sm:min-h-[550px] lg:min-h-[620px]">
-          <p className="mb-6 text-[10px] font-medium uppercase tracking-[0.3em] text-white/70">
-            OUR PROMISE TO YOU
-          </p>
-
           <h2
             className={`${cormorant.className} text-5xl font-medium leading-[1.05] sm:text-6xl lg:text-7xl`}
           >

@@ -218,10 +218,6 @@ const Navbar = () => {
 
           {/* Navigation Links */}
           <div className="flex flex-1 flex-col p-8">
-            <p className="mb-10 text-[10px] font-semibold uppercase tracking-[0.3em] text-[var(--primary)]">
-              Explore
-            </p>
-
             <nav className="flex flex-col">
               {navigationLinks.map((item, index) => (
                 <Link
