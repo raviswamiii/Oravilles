@@ -1525,23 +1525,36 @@ const RoomDetailContent = () => {
                 </span>
               </div>
 
-              <div className="mt-4 flex gap-1">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <Star
-                    key={star}
-                    size={13}
-                    fill={
-                      star <= Math.round(averageReviewRating)
-                        ? "currentColor"
-                        : "none"
-                    }
-                    className={
-                      star <= Math.round(averageReviewRating)
-                        ? "text-[var(--primary)]"
-                        : "text-[var(--muted)]"
-                    }
-                  />
-                ))}
+              <div
+                className="mt-4 flex gap-1"
+                role="img"
+                aria-label={`Rated ${averageReviewRating.toFixed(1)} out of 5`}
+              >
+                {[1, 2, 3, 4, 5].map((star) => {
+                  // How much of this star to fill: 0 to 100%
+                  const fillPercent =
+                    Math.min(Math.max(averageReviewRating - (star - 1), 0), 1) *
+                    100;
+
+                  return (
+                    <span
+                      key={star}
+                      className="relative inline-flex h-[13px] w-[13px]"
+                    >
+                      {/* Only the filled part shows, clipped to the exact rating */}
+                      <span
+                        className="absolute inset-y-0 left-0 overflow-hidden"
+                        style={{ width: `${fillPercent}%` }}
+                      >
+                        <Star
+                          size={13}
+                          fill="currentColor"
+                          className="max-w-none text-[var(--primary)]"
+                        />
+                      </span>
+                    </span>
+                  );
+                })}
               </div>
 
               <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.14em]">
