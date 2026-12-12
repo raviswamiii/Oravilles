@@ -55,6 +55,12 @@ type FilterRoomsOptions = {
    */
   ignoreSearch: boolean;
   getRating: (roomId: number) => number;
+  /**
+   * False on the server and during hydration, when stored bookings can't
+   * be read yet: the searched-dates filter waits for them, so both renders
+   * list the same rooms.
+   */
+  bookingsLoaded: boolean;
 };
 
 export const filterRooms = ({
@@ -63,6 +69,7 @@ export const filterRooms = ({
   search,
   ignoreSearch,
   getRating,
+  bookingsLoaded,
 }: FilterRoomsOptions): Room[] => {
   const { category, location, minPrice, maxPrice, minRating, minGuests } =
     values;
@@ -96,6 +103,7 @@ export const filterRooms = ({
     const matchesSearchedDates =
       ignoreSearch ||
       !datesSearched ||
+      !bookingsLoaded ||
       getRoomsLeft(room.id, search.checkIn, search.checkOut) > 0;
 
     const matchesSearchedDestination =

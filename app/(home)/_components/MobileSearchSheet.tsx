@@ -18,6 +18,8 @@ type MobileSearchSheetProps = {
   onClearError: () => void;
   today: string;
   onSubmit: () => void;
+  maxRooms: number;
+  roomsLimitNote: string;
 };
 
 const text = homeSearchData.sheet;
@@ -43,6 +45,8 @@ export default function MobileSearchSheet({
   onClearError,
   today,
   onSubmit,
+  maxRooms,
+  roomsLimitNote,
 }: MobileSearchSheetProps) {
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
 
@@ -198,7 +202,12 @@ export default function MobileSearchSheet({
       <div className={CARD}>
         <p className={CARD_HEADING}>{text.guestsHeading}</p>
 
-        <GuestCounters guests={search} onChange={onChange} />
+        <GuestCounters
+          guests={search}
+          onChange={onChange}
+          maxRooms={maxRooms}
+          roomsLimitNote={roomsLimitNote}
+        />
       </div>
 
       {error && (

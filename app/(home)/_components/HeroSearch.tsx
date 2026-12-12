@@ -3,14 +3,18 @@
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useToday } from "@/app/hooks/useToday";
+import { homeSearchData } from "@/app/data/homePageData";
 import {
   INITIAL_SEARCH,
+  MAX_ROOMS,
   getRoomsSearchHref,
   validateStaySearch,
   type StaySearch,
 } from "@/app/(home)/_lib/staySearch";
 import SearchBar from "@/app/(home)/_components/SearchBar";
 import MobileSearchSheet from "@/app/(home)/_components/MobileSearchSheet";
+
+const roomsLimitNote = homeSearchData.guests.roomsLimit(MAX_ROOMS);
 
 /**
  * The hero's stay search: the glass bar (desktop dropdowns) and the phone
@@ -31,6 +35,7 @@ export default function HeroSearch() {
       setSearch((current) => ({ ...current, ...patch })),
     [],
   );
+
   const clearError = useCallback(() => setError(""), []);
   const closeSheet = useCallback(() => setIsSheetOpen(false), []);
 
@@ -52,6 +57,8 @@ export default function HeroSearch() {
         onSubmit={submitSearch}
         onOpenSheet={() => setIsSheetOpen(true)}
         isSheetOpen={isSheetOpen}
+        maxRooms={MAX_ROOMS}
+        roomsLimitNote={roomsLimitNote}
       />
 
       <MobileSearchSheet
@@ -63,6 +70,8 @@ export default function HeroSearch() {
         onClearError={clearError}
         today={today}
         onSubmit={submitSearch}
+        maxRooms={MAX_ROOMS}
+        roomsLimitNote={roomsLimitNote}
       />
     </>
   );

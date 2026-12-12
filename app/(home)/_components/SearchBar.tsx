@@ -22,6 +22,9 @@ type SearchBarProps = {
   /** Opens the phone search sheet (the bar's only control below lg). */
   onOpenSheet: () => void;
   isSheetOpen: boolean;
+  /** Rooms cap for the guests dropdown and the note shown at the cap. */
+  maxRooms: number;
+  roomsLimitNote: string;
 };
 
 /**
@@ -41,6 +44,8 @@ export default function SearchBar({
   onSubmit,
   onOpenSheet,
   isSheetOpen,
+  maxRooms,
+  roomsLimitNote,
 }: SearchBarProps) {
   const [openPopover, setOpenPopover] = useState<Popover | null>(null);
   const barRef = useRef<HTMLDivElement>(null);
@@ -134,12 +139,14 @@ export default function SearchBar({
         }}
         open={openPopover === "guests"}
         onToggle={() => togglePopover("guests")}
-        onApply={(guests) => {
+        onChange={(guests) => {
           onChange(guests);
           onClearError();
-          closePopover();
         }}
+        onDone={closePopover}
         popoverRef={popoverRef}
+        maxRooms={maxRooms}
+        roomsLimitNote={roomsLimitNote}
       />
 
       {error && (
@@ -153,7 +160,11 @@ export default function SearchBar({
       {/* Desktop search button */}
       <button
         type="button"
-        onClick={onSubmit}
+        // Close any open dropdown so the "Almost there!" card isn't hidden
+        onClick={() => {
+          closePopover();
+          onSubmit();
+        }}
         aria-label={homeSearchData.searchButtonLabel}
         className="hidden lg:block bg-[var(--primary)] p-2 lg:p-3 xl:p-4 rounded-xl lg:rounded-2xl cursor-pointer transition hover:brightness-90"
       >

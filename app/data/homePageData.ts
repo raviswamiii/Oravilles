@@ -55,6 +55,9 @@ export const homeSearchData = {
       children: { label: "Children", description: "Age 0–17" },
       rooms: { label: "Rooms", description: "At least one adult per room" },
     },
+    // Shown once the Rooms stepper reaches its maximum
+    roomsLimit: (maxRooms: number) =>
+      `We have ${maxRooms} rooms across all our hotels.`,
   },
 
   error: {
@@ -87,11 +90,13 @@ export const homeSearchData = {
     noListings: (destination: string) =>
       `We currently have no listed rooms in ${destination}. Please choose another destination.`,
     hotelTooSmall: (destination: string, hotelRooms: number) =>
-      `Our ${destination} hotel has ${hotelRooms} rooms in total. Please choose fewer rooms or another destination.`,
+      `We have only ${plural(hotelRooms, "room", "rooms")} in ${destination}. Please choose fewer rooms or another destination.`,
     hotelTooFewBeds: (destination: string, rooms: number, partySize: number) =>
       `${plural(rooms, "room", "rooms")} in ${destination} can sleep up to ${partySize} guests. Please add rooms or reduce your guest count.`,
     notEnoughLeft: (destination: string, roomsLeft: number) =>
-      `Only ${plural(roomsLeft, "room is", "rooms are")} left in ${destination} for your dates. Please choose fewer rooms, other dates or another destination.`,
+      roomsLeft === 0
+        ? `We have no rooms left in ${destination} for your dates. Please try other dates or another destination.`
+        : `We have only ${plural(roomsLeft, "room", "rooms")} left in ${destination} for your dates. Please choose fewer rooms, other dates or another destination.`,
     notEnoughBedsLeft: (destination: string, rooms: number, partySize: number) =>
       `The rooms left in ${destination} for your dates can sleep up to ${partySize} guests in ${plural(rooms, "room", "rooms")}. Please add rooms, try other dates or choose another destination.`,
   },

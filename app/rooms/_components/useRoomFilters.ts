@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { roomFilterContent } from "@/app/data/roomsPageData";
+import { BOOKING_REQUESTS_KEY } from "@/app/lib/roomAvailability";
 import { hasAnySearch, type RoomSearch } from "@/app/rooms/_lib/roomSearch";
 import {
   countActiveFilters,
@@ -15,6 +16,17 @@ import {
 } from "@/app/rooms/_lib/roomFilters";
 
 const { allCategories, allLocations } = roomFilterContent;
+
+// Booking requests are written on other pages, so another tab is the only
+// way they change while this page is open
+const subscribeToBookings = (onChange: () => void) => {
+  window.addEventListener("storage", onChange);
+  return () => window.removeEventListener("storage", onChange);
+};
+
+// Raw string, so snapshots compare by value; null on the server
+const readBookings = () => localStorage.getItem(BOOKING_REQUESTS_KEY) ?? "[]";
+const readNoBookings = () => null;
 
 /** -1 steps down, +1 steps up. */
 export type StepDirection = -1 | 1;
@@ -50,6 +62,14 @@ export function useRoomFilters(
     setLocation(startingLocation(search));
   }
 
+  // Which rooms are fully booked comes from browser storage: unknown (null)
+  // on the server and in the hydration render, so their HTML matches
+  const bookings = useSyncExternalStore(
+    subscribeToBookings,
+    readBookings,
+    readNoBookings,
+  );
+
   const values = { category, location, minPrice, maxPrice, minRating, minGuests };
   const priceRangeError = getPriceRangeError(minPrice, maxPrice);
 
@@ -59,6 +79,7 @@ export function useRoomFilters(
     search,
     ignoreSearch: hasApplied,
     getRating,
+    bookingsLoaded: bookings !== null,
   });
 
   // Price steppers keep min <= max and stay inside the hotel's price range

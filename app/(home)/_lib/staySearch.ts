@@ -27,6 +27,22 @@ export const INITIAL_SEARCH: StaySearch = {
   rooms: 1,
 };
 
+/** Every room at a destination's hotel, booked or not. */
+const getHotelRoomCount = (destination: string) =>
+  rooms
+    .filter((room) => room.location === destination)
+    .reduce((total, room) => total + room.totalRooms, 0);
+
+/**
+ * Most rooms the steppers allow: every room across all our hotels. Whether
+ * the chosen destination has that many is checked when the visitor
+ * searches, so they get a message instead of a silently capped stepper.
+ */
+export const MAX_ROOMS = Math.max(
+  1,
+  rooms.reduce((total, room) => total + room.totalRooms, 0),
+);
+
 /**
  * Checks a search against the form rules and the hotel's rooms. Returns
  * the message to show, or "" when the search can go ahead.
@@ -40,21 +56,22 @@ export const validateStaySearch = (search: StaySearch): string => {
   const roomCount = search.rooms;
 
   if (!destination) return errors.missingDestination;
+
+  const locationRooms = rooms.filter((room) => room.location === destination);
+  if (locationRooms.length === 0) return errors.noListings(destination);
+
+  // Too many rooms for this hotel: say so straight away, even before dates
+  const hotelRoomCount = getHotelRoomCount(destination);
+  if (hotelRoomCount < roomCount) {
+    return errors.hotelTooSmall(destination, hotelRoomCount);
+  }
+
   if (!checkIn || !checkOut) return errors.missingDates;
   if (checkIn >= checkOut) return errors.invalidRange;
   if (adults < 1) return errors.noAdults;
   if (roomCount < 1) return errors.noRooms;
 
   const totalGuests = adults + children;
-  const locationRooms = rooms.filter((room) => room.location === destination);
-
-  if (locationRooms.length === 0) return errors.noListings(destination);
-
-  // Every room at the hotel, booked or not
-  const hotelRoomCount = locationRooms.reduce(
-    (total, room) => total + room.totalRooms,
-    0,
-  );
   const hotelPartySize = getLargestPartySize(
     locationRooms.map((room) => ({
       guests: room.guests,
@@ -63,9 +80,6 @@ export const validateStaySearch = (search: StaySearch): string => {
     roomCount,
   );
 
-  if (hotelRoomCount < roomCount) {
-    return errors.hotelTooSmall(destination, hotelRoomCount);
-  }
   if (hotelPartySize < totalGuests) {
     return errors.hotelTooFewBeds(destination, roomCount, hotelPartySize);
   }
