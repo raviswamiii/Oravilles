@@ -5,40 +5,26 @@ import { useRouter } from "next/navigation";
 import { useToday } from "@/app/hooks/useToday";
 import { homeSearchData } from "@/app/data/homePageData";
 import {
-  INITIAL_SEARCH,
   MAX_ROOMS,
   getRoomsSearchHref,
   validateStaySearch,
   type StaySearch,
 } from "@/app/(home)/_lib/staySearch";
+import {
+  readHomeSearch,
+  readInitialHomeSearch,
+  subscribeToHomeSearch,
+  updateHomeSearch,
+} from "@/app/(home)/_lib/homeSearchStore";
 import SearchBar from "@/app/(home)/_components/SearchBar";
 import MobileSearchSheet from "@/app/(home)/_components/MobileSearchSheet";
 
 const roomsLimitNote = homeSearchData.guests.roomsLimit(MAX_ROOMS);
 
-// The search lives in memory only: it survives going to the rooms page and
-// back (client navigation keeps this module loaded), but a refresh or a new
-// tab starts again from the empty defaults.
-const SEARCH_CHANGED_EVENT = "homeSearchChanged";
-let currentSearch: StaySearch = INITIAL_SEARCH;
-
-const subscribeToSearch = (onChange: () => void) => {
-  window.addEventListener(SEARCH_CHANGED_EVENT, onChange);
-  return () => window.removeEventListener(SEARCH_CHANGED_EVENT, onChange);
-};
-
-const readSearch = () => currentSearch;
-const readInitialSearch = () => INITIAL_SEARCH;
-
-const saveSearch = (search: StaySearch) => {
-  currentSearch = search;
-  window.dispatchEvent(new Event(SEARCH_CHANGED_EVENT));
-};
-
 /**
  * The hero's stay search: the glass bar (desktop dropdowns) and the phone
  * sheet. Both edit the same search, so the state lives here: the search
- * values (kept in memory, see above), the validation error and
+ * values (kept in memory by homeSearchStore), the validation error and
  * whether the sheet is open. A valid search goes to the rooms page with
  * the details in the URL.
  */
@@ -48,9 +34,9 @@ export default function HeroSearch() {
 
   // The server and hydration renders use the empty defaults
   const saved = useSyncExternalStore(
-    subscribeToSearch,
-    readSearch,
-    readInitialSearch,
+    subscribeToHomeSearch,
+    readHomeSearch,
+    readInitialHomeSearch,
   );
 
   // Saved dates that have already started are dropped once today is known
@@ -61,12 +47,6 @@ export default function HeroSearch() {
 
   const [error, setError] = useState("");
   const [isSheetOpen, setIsSheetOpen] = useState(false);
-
-  const updateSearch = useCallback(
-    (patch: Partial<StaySearch>) =>
-      saveSearch({ ...currentSearch, ...patch }),
-    [],
-  );
 
   const clearError = useCallback(() => setError(""), []);
   const closeSheet = useCallback(() => setIsSheetOpen(false), []);
@@ -82,7 +62,7 @@ export default function HeroSearch() {
     <>
       <SearchBar
         search={search}
-        onChange={updateSearch}
+        onChange={updateHomeSearch}
         error={error}
         onClearError={clearError}
         today={today}
@@ -97,7 +77,7 @@ export default function HeroSearch() {
         open={isSheetOpen}
         onClose={closeSheet}
         search={search}
-        onChange={updateSearch}
+        onChange={updateHomeSearch}
         error={error}
         onClearError={clearError}
         today={today}

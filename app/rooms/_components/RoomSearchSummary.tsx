@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { Search } from "lucide-react";
+import { clearHomeSearch } from "@/app/(home)/_lib/homeSearchStore";
 import { roomSearchSummaryContent as text } from "@/app/data/roomsPageData";
 import { formatStayDate } from "@/app/lib/stayDates";
 import {
@@ -11,7 +14,8 @@ import {
 /**
  * The home-page search the list is narrowed by ("Italy · 10 Dec – 12 Dec ·
  * 3 guests · 2 rooms"), with links to change it on the home page or drop
- * it. Nothing is shown for plain browsing. Stateless.
+ * it. Nothing is shown for plain browsing. Clearing also empties the home
+ * bar, so going back there doesn't bring the old search back.
  */
 export default function RoomSearchSummary({ search }: { search: RoomSearch }) {
   if (!hasAnySearch(search)) return null;
@@ -46,6 +50,7 @@ export default function RoomSearchSummary({ search }: { search: RoomSearch }) {
         </Link>
         <Link
           href="/rooms#room-collection"
+          onClick={clearHomeSearch}
           className="text-[var(--foreground)]/60 underline-offset-4 hover:text-[var(--foreground)] hover:underline"
         >
           {text.clear}
