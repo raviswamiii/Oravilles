@@ -9,7 +9,10 @@ import GuestSelector from "@/app/rooms/[id]/_components/GuestSelector";
 import StaySummary from "@/app/rooms/[id]/_components/StaySummary";
 import CartActions from "@/app/rooms/[id]/_components/CartActions";
 import { useStaySelection } from "@/app/rooms/[id]/_lib/useStaySelection";
-import { useRoomsLeft } from "@/app/rooms/[id]/_lib/useBookingStatus";
+import {
+  useBookedPeriods,
+  useRoomsLeft,
+} from "@/app/rooms/[id]/_lib/useBookingStatus";
 import {
   countNights,
   getAvailabilityError,
@@ -37,12 +40,17 @@ export default function BookingCard({ room, search }: BookingCardProps) {
     useStaySelection(room, search);
 
   const roomsLeft = useRoomsLeft(room.id, stay.checkIn, stay.checkOut);
+  const bookedPeriods = useBookedPeriods(room.id, stay.checkIn, stay.checkOut);
   const nights = countNights(stay);
   const totalPrice = room.price * nights * stay.rooms;
 
   // No more rooms than are free for the dates
   const maxRooms = roomsLeft ?? room.totalRooms;
-  const availabilityError = getAvailabilityError(roomsLeft, stay.rooms);
+  const availabilityError = getAvailabilityError(
+    roomsLeft,
+    stay.rooms,
+    bookedPeriods,
+  );
   const notice = availabilityError || searchFitNote;
 
   return (

@@ -6,9 +6,14 @@
  * known yet" value (null / "none"), so their HTML always matches.
  */
 
-import { useSyncExternalStore } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import { CART_UPDATED_EVENT } from "@/app/lib/cart";
-import { getRoomsLeft } from "@/app/lib/roomAvailability";
+import {
+  getFullyBookedRanges,
+  getRoomsLeft,
+} from "@/app/lib/roomAvailability";
+import { formatStayDate } from "@/app/lib/stayDates";
+import { detailedRoomPageContent } from "@/app/data/roomDetailContentData";
 import {
   getCartMatch,
   type CartMatch,
@@ -33,7 +38,10 @@ const subscribeToCart = (onChange: () => void) => {
   };
 };
 
+const { availability } = detailedRoomPageContent.booking;
+
 const getUnknownRoomsLeft = () => null;
+const getNoBookedRanges = () => "[]";
 const getNoCartMatch = (): CartMatch => "none";
 
 /** Rooms of this type still free on every night of the stay (null until known). */
@@ -46,6 +54,34 @@ export function useRoomsLeft(
     subscribeToBookings,
     () => getRoomsLeft(roomId, checkIn, checkOut),
     getUnknownRoomsLeft,
+  );
+}
+
+/**
+ * The fully booked periods that clash with the stay, as display text
+ * ("09 Jan 2027 until 16 Jan 2027"). Empty until storage is read.
+ */
+export function useBookedPeriods(
+  roomId: number,
+  checkIn: string,
+  checkOut: string,
+): string[] {
+  // A JSON string, so the snapshot stays equal while nothing changes
+  const json = useSyncExternalStore(
+    subscribeToBookings,
+    () => JSON.stringify(getFullyBookedRanges(roomId, checkIn, checkOut)),
+    getNoBookedRanges,
+  );
+
+  return useMemo(
+    () =>
+      (JSON.parse(json) as { from: string; to: string }[]).map((range) =>
+        availability.bookedPeriod(
+          formatStayDate(range.from),
+          formatStayDate(range.to),
+        ),
+      ),
+    [json],
   );
 }
 

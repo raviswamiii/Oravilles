@@ -149,9 +149,10 @@ export const getSearchedStay = (
 export const getAvailabilityError = (
   roomsLeft: number | null,
   rooms: number,
+  bookedPeriods: string[] = [],
 ) =>
   roomsLeft === 0
-    ? availability.fullyBooked
+    ? availability.fullyBooked(bookedPeriods)
     : roomsLeft !== null && rooms > roomsLeft
       ? availability.onlyLeft(roomsLeft)
       : "";

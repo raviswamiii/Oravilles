@@ -71,6 +71,47 @@ export const getRoomsLeft = (
   return Math.max(0, inventory - busiestNight);
 };
 
+/**
+ * The booked periods (check-in to check-out) when every room of this type is
+ * taken, for the periods that touch the given stay. Each period is shown in
+ * full, even where it runs past the stay, so guests can pick dates around it.
+ */
+export const getFullyBookedRanges = (
+  roomId: number | string,
+  checkIn: string,
+  checkOut: string,
+): { from: string; to: string }[] => {
+  const inventory = getRoomInventory(roomId);
+  if (!inventory || !checkIn || !checkOut || checkIn >= checkOut) return [];
+
+  const stays = readBookedStays().filter(
+    (stay) =>
+      String(stay.roomId) === String(roomId) && stay.checkIn < stay.checkOut,
+  );
+
+  // Occupancy only changes on a check-in or check-out day, so the stretch
+  // between two such days is either full the whole way or not at all
+  const days = [
+    ...new Set(stays.flatMap((stay) => [stay.checkIn, stay.checkOut])),
+  ].sort();
+
+  const ranges: { from: string; to: string }[] = [];
+
+  days.slice(0, -1).forEach((from, index) => {
+    const to = days[index + 1];
+    const taken = stays
+      .filter((stay) => stay.checkIn <= from && from < stay.checkOut)
+      .reduce((total, stay) => total + (Number(stay.rooms) || 1), 0);
+    if (taken < inventory) return;
+
+    const last = ranges[ranges.length - 1];
+    if (last && last.to === from) last.to = to;
+    else ranges.push({ from, to });
+  });
+
+  return ranges.filter((range) => range.from < checkOut && checkIn < range.to);
+};
+
 // Most guests that `roomCount` rooms can sleep, filling the biggest rooms first
 export const getLargestPartySize = (
   roomTypes: { guests: number; roomsLeft: number }[],

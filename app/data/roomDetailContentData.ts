@@ -184,8 +184,14 @@ export const detailedRoomPageContent = {
     },
 
     availability: {
-      fullyBooked:
-        "This room is fully booked for these dates. Please try other dates.",
+      // `periods` are "09 Jan 2027 until 16 Jan 2027"; check-out day is free
+      fullyBooked: (periods: string[]) =>
+        periods.length === 0
+          ? "This room is fully booked for these dates. Please try other dates."
+          : `This room is booked from ${periods.join(", and from ")}. Please choose dates outside ${
+              periods.length === 1 ? "this period" : "these periods"
+            }.`,
+      bookedPeriod: (from: string, to: string) => `${from} until ${to}`,
       onlyLeft: (roomsLeft: number) =>
         `Only ${roomsLeft} ${plural(roomsLeft, "room", "rooms")} of this type ${plural(roomsLeft, "is", "are")} left for these dates. Choose fewer rooms or other dates.`,
       searchDoesNotFit:
