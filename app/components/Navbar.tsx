@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Menu } from "lucide-react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Logo from "@/app/components/Logo";
 import ChangeTheme from "@/app/components/ChangeTheme";
 import DesktopNav from "@/app/components/navbar/DesktopNav";
@@ -27,6 +27,7 @@ import {
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
+  const router = useRouter();
   const currentUser = useCurrentUser();
   const firstName = currentUser?.name.split(" ")[0];
 
@@ -63,10 +64,15 @@ const Navbar = () => {
     };
   }, [isMenuOpen]);
 
+  // Signing out always lands on the home page, so the next person to sign
+  // in starts fresh instead of being sent back to the page (and its
+  // sign-in link) the last user left. The banner lives in the layout, so
+  // the "signed out" message still shows there.
   const handleSignOut = () => {
     signOut();
     setAuthFlash(navbarContent.signedOutMessage);
     closeMenu();
+    router.replace("/");
   };
 
   const drawerLinks: DrawerLink[] = [
