@@ -1,3 +1,4 @@
+import FormMessage from "@/app/components/ui/FormMessage";
 import type { ReactNode } from "react";
 
 export const inputBaseClass =
@@ -5,7 +6,7 @@ export const inputBaseClass =
 
 export const getInputStateClass = (hasError: boolean) =>
   hasError
-    ? "border-red-500 focus:border-red-500"
+    ? "border-[var(--primary)] focus:border-[var(--primary)]"
     : "border-[var(--border)] hover:border-[var(--foreground)]/25 focus:border-[var(--primary)]";
 
 export const fieldLabelClass =
@@ -48,9 +49,9 @@ export default function FormField({
       {children}
 
       {error && (
-        <p id={`${id}-error`} className="mt-2 text-xs text-red-500">
+        <FormMessage id={`${id}-error`} className="mt-2">
           {error}
-        </p>
+        </FormMessage>
       )}
     </div>
   );

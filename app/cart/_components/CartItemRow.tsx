@@ -1,3 +1,4 @@
+import FormMessage from "@/app/components/ui/FormMessage";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -147,9 +148,7 @@ export default function CartItemRow({ item, issue, onRemove }: CartItemRowProps)
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           {issue ? (
-            <p role="alert" className="text-[10px] leading-[1.7] text-red-500">
-              {issue}
-            </p>
+            <FormMessage size="2xs">{issue}</FormMessage>
           ) : (
             <span />
           )}

@@ -1,5 +1,6 @@
 "use client";
 
+import FormMessage from "@/app/components/ui/FormMessage";
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight, Star } from "lucide-react";
 import { cormorant } from "@/app/lib/fonts";
@@ -135,7 +136,11 @@ export default function ReviewForm({
           </p>
         </div>
 
-        {error && <p className="mb-5 text-xs text-red-500">{error}</p>}
+        {error && (
+          <FormMessage variant="box" className="mb-5">
+            {error}
+          </FormMessage>
+        )}
 
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
           <button

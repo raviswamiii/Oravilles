@@ -1,5 +1,6 @@
 "use client";
 
+import FormMessage from "@/app/components/ui/FormMessage";
 import { ArrowUpRight } from "lucide-react";
 import { contactFormContent } from "@/app/data/contactUsData";
 import { useContactForm } from "@/app/hooks/useContactForm";
@@ -118,15 +119,14 @@ export default function ContactForm() {
       </form>
 
       {status && (
-        <p
+        <FormMessage
+          variant="box"
           role="status"
-          aria-live="polite"
-          className={`mt-4 text-sm ${
-            status.type === "success" ? "text-green-600" : "text-red-500"
-          }`}
+          tone={status.type === "success" ? "success" : "error"}
+          className="mt-4"
         >
           {status.message}
-        </p>
+        </FormMessage>
       )}
     </>
   );

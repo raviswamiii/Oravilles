@@ -1,5 +1,6 @@
 "use client";
 
+import FormMessage from "@/app/components/ui/FormMessage";
 import { useState } from "react";
 import { CalendarDays, MapPin, Search } from "lucide-react";
 import { formatStayDate } from "@/app/lib/stayDates";
@@ -211,9 +212,9 @@ export default function MobileSearchSheet({
       </div>
 
       {error && (
-        <p role="alert" className="mt-3 text-xs text-red-600 text-center">
+        <FormMessage variant="box" className="mt-3">
           {error}
-        </p>
+        </FormMessage>
       )}
     </BottomSheet>
   );

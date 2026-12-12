@@ -1,5 +1,6 @@
 "use client";
 
+import FormMessage from "@/app/components/ui/FormMessage";
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { cartPageContent, type GuestFieldKey } from "@/app/data/cartData";
@@ -133,18 +134,19 @@ export default function BookingDetailsForm({
                   aria-describedby={error ? `${inputId}-error` : undefined}
                   className={`h-12 w-full rounded-xl border bg-[var(--background)]/60 px-4 text-xs text-[var(--foreground)] outline-none transition-all placeholder:text-[var(--foreground)]/35 focus:border-[var(--primary)] ${
                     error
-                      ? "border-red-500"
+                      ? "border-[var(--primary)]"
                       : "border-[var(--border)] hover:border-[var(--foreground)]/25"
                   }`}
                 />
 
                 {error && (
-                  <p
+                  <FormMessage
                     id={`${inputId}-error`}
-                    className="mt-1.5 text-[10px] text-red-500"
+                    size="2xs"
+                    className="mt-1.5"
                   >
                     {error}
-                  </p>
+                  </FormMessage>
                 )}
               </div>
             );
@@ -164,9 +166,9 @@ export default function BookingDetailsForm({
       </button>
 
       {visibleError && (
-        <p role="alert" className="mt-3 text-center text-xs text-red-500">
+        <FormMessage variant="box" className="mt-3">
           {visibleError}
-        </p>
+        </FormMessage>
       )}
     </form>
   );

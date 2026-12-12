@@ -1,5 +1,6 @@
 "use client";
 
+import FormMessage from "@/app/components/ui/FormMessage";
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Plus } from "lucide-react";
@@ -38,12 +39,14 @@ export default function CartActions({
 }: CartActionsProps) {
   const requireSignIn = useSignInGate();
   const cartMatch = useCartMatch(room.id, stay);
-  const [notice, setNotice] = useState<{ stayKey: string; text: string } | null>(
-    null,
-  );
+  const [notice, setNotice] = useState<{
+    stayKey: string;
+    text: string;
+    failed: boolean;
+  } | null>(null);
 
   const stayKey = getStayKey(stay);
-  const message = notice?.stayKey === stayKey ? notice.text : "";
+  const shownNotice = notice?.stayKey === stayKey ? notice : null;
 
   const handleAddToCart = () => {
     if (availabilityError) return;
@@ -59,7 +62,7 @@ export default function CartActions({
           ? copy.updated
           : copy.failed;
 
-    setNotice({ stayKey, text });
+    setNotice({ stayKey, text, failed: result === "failed" });
   };
 
   return (
@@ -105,13 +108,15 @@ export default function CartActions({
         </>
       )}
 
-      {message && (
-        <p
-          role="status"
-          className="mt-3 text-center text-[10px] text-[var(--primary)]"
+      {shownNotice && (
+        <FormMessage
+          variant="box"
+          role={shownNotice.failed ? "alert" : "status"}
+          tone={shownNotice.failed ? "error" : "success"}
+          className="mt-3"
         >
-          {message}
-        </p>
+          {shownNotice.text}
+        </FormMessage>
       )}
     </>
   );

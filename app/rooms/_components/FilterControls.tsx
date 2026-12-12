@@ -60,7 +60,7 @@ export function PriceField({
       : {};
 
   const stateClass = priceRangeError
-    ? "border-red-500 focus-within:border-red-500"
+    ? "border-[var(--primary)] focus-within:border-[var(--primary)]"
     : "border-[var(--border)] focus-within:border-[var(--primary)]/60";
 
   const buttonClass = `flex h-7 w-7 items-center justify-center rounded-md text-sm font-medium text-[var(--foreground)]/55 ${styles.button} hover:bg-[var(--background)] hover:text-[var(--primary)] active:scale-95 disabled:cursor-not-allowed disabled:opacity-25`;

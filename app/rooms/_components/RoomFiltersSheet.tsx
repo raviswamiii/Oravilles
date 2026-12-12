@@ -1,3 +1,4 @@
+import FormMessage from "@/app/components/ui/FormMessage";
 import type { Ref } from "react";
 import { ArrowUpRight, Minus, Plus } from "lucide-react";
 import { roomFilterContent as text } from "@/app/data/roomsPageData";
@@ -96,13 +97,9 @@ export default function RoomFiltersSheet({
         </div>
 
         {priceRangeError && (
-          <p
-            id={SHEET_ERROR_ID}
-            role="alert"
-            className="mt-3 text-xs text-red-500"
-          >
+          <FormMessage id={SHEET_ERROR_ID} className="mt-3">
             {priceRangeError}
-          </p>
+          </FormMessage>
         )}
       </div>
 

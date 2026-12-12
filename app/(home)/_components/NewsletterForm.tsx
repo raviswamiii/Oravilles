@@ -1,5 +1,6 @@
 "use client";
 
+import FormMessage from "@/app/components/ui/FormMessage";
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { cormorant } from "@/app/lib/fonts";
@@ -84,7 +85,7 @@ export default function NewsletterForm() {
                 placeholder={text.placeholder}
                 className={`h-12 w-full min-w-0 border bg-[var(--surface)] px-4 text-sm text-[var(--foreground)] outline-none transition-all duration-300 placeholder:text-[var(--foreground)]/40 sm:h-[58px] sm:w-auto sm:flex-1 ${
                   error
-                    ? "border-red-500 focus:border-red-500"
+                    ? "border-[var(--primary)] focus:border-[var(--primary)]"
                     : "border-[var(--border)] focus:border-[var(--primary)]"
                 }`}
               />
@@ -102,9 +103,9 @@ export default function NewsletterForm() {
             </form>
 
             {error && (
-              <p id={ERROR_ID} role="alert" className="mt-2 text-xs text-red-500">
+              <FormMessage id={ERROR_ID} className="mt-2">
                 {error}
-              </p>
+              </FormMessage>
             )}
           </>
         )}

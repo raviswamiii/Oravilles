@@ -1,5 +1,6 @@
 "use client";
 
+import FormMessage from "@/app/components/ui/FormMessage";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { cormorant } from "@/app/lib/fonts";
@@ -52,12 +53,9 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
       </div>
 
       {notice && (
-        <p
-          role="status"
-          className="mb-5 rounded-xl border border-[var(--primary)]/20 bg-[var(--surface)] px-4 py-3 text-xs leading-5 text-[var(--foreground)]/75"
-        >
+        <FormMessage variant="box" role="status" tone="info" className="mb-5">
           {notice}
-        </p>
+        </FormMessage>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
@@ -120,12 +118,7 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
         />
 
         {error && (
-          <p
-            role="alert"
-            className="rounded-lg border border-red-500/20 bg-red-500/5 px-3 py-2.5 text-xs text-red-600"
-          >
-            {error}
-          </p>
+          <FormMessage variant="box">{error}</FormMessage>
         )}
 
         <button
