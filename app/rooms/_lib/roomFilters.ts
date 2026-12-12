@@ -1,6 +1,14 @@
-import { rooms, roomFilterContent } from "@/app/data/roomsPageData";
-import { getRoomsLeft } from "@/app/lib/roomAvailability";
-import { hasDateSearch, type RoomSearch } from "@/app/rooms/_lib/roomSearch";
+import {
+  roomCategories,
+  roomFilterContent,
+  rooms,
+} from "@/app/data/roomsPageData";
+import { getLargestPartySize, getRoomsLeft } from "@/app/lib/roomAvailability";
+import {
+  hasDateSearch,
+  resolveLocation,
+  type RoomSearch,
+} from "@/app/rooms/_lib/roomSearch";
 
 export type Room = (typeof rooms)[number];
 
@@ -20,6 +28,100 @@ export type RoomFilterValues = {
   maxPrice: PriceInput;
   minRating: number;
   minGuests: number;
+};
+
+const { allCategories, allLocations, ratingOptions } = roomFilterContent;
+
+/** Where the filters start: everything, in the searched destination if any. */
+export const getDefaultFilters = (destination: string): RoomFilterValues => ({
+  category: allCategories,
+  location: destination || allLocations,
+  minPrice: MIN_ROOM_PRICE,
+  maxPrice: MAX_ROOM_PRICE,
+  minRating: 0,
+  minGuests: 1,
+});
+
+// URL query names of the filters, e.g. /rooms?category=Suites&rating=4.5
+const FILTER_PARAMS = {
+  category: "category",
+  location: "location",
+  minPrice: "minPrice",
+  maxPrice: "maxPrice",
+  minRating: "rating",
+  minGuests: "minGuests",
+} as const satisfies Record<keyof RoomFilterValues, string>;
+
+type ParamsLike = Pick<URLSearchParams, "get">;
+
+// A number from the URL, or null when missing or not a number
+const readNumber = (params: ParamsLike, name: string) => {
+  const value = params.get(name);
+  if (value === null || value.trim() === "") return null;
+  const number = Number(value);
+  return Number.isFinite(number) ? number : null;
+};
+
+/**
+ * The filters saved in the URL (so a refresh or a shared link keeps them).
+ * Unknown or out-of-range values fall back to the defaults.
+ */
+export const parseRoomFilters = (
+  params: ParamsLike,
+  destination: string,
+): RoomFilterValues => {
+  const defaults = getDefaultFilters(destination);
+
+  const category = params.get(FILTER_PARAMS.category);
+  const location = params.get(FILTER_PARAMS.location);
+  const minPrice = readNumber(params, FILTER_PARAMS.minPrice);
+  const maxPrice = readNumber(params, FILTER_PARAMS.maxPrice);
+  const minRating = readNumber(params, FILTER_PARAMS.minRating);
+  const minGuests = readNumber(params, FILTER_PARAMS.minGuests);
+
+  return {
+    category:
+      category && roomCategories.includes(category)
+        ? category
+        : defaults.category,
+    location:
+      location === allLocations
+        ? allLocations
+        : resolveLocation(location) || defaults.location,
+    minPrice:
+      minPrice !== null && minPrice >= 0 ? Math.round(minPrice) : defaults.minPrice,
+    maxPrice:
+      maxPrice !== null && maxPrice >= 0 ? Math.round(maxPrice) : defaults.maxPrice,
+    minRating: ratingOptions.some((option) => option.value === minRating)
+      ? (minRating as number)
+      : defaults.minRating,
+    minGuests:
+      minGuests !== null
+        ? Math.min(MAX_GUESTS, Math.max(1, Math.floor(minGuests)))
+        : defaults.minGuests,
+  };
+};
+
+/**
+ * Writes the filters into `params`: changed ones are set, the rest are
+ * removed so an untouched page keeps a clean URL.
+ */
+export const writeRoomFilters = (
+  params: URLSearchParams,
+  values: RoomFilterValues,
+  destination: string,
+) => {
+  const defaults = getDefaultFilters(destination);
+
+  for (const key of Object.keys(FILTER_PARAMS) as (keyof RoomFilterValues)[]) {
+    const value = values[key];
+
+    if (value === "" || value === defaults[key]) {
+      params.delete(FILTER_PARAMS[key]);
+    } else {
+      params.set(FILTER_PARAMS[key], String(value));
+    }
+  }
 };
 
 /**
@@ -48,12 +150,12 @@ type FilterRoomsOptions = {
   values: RoomFilterValues;
   /** Price is ignored while the range is invalid (the panel shows why). */
   priceRangeError: string;
-  search: RoomSearch;
   /**
-   * The home-page search only narrows the list until the guest uses the
-   * rooms page's own filters; after that those filters alone apply.
+   * The home-page search. Its dates and party always apply (the room links
+   * carry them on); its destination is only where the location filter
+   * starts, so the guest can still look at other locations.
    */
-  ignoreSearch: boolean;
+  search: RoomSearch;
   getRating: (roomId: number) => number;
   /**
    * False on the server and during hydration, when stored bookings can't
@@ -67,19 +169,34 @@ export const filterRooms = ({
   values,
   priceRangeError,
   search,
-  ignoreSearch,
   getRating,
   bookingsLoaded,
 }: FilterRoomsOptions): Room[] => {
   const { category, location, minPrice, maxPrice, minRating, minGuests } =
     values;
-  const { allCategories, allLocations } = roomFilterContent;
 
-  // Guests per room for the searched party, e.g. 5 guests in 2 rooms -> 3
-  const guestsPerRoom = search.hasGuests
-    ? Math.ceil(search.guests / search.roomCount)
-    : 1;
-  const datesSearched = hasDateSearch(search);
+  // Free rooms for the searched dates; the full inventory until known
+  const checksDates = hasDateSearch(search) && bookingsLoaded;
+  const getFreeRooms = (room: Room) =>
+    checksDates
+      ? getRoomsLeft(room.id, search.checkIn, search.checkOut)
+      : room.totalRooms;
+
+  // A room suits the searched party when it, plus the biggest other free
+  // rooms at the same hotel (one per extra room searched), sleeps everyone.
+  // The same rule as the home search, so every room it promised is listed.
+  const fitsSearchedParty = (room: Room) => {
+    if (!search.hasGuests) return true;
+
+    const otherRooms = rooms
+      .filter((other) => other.id !== room.id && other.location === room.location)
+      .map((other) => ({ guests: other.guests, roomsLeft: getFreeRooms(other) }));
+
+    return (
+      room.guests + getLargestPartySize(otherRooms, search.roomCount - 1) >=
+      search.guests
+    );
+  };
 
   return rooms.filter((room) => {
     const matchesCategory =
@@ -97,19 +214,8 @@ export const filterRooms = ({
     const matchesGuests = room.guests >= minGuests;
 
     // Home-page search
-    const matchesSearchedGuests =
-      ignoreSearch || !search.hasGuests || room.guests >= guestsPerRoom;
-
-    const matchesSearchedDates =
-      ignoreSearch ||
-      !datesSearched ||
-      !bookingsLoaded ||
-      getRoomsLeft(room.id, search.checkIn, search.checkOut) > 0;
-
-    const matchesSearchedDestination =
-      ignoreSearch ||
-      !search.destination ||
-      room.location === search.destination;
+    const matchesSearchedGuests = fitsSearchedParty(room);
+    const matchesSearchedDates = !checksDates || getFreeRooms(room) > 0;
 
     return (
       matchesCategory &&
@@ -118,8 +224,7 @@ export const filterRooms = ({
       matchesRating &&
       matchesGuests &&
       matchesSearchedGuests &&
-      matchesSearchedDates &&
-      matchesSearchedDestination
+      matchesSearchedDates
     );
   });
 };

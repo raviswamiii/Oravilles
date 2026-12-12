@@ -12,7 +12,9 @@ import { useRoomRating } from "@/app/lib/roomReviews";
 import SectionHeading from "@/app/components/ui/SectionHeading";
 import RoomCard from "@/app/components/rooms/RoomCard";
 import { getRoomLinkQuery, type RoomSearch } from "@/app/rooms/_lib/roomSearch";
+import type { RoomFilterValues } from "@/app/rooms/_lib/roomFilters";
 import { useRoomFilters } from "@/app/rooms/_components/useRoomFilters";
+import RoomSearchSummary from "@/app/rooms/_components/RoomSearchSummary";
 import RoomCollectionToolbar from "@/app/rooms/_components/RoomCollectionToolbar";
 import NoRoomsFound from "@/app/rooms/_components/NoRoomsFound";
 
@@ -29,9 +31,20 @@ const CARD_IMAGE_HEIGHT = "h-[250px] sm:h-[300px] lg:h-[330px]";
  * State: all filters, via useRoomFilters. Wishlist hearts follow the
  * stored wishlist (useWishlist); saving one needs an account.
  */
-export default function RoomCollection({ search }: { search: RoomSearch }) {
+export default function RoomCollection({
+  search,
+  initialFilters,
+}: {
+  search: RoomSearch;
+  /**
+   * Filters saved in the URL (defaults when there are none). Left out by
+   * the prerender fallback, which starts from the defaults and never
+   * writes to the URL.
+   */
+  initialFilters?: RoomFilterValues;
+}) {
   const getRoomRating = useRoomRating();
-  const filters = useRoomFilters(search, getRoomRating);
+  const filters = useRoomFilters(search, initialFilters, getRoomRating);
   const favorites = useWishlist();
   const requireSignIn = useSignInGate();
   const roomLinkQuery = getRoomLinkQuery(search);
@@ -63,6 +76,8 @@ export default function RoomCollection({ search }: { search: RoomSearch }) {
       <div>
         <SectionHeading>{roomsCollectionContent.heading}</SectionHeading>
       </div>
+
+      <RoomSearchSummary search={search} />
 
       <RoomCollectionToolbar filters={filters} />
 

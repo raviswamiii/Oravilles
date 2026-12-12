@@ -57,7 +57,6 @@ export default function RoomCollectionToolbar({
       return;
     }
 
-    filters.markApplied();
     closeFilters();
   };
 

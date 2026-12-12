@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { cartPageContent } from "@/app/data/cartData";
-import { saveCart } from "@/app/lib/cart";
+import { readCart, saveCart, type CartItem } from "@/app/lib/cart";
 import { useToday } from "@/app/hooks/useToday";
 import { getStayIssues } from "@/app/cart/_lib/cartStays";
 import { useCartItems } from "@/app/cart/_components/useCartItems";
@@ -48,9 +48,12 @@ export default function CartView({ emptyState }: CartViewProps) {
   const removeItem = (id: string) =>
     saveCart(cartItems.filter((item) => item.id !== id));
 
+  // Remove only the stays that were just booked: a stay added in another
+  // tab meanwhile stays in the cart
   const handleBooked = (summary: BookedSummary) => {
+    const bookedIds = new Set(cartItems.map((item) => item.id));
     setBooked(summary);
-    saveCart([]);
+    saveCart(readCart<CartItem>().filter((item) => !bookedIds.has(item.id)));
   };
 
   return (

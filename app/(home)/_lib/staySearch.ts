@@ -1,6 +1,7 @@
-import { roomLocations, rooms } from "@/app/data/roomsPageData";
+import { rooms } from "@/app/data/roomsPageData";
 import { homeSearchData } from "@/app/data/homePageData";
 import { getLargestPartySize, getRoomsLeft } from "@/app/lib/roomAvailability";
+import { LOCATIONS, resolveLocation } from "@/app/rooms/_lib/roomSearch";
 
 export type Guests = { adults: number; children: number; rooms: number };
 
@@ -14,9 +15,11 @@ export type StaySearch = Guests & {
 const { errors } = homeSearchData;
 
 /** Bookable destinations (the rooms page's location filter minus "All Locations"). */
-export const DESTINATIONS = roomLocations.filter(
-  (place) => place !== "All Locations",
-);
+export const DESTINATIONS = LOCATIONS;
+
+/** A typed destination as we list it (" italy " -> "Italy"), else as typed. */
+const resolveDestination = (typed: string) =>
+  resolveLocation(typed) || typed.trim();
 
 export const INITIAL_SEARCH: StaySearch = {
   destination: "",
@@ -49,10 +52,15 @@ export const MAX_ROOMS = Math.max(
  *
  * The hotel is checked twice: first its full inventory (could it ever fit
  * this party?), then what is still free for the chosen dates, so the
- * message tells the visitor which of the two to change.
+ * message tells the visitor which of the two to change. `today` ("" until
+ * the browser knows it) rejects a check-in that has already passed.
  */
-export const validateStaySearch = (search: StaySearch): string => {
-  const { destination, checkIn, checkOut, adults, children } = search;
+export const validateStaySearch = (
+  search: StaySearch,
+  today: string,
+): string => {
+  const { checkIn, checkOut, adults, children } = search;
+  const destination = resolveDestination(search.destination);
   const roomCount = search.rooms;
 
   if (!destination) return errors.missingDestination;
@@ -68,6 +76,7 @@ export const validateStaySearch = (search: StaySearch): string => {
 
   if (!checkIn || !checkOut) return errors.missingDates;
   if (checkIn >= checkOut) return errors.invalidRange;
+  if (today && checkIn < today) return errors.pastCheckIn;
   if (adults < 1) return errors.noAdults;
   if (roomCount < 1) return errors.noRooms;
 
@@ -108,7 +117,7 @@ export const validateStaySearch = (search: StaySearch): string => {
 /** The rooms page URL that shows results for a (validated) search. */
 export const getRoomsSearchHref = (search: StaySearch): string => {
   const params = new URLSearchParams({
-    destination: search.destination,
+    destination: resolveDestination(search.destination),
     checkIn: search.checkIn,
     checkOut: search.checkOut,
     adults: String(search.adults),

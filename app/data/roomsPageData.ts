@@ -312,6 +312,15 @@ export const roomGridContent = {
   signInToSave: "Please sign in to save rooms to your wishlist.",
 };
 
+export const roomSearchSummaryContent = {
+  label: "Your search:",
+  anyDestination: "All destinations",
+  guests: (count: number) => `${count} ${count === 1 ? "guest" : "guests"}`,
+  rooms: (count: number) => `${count} ${count === 1 ? "room" : "rooms"}`,
+  change: "Change search",
+  clear: "Clear search",
+};
+
 export const noRoomsContent = {
   heading: "No Rooms Available",
   /** Shown while the home-page search (destination, dates, guests) applies. */

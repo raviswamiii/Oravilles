@@ -56,10 +56,19 @@ export const saveCart = (items: unknown[]) => {
 
 // ---------- external store (for useSyncExternalStore) ----------
 
-/** Re-runs `onChange` whenever `saveCart()` writes. */
+/**
+ * Re-runs `onChange` whenever the cart may have changed: `saveCart()` in
+ * this tab, or any storage write in another tab (another tab's cart edit,
+ * sign-in or sign-out).
+ */
 export const subscribeToCart = (onChange: () => void) => {
   window.addEventListener(CART_UPDATED_EVENT, onChange);
-  return () => window.removeEventListener(CART_UPDATED_EVENT, onChange);
+  window.addEventListener("storage", onChange);
+
+  return () => {
+    window.removeEventListener(CART_UPDATED_EVENT, onChange);
+    window.removeEventListener("storage", onChange);
+  };
 };
 
 /**

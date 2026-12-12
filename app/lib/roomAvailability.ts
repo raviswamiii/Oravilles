@@ -1,5 +1,4 @@
 import { rooms } from "@/app/data/roomsPageData";
-import { toISODate } from "@/app/lib/stayDates";
 
 // A booked or selected stay of one room type. Check-out day is not a night.
 export type RoomStay = {
@@ -10,20 +9,6 @@ export type RoomStay = {
 };
 
 export const BOOKING_REQUESTS_KEY = "hotelBookingRequests";
-
-// Every night of a stay, e.g. 14 → 17 Dec gives 14, 15 and 16 Dec
-const getStayNights = (checkIn: string, checkOut: string) => {
-  const nights: string[] = [];
-  const day = new Date(`${checkIn}T12:00:00`);
-  const end = new Date(`${checkOut}T12:00:00`);
-
-  while (day < end && nights.length < 366) {
-    nights.push(toISODate(day));
-    day.setDate(day.getDate() + 1);
-  }
-
-  return nights;
-};
 
 // Rooms already reserved by booking requests sent from this browser.
 // There is no backend yet, so this is the only booking record we have.
@@ -70,13 +55,17 @@ export const getRoomsLeft = (
 
   if (overlapping.length === 0) return inventory;
 
-  // The busiest night decides how many rooms are left for the whole stay
+  // The busiest night decides how many rooms are left for the whole stay.
+  // A night only gets busier where an overlapping stay begins (or where
+  // ours does), so those nights are enough to check, however long the stay.
   const busiestNight = Math.max(
-    ...getStayNights(checkIn, checkOut).map((night) =>
-      overlapping
+    ...overlapping.map((booked) => {
+      const night = booked.checkIn > checkIn ? booked.checkIn : checkIn;
+
+      return overlapping
         .filter((stay) => stay.checkIn <= night && night < stay.checkOut)
-        .reduce((total, stay) => total + (Number(stay.rooms) || 1), 0),
-    ),
+        .reduce((total, stay) => total + (Number(stay.rooms) || 1), 0);
+    }),
   );
 
   return Math.max(0, inventory - busiestNight);

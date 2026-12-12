@@ -1,21 +1,21 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
-import { roomFilterContent } from "@/app/data/roomsPageData";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { BOOKING_REQUESTS_KEY } from "@/app/lib/roomAvailability";
 import { hasAnySearch, type RoomSearch } from "@/app/rooms/_lib/roomSearch";
 import {
   countActiveFilters,
   filterRooms,
+  getDefaultFilters,
   getPriceRangeError,
+  writeRoomFilters,
   MAX_GUESTS,
   MAX_ROOM_PRICE,
   MIN_ROOM_PRICE,
   PRICE_STEP,
   type PriceInput,
+  type RoomFilterValues,
 } from "@/app/rooms/_lib/roomFilters";
-
-const { allCategories, allLocations } = roomFilterContent;
 
 // Booking requests are written on other pages, so another tab is the only
 // way they change while this page is open
@@ -31,36 +31,31 @@ const readNoBookings = () => null;
 /** -1 steps down, +1 steps up. */
 export type StepDirection = -1 | 1;
 
-const startingLocation = (search: RoomSearch) =>
-  search.destination || allLocations;
-
 /**
  * All filter state of the room collection, plus what follows from it:
  * the matching rooms, the price error and the active-filter count.
  *
- * The home-page search (`search`) narrows the list until the guest touches
- * a tab, the location menu or "Apply"/"Reset"; from then on only the
- * rooms page's own filters apply (`hasApplied`).
+ * The home-page search (`search`) always applies: its dates and party
+ * narrow the list, and its destination is where the location menu starts.
+ * The filters start from `initialFilters` (read from the URL) and are
+ * written back to the URL as they change, so a refresh keeps them. The
+ * caller remounts this (keyed on the search) when the search changes.
  */
 export function useRoomFilters(
   search: RoomSearch,
+  initialFilters: RoomFilterValues | undefined,
   getRating: (roomId: number) => number,
 ) {
-  const [category, setCategory] = useState(allCategories);
-  const [location, setLocation] = useState(() => startingLocation(search));
-  const [minPrice, setMinPrice] = useState<PriceInput>(MIN_ROOM_PRICE);
-  const [maxPrice, setMaxPrice] = useState<PriceInput>(MAX_ROOM_PRICE);
-  const [minRating, setMinRating] = useState(0);
-  const [minGuests, setMinGuests] = useState(1);
-  const [hasApplied, setHasApplied] = useState(false);
+  // No saved filters given: the prerender fallback, which leaves the URL alone
+  const syncsUrl = initialFilters !== undefined;
+  const start = initialFilters ?? getDefaultFilters(search.destination);
 
-  // A new searched destination (e.g. a second search) resets the location
-  // menu to it. Adjusted while rendering, as React recommends, not in an effect.
-  const [destination, setDestination] = useState(search.destination);
-  if (destination !== search.destination) {
-    setDestination(search.destination);
-    setLocation(startingLocation(search));
-  }
+  const [category, setCategory] = useState(start.category);
+  const [location, setLocation] = useState(start.location);
+  const [minPrice, setMinPrice] = useState<PriceInput>(start.minPrice);
+  const [maxPrice, setMaxPrice] = useState<PriceInput>(start.maxPrice);
+  const [minRating, setMinRating] = useState(start.minRating);
+  const [minGuests, setMinGuests] = useState(start.minGuests);
 
   // Which rooms are fully booked comes from browser storage: unknown (null)
   // on the server and in the hydration render, so their HTML matches
@@ -72,12 +67,44 @@ export function useRoomFilters(
 
   const values = { category, location, minPrice, maxPrice, minRating, minGuests };
   const priceRangeError = getPriceRangeError(minPrice, maxPrice);
+  const { destination } = search;
+
+  // Keep the filters in the URL (replacing the entry, so Back still leaves
+  // the page). Next.js keeps useSearchParams in step with replaceState.
+  useEffect(() => {
+    if (!syncsUrl) return;
+
+    const params = new URLSearchParams(window.location.search);
+    writeRoomFilters(
+      params,
+      { category, location, minPrice, maxPrice, minRating, minGuests },
+      destination,
+    );
+
+    const query = params.toString();
+    const { pathname, search: currentQuery, hash } = window.location;
+    if (`?${query}` === currentQuery || (!query && !currentQuery)) return;
+
+    window.history.replaceState(
+      null,
+      "",
+      `${pathname}${query ? `?${query}` : ""}${hash}`,
+    );
+  }, [
+    syncsUrl,
+    category,
+    location,
+    minPrice,
+    maxPrice,
+    minRating,
+    minGuests,
+    destination,
+  ]);
 
   const filteredRooms = filterRooms({
     values,
     priceRangeError,
     search,
-    ignoreSearch: hasApplied,
     getRating,
     bookingsLoaded: bookings !== null,
   });
@@ -107,7 +134,7 @@ export function useRoomFilters(
     priceRangeError,
     filteredRooms,
     activeFilterCount: countActiveFilters(values),
-    isSearchActive: !hasApplied && hasAnySearch(search),
+    isSearchActive: hasAnySearch(search),
 
     // Which stepper buttons are disabled
     limits: {
@@ -126,24 +153,17 @@ export function useRoomFilters(
     stepMaxPrice,
     stepGuests,
 
-    selectCategory: (next: string) => {
-      setHasApplied(true);
-      setCategory(next);
-    },
-    selectLocation: (next: string) => {
-      setHasApplied(true);
-      setLocation(next);
-    },
-    /** "Apply": the panel's values now replace the home-page search. */
-    markApplied: () => setHasApplied(true),
+    selectCategory: setCategory,
+    selectLocation: setLocation,
+    /** Back to the starting filters; the search itself still applies. */
     reset: () => {
-      setHasApplied(true);
-      setCategory(allCategories);
-      setLocation(allLocations);
-      setMinPrice(MIN_ROOM_PRICE);
-      setMaxPrice(MAX_ROOM_PRICE);
-      setMinRating(0);
-      setMinGuests(1);
+      const defaults = getDefaultFilters(destination);
+      setCategory(defaults.category);
+      setLocation(defaults.location);
+      setMinPrice(defaults.minPrice);
+      setMaxPrice(defaults.maxPrice);
+      setMinRating(defaults.minRating);
+      setMinGuests(defaults.minGuests);
     },
   };
 }

@@ -12,8 +12,11 @@ type DatesPickerProps = StayRange & {
   today: string;
   open: boolean;
   onToggle: () => void;
-  /** Called on every day click inside the dropdown (clears a stale error). */
-  onEdit: () => void;
+  /**
+   * Called on every day click inside the dropdown with the range so far
+   * (clears a stale error; a complete range is kept straight away).
+   */
+  onEdit: (range: StayRange) => void;
   onApply: (range: StayRange) => void;
   popoverRef: Ref<HTMLDivElement>;
 };
@@ -21,9 +24,10 @@ type DatesPickerProps = StayRange & {
 const text = homeSearchData.dates;
 
 /**
- * Desktop "Select Dates" column and its two-month dropdown. The dropdown
- * edits a draft; only "Apply Dates" commits it, so closing any other way
- * throws the draft away.
+ * Desktop "Select Dates" column and its two-month dropdown. Picking both
+ * dates keeps them at once (so Search or a click outside doesn't lose
+ * them); "Apply Dates" also closes the dropdown, and is how a cleared
+ * range is kept.
  */
 export default function DatesPicker({
   checkIn,
@@ -125,7 +129,7 @@ function DatesPopover({
         size="compact"
         onSelect={(range) => {
           setDraft(range);
-          onEdit();
+          onEdit(range);
         }}
         onClear={() => setDraft({ checkIn: "", checkOut: "" })}
         footerAction={

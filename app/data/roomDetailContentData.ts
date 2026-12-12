@@ -190,6 +190,8 @@ export const detailedRoomPageContent = {
         `Only ${roomsLeft} ${plural(roomsLeft, "room", "rooms")} of this type ${plural(roomsLeft, "is", "are")} left for these dates. Choose fewer rooms or other dates.`,
       searchDoesNotFit:
         "This room can't fit your whole search, so we've set the most it can take. Add another room type for the rest of your party.",
+      datesReplaced:
+        "The dates in your search can't be booked, so we've set tonight to tomorrow. Pick your own dates below.",
     },
 
     cart: {

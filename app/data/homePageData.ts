@@ -84,6 +84,7 @@ export const homeSearchData = {
     missingDestination: "Please select a destination.",
     missingDates: "Please select your check-in and check-out dates.",
     invalidRange: "Check-out date must be after check-in date.",
+    pastCheckIn: "Your check-in date has passed. Please choose new dates.",
     noAdults: "At least one adult is required.",
     noRooms: "Please select at least one room.",
     noListings: (destination: string) =>

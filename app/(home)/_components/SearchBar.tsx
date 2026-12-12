@@ -122,7 +122,10 @@ export default function SearchBar({
           togglePopover("dates");
           onClearError();
         }}
-        onEdit={onClearError}
+        onEdit={(range) => {
+          if (range.checkIn && range.checkOut) onChange(range);
+          onClearError();
+        }}
         onApply={(range) => {
           onChange(range);
           onClearError();
