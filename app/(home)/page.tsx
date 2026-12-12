@@ -14,7 +14,7 @@ import StayCollection from "@/app/(home)/_components/StayCollection";
 import EditorialShowcase from "@/app/(home)/_components/EditorialShowcase";
 import Newsletter from "@/app/(home)/_components/Newsletter";
 
-const pageTitle = `${homeHeroData.title} | ${homeHeroData.tagline}`;
+const pageTitle = `${BRAND_NAME} | ${homeHeroData.tagline}`;
 
 // Tagline + collection blurb. The tagline has no full stop of its own.
 const homepageSummary = [
