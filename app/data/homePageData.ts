@@ -48,12 +48,11 @@ export const homeSearchData = {
     decreaseLabel: (field: string) => `Fewer ${field.toLowerCase()}`,
     increaseLabel: (field: string) => `More ${field.toLowerCase()}`,
     summary: (guests: number, rooms: number) =>
-      `${guests} Guests, ${rooms} ${rooms === 1 ? "Room" : "Rooms"}`,
-    // Each room needs at least one adult (enforced in GuestCounters)
+      `${plural(guests, "Guest", "Guests")}, ${plural(rooms, "Room", "Rooms")}`,
     fields: {
       adults: { label: "Adults", description: "Age 18 or above" },
       children: { label: "Children", description: "Age 0–17" },
-      rooms: { label: "Rooms", description: "At least one adult per room" },
+      rooms: { label: "Rooms", description: "How many rooms you need" },
     },
     // Shown once the Rooms stepper reaches its maximum
     roomsLimit: (maxRooms: number) =>

@@ -17,9 +17,8 @@ const { fields, decreaseLabel, increaseLabel } = homeSearchData.guests;
 /**
  * − / + steppers for adults, children and rooms. Stateless.
  *
- * Each room needs at least one adult, so adults can't drop below the room
- * count and rooms can't rise above the adult count or the number of
- * rooms we have in total.
+ * The party needs at least one adult. Rooms can't rise above the number
+ * of rooms we have in total.
  */
 export default function GuestCounters({
   guests,
@@ -29,9 +28,9 @@ export default function GuestCounters({
   roomsLimitNote,
 }: GuestCountersProps) {
   const counters = [
-    { key: "adults", min: Math.max(1, guests.rooms), max: Infinity },
+    { key: "adults", min: 1, max: Infinity },
     { key: "children", min: 0, max: Infinity },
-    { key: "rooms", min: 1, max: Math.min(guests.adults, maxRooms) },
+    { key: "rooms", min: 1, max: maxRooms },
   ] as const;
 
   return counters.map(({ key, min, max }) => {

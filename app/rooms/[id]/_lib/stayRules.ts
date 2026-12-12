@@ -54,8 +54,8 @@ const isRealDate = (value: string | null): value is string =>
  * - Dates are used only when both are real, check-in is not in the past
  *   and check-out is after check-in; otherwise tonight → tomorrow.
  *   (`today` is "" until the browser's date is known; no dates then.)
- * - Rooms are capped at the hotel's inventory of this type. Every room
- *   needs one adult, and the party is capped at the rooms' guest limit.
+ * - Rooms are capped at the hotel's inventory of this type, and the party
+ *   (at least one adult) is capped at the rooms' guest limit.
  * - `wasCut` is true when the search asked for more than fits.
  */
 export const getSearchedStay = (
@@ -83,7 +83,7 @@ export const getSearchedStay = (
 
   const rooms = Math.min(requestedRooms, room.totalRooms);
   const capacity = room.guests * rooms;
-  const adults = Math.min(Math.max(requestedAdults, rooms), capacity);
+  const adults = Math.min(requestedAdults, capacity);
   const children = Math.min(
     requestedChildren,
     Math.max(0, capacity - adults),

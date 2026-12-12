@@ -83,8 +83,8 @@ type GuestSelectorProps = {
  * Owns whether the panel is open (Esc, ×, Apply or a click on the frosted
  * card close it).
  *
- * Party rules: every room needs an adult, the rooms must sleep everyone,
- * and no more rooms than are free (or than there are adults).
+ * Party rules: at least one adult, the rooms must sleep everyone, and no
+ * more rooms than are free.
  */
 export default function GuestSelector({
   party,
@@ -186,8 +186,8 @@ export default function GuestSelector({
               label={copy.adults.label}
               hint={copy.adults.hint}
               value={adults}
-              onChange={(value) => onChange({ adults: Math.max(rooms, value) })}
-              canDecrease={adults > rooms}
+              onChange={(value) => onChange({ adults: Math.max(1, value) })}
+              canDecrease={adults > 1}
               canIncrease={!isFull}
               removeLabel={copy.adults.remove}
               addLabel={copy.adults.add}

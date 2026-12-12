@@ -40,8 +40,8 @@ export default function BookingCard({ room, search }: BookingCardProps) {
   const nights = countNights(stay);
   const totalPrice = room.price * nights * stay.rooms;
 
-  // One adult per room, and no more rooms than are free for the dates
-  const maxRooms = Math.min(stay.adults, roomsLeft ?? room.totalRooms);
+  // No more rooms than are free for the dates
+  const maxRooms = roomsLeft ?? room.totalRooms;
   const availabilityError = getAvailabilityError(roomsLeft, stay.rooms);
   const notice = availabilityError || searchFitNote;
 

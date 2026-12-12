@@ -157,7 +157,7 @@ export const detailedRoomPageContent = {
       rooms: {
         label: "Rooms",
         hint: (guestsPerRoom: number, roomsLeft: number | null) =>
-          `Up to ${guestsPerRoom} guests and at least 1 adult per room${
+          `Up to ${guestsPerRoom} guests per room${
             roomsLeft !== null ? ` · ${roomsLeft} left for your dates` : ""
           }`,
         remove: "Remove room",
